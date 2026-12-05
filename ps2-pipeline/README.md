@@ -12,6 +12,8 @@ Kaggle free-GPU benchmark (expected output + notebook): [`docs/kaggle-benchmark.
 
 Kaggle MCP setup (official `https://www.kaggle.com/mcp`): [`docs/kaggle-mcp-setup.md`](docs/kaggle-mcp-setup.md)
 
+Exact source-clip V2V (control video → PS2 restyle): [`docs/v2v-source-control.md`](docs/v2v-source-control.md) · [`kaggle/ps2_v2v_source_control.ipynb`](kaggle/ps2_v2v_source_control.ipynb)
+
 ## Sicherheitsregeln (Laufzeit)
 
 - Keine Cloud-APIs, kein Datenabfluss — nur Verbindungen zu `127.0.0.1` / `localhost`

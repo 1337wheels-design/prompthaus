@@ -1,18 +1,32 @@
 {
-  "generated_at": "2026-12-05T20:53:30.649616+00:00",
-  "phase": "i2v_true_image_conditioning",
+  "generated_at": "2026-12-05T21:27:00.192754+00:00",
+  "phase": "i2v_true_image_conditioning_t4safe",
   "hero_path": "/kaggle/working/hero_s01_ps2_480x832.jpg",
   "hero_bytes": 76454,
   "wan_i2v": {
     "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
     "pipeline_class": "WanImageToVideoPipeline",
     "diffusers_version": "0.44.0.dev0",
-    "started_at": "2026-12-05T20:54:45.324281+00:00",
+    "started_at": "2026-12-05T21:28:00.472218+00:00",
+    "vram_notes": "t4safe: expandable_segments + sequential_cpu_offload + fp16 + 17 frames",
     "call_signature_has_image": true,
-    "vae_load_s": 18.2,
-    "pipe_load_s": 208.4,
-    "status": "error",
-    "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 1.10 GiB. GPU 0 has a total capacity of 14.56 GiB of which 590.81 MiB is free. Including non-PyTorch memory, this process has 13.98 GiB memory in use. Of the allocated memory 13.75 GiB is allocated by PyTorch, and 109.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
-    "finished_at": "2026-12-05T20:59:51.305363+00:00"
+    "vae_load_s": 27.2,
+    "pipe_load_s": 258.8,
+    "offload": "sequential_cpu_offload",
+    "conditioning": "image",
+    "infer_s": 189.5,
+    "config": {
+      "height": 832,
+      "width": 480,
+      "num_frames": 17,
+      "num_inference_steps": 15,
+      "torch_dtype": "float16",
+      "fps": 16,
+      "prompt": "Low-poly PlayStation 2 style 3D character in a car, side profile, short buzz cut, bright red zip jacket, black seatbelt, subtle idle head motion, flat baked lighting, chunky polygons, keep the same identity and composition as the first frame."
+    },
+    "output_mp4": "/kaggle/working/i2v_s01.mp4",
+    "output_bytes": 46280,
+    "status": "ok",
+    "finished_at": "2026-12-05T21:35:57.416734+00:00"
   }
 }

@@ -1,32 +1,46 @@
 {
-  "generated_at": "2026-12-05T21:27:00.192754+00:00",
-  "phase": "i2v_true_image_conditioning_t4safe",
+  "generated_at": "2026-12-05T21:55:49.913842+00:00",
+  "phase": "i2v_directed_head_turn_4s",
   "hero_path": "/kaggle/working/hero_s01_ps2_480x832.jpg",
   "hero_bytes": 76454,
   "wan_i2v": {
     "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
     "pipeline_class": "WanImageToVideoPipeline",
     "diffusers_version": "0.44.0.dev0",
-    "started_at": "2026-12-05T21:28:00.472218+00:00",
-    "vram_notes": "t4safe: expandable_segments + sequential_cpu_offload + fp16 + 17 frames",
+    "started_at": "2026-12-05T21:56:47.553465+00:00",
+    "goal": "same hero \u2192 ~4s directed head turn toward camera",
+    "vram_notes": "t4safe sequential_cpu_offload + fp16; OOM ladder 65\u219249\u219233 frames",
     "call_signature_has_image": true,
-    "vae_load_s": 27.2,
-    "pipe_load_s": 258.8,
+    "vae_load_s": 21.8,
+    "pipe_load_s": 261.0,
     "offload": "sequential_cpu_offload",
+    "attempts": [
+      {
+        "height": 832,
+        "width": 480,
+        "num_frames": 65,
+        "fps": 16,
+        "steps": 15,
+        "infer_s": 472.5,
+        "status": "ok"
+      }
+    ],
     "conditioning": "image",
-    "infer_s": 189.5,
+    "infer_s": 472.5,
     "config": {
       "height": 832,
       "width": 480,
-      "num_frames": 17,
-      "num_inference_steps": 15,
-      "torch_dtype": "float16",
+      "num_frames": 65,
       "fps": 16,
-      "prompt": "Low-poly PlayStation 2 style 3D character in a car, side profile, short buzz cut, bright red zip jacket, black seatbelt, subtle idle head motion, flat baked lighting, chunky polygons, keep the same identity and composition as the first frame."
+      "steps": 15,
+      "torch_dtype": "float16",
+      "guidance_scale": 5.0,
+      "duration_s": 4.06,
+      "prompt": "Low-poly PlayStation 2 style 3D character sitting in a car, short buzz cut, bright red zip jacket, black seatbelt, flat baked lighting, chunky polygons. Starts in side profile looking forward, then slowly and clearly turns his head toward the camera over about four seconds, eyes stay consistent, same identity and jacket as the first frame, smooth continuous head turn, no cut."
     },
     "output_mp4": "/kaggle/working/i2v_s01.mp4",
-    "output_bytes": 46280,
+    "output_bytes": 179194,
     "status": "ok",
-    "finished_at": "2026-12-05T21:35:57.416734+00:00"
+    "finished_at": "2026-12-05T22:09:25.277928+00:00"
   }
 }

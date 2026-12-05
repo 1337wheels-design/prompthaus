@@ -10,6 +10,8 @@ MVP-Plan (Cloud/MCP-maximal vs Desktop): [`docs/mvp-cloud-workflow.md`](docs/mvp
 
 Kaggle free-GPU benchmark (expected output + notebook): [`docs/kaggle-benchmark.md`](docs/kaggle-benchmark.md) · [`kaggle/benchmark_kaggle_gpu.ipynb`](kaggle/benchmark_kaggle_gpu.ipynb)
 
+Kaggle MCP setup (official `https://www.kaggle.com/mcp`): [`docs/kaggle-mcp-setup.md`](docs/kaggle-mcp-setup.md)
+
 ## Sicherheitsregeln (Laufzeit)
 
 - Keine Cloud-APIs, kein Datenabfluss — nur Verbindungen zu `127.0.0.1` / `localhost`

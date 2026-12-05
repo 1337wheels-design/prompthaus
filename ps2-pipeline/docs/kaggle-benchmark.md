@@ -75,12 +75,22 @@ Kaggle limitiert **Auflösung/Länge**, nicht den Stil:
 - 480p / kurze Takes helfen dem Look und der T4-Stabilität  
 - Character consistency über mehrere Clips: gleiches Referenzstill; LoRA-Training auf Free-Kaggle eher sekundär
 
-## 6. Blocker zum Live-Benchmark hier
+## 6. Live-Run (2026-12-05, Europe/Vienna ~19:50–20:03)
 
-- Kein Kaggle API Token in dieser Umgebung  
-- User muss Notebook manuell auf [kaggle.com](https://www.kaggle.com) importieren und GPU einschalten  
+Notebook: [coachfrank/benchmark-kaggle-gpu](https://www.kaggle.com/code/coachfrank/benchmark-kaggle-gpu) v5 via Kaggle MCP (`SaveAndRunAll`, `NvidiaTeslaT4`).  
+Report: [`kaggle/artifacts/benchmark_report.json`](../kaggle/artifacts/benchmark_report.json). Clip: `/opt/cursor/artifacts/wan_smoke.mp4` (gitignored `*.mp4`).
 
-Danach: `benchmark_report.json` + ein optionaler Smoke-Clip hierher zurückspielen → wir kalibrieren die Tabelle mit **echten** Zahlen.
+| Messung | Wert |
+|---|---|
+| Hardware | **2× Tesla T4**, 15.64 GB je Device |
+| fp16 matmul 4096 | **6.23 ms**/Iter |
+| VAE load | **27.3 s** |
+| Pipeline load (inkl. HF-Download) | **217.6 s** (~3.6 min) |
+| Inference | **464.2 s** (~7.7 min) |
+| Output | **832×480**, 17 Frames @ 16 fps ≈ **1.06 s**, ~182 KB, `status: ok` |
+| End-to-end Phase B | ~**12.5 min** (18:50 → 19:03 UTC) |
+
+Smoke-Qualität: Pipeline-Proof **pass**; Look noch nicht MVP (glitchy/smeared ohne Hero-Still / I2V-first-frame). Nächster Schritt: Character-Still + I2V.
 
 ## 7. Quellen
 

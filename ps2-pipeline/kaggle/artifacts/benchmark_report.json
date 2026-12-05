@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-05T18:50:34.492639+00:00",
+  "platform": "kaggle",
+  "phase": "A_platform",
+  "cuda_available": true,
+  "torch_version": "2.11.0+cu130",
+  "device_count": 2,
+  "disk_kaggle_working": {
+    "total_gb": 20.96,
+    "free_gb": 20.94
+  },
+  "disk_tmp": {
+    "total_gb": 8758.39,
+    "free_gb": 2698.4
+  },
+  "kaggle_input": [],
+  "gpus": [
+    {
+      "index": 0,
+      "name": "Tesla T4",
+      "total_memory_gb": 15.64,
+      "sm_count": 40
+    },
+    {
+      "index": 1,
+      "name": "Tesla T4",
+      "total_memory_gb": 15.64,
+      "sm_count": 40
+    }
+  ],
+  "nvidia_smi": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "fp16_matmul_4096_ms_per_iter": 6.23,
+  "wan_smoke": {
+    "enabled": true,
+    "started_at": "2026-12-05T18:50:35.373700+00:00",
+    "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "diffusers_version": "0.43.0",
+    "vae_load_s": 27.3,
+    "pipe_load_s": 217.6,
+    "infer_s": 464.2,
+    "config": {
+      "height": 480,
+      "width": 832,
+      "num_frames": 17,
+      "num_inference_steps": 15,
+      "fps": 16
+    },
+    "output_mp4": "/kaggle/working/wan_smoke.mp4",
+    "output_bytes": 181678,
+    "status": "ok",
+    "finished_at": "2026-12-05T19:03:11.885584+00:00"
+  }
+}

@@ -6,6 +6,8 @@ Lokales Python-CLI, das aus `input/scenes.json` später ein Hochformat-Video (9:
 
 Hintergrund / Reverse Engineering der öffentlichen 3DDamien-Methode: [`docs/reverse-engineering.md`](docs/reverse-engineering.md)
 
+MVP-Plan (Cloud/MCP-maximal vs Desktop): [`docs/mvp-cloud-workflow.md`](docs/mvp-cloud-workflow.md)
+
 ## Sicherheitsregeln (Laufzeit)
 
 - Keine Cloud-APIs, kein Datenabfluss — nur Verbindungen zu `127.0.0.1` / `localhost`

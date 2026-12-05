@@ -3,39 +3,60 @@
 **Yes — an official MCP exists.** Remote URL: `https://www.kaggle.com/mcp`  
 Docs: [kaggle.com/docs/mcp](https://www.kaggle.com/docs/mcp) · Announcement: [Kaggle official MCP server](https://www.kaggle.com/blog/kaggles-official-mcp-server)
 
-This agent probed the live endpoint: **76 tools** (notebooks, datasets, models, competitions, `get_accelerator_quota`, …). Notebook control tools include `save_notebook`, `create_notebook_session`, `get_notebook_session_status`, `cancel_notebook_session`, `download_notebook_output(_zip)`.
+Live probe: **76 tools** (notebooks, datasets, models, competitions, `get_accelerator_quota`, …). Notebook control: `save_notebook`, `create_notebook_session`, `get_notebook_session_status`, `cancel_notebook_session`, `download_notebook_output(_zip)`.
 
-## Status in this Cloud Agent
+## Status (Cloud Agent retry)
 
 | Item | Status |
 |---|---|
 | Official Kaggle MCP | exists (HTTP / event-stream) |
-| Connected in this run | **no** — not in live tool catalog yet |
-| Project config | `.cursor/mcp.json` now lists `kaggle` |
-| Auth | needed for GPU quota / run notebook / download outputs |
+| Namespace in this run | **ready** — tools listed |
+| Auth | **blocked without KGAT** — see below |
+| Project config | `.cursor/mcp.json` lists `kaggle` |
 
-Cloud Agents do **not** read `~/.cursor/mcp.json`. They use MCPs from [cursor.com/agents](https://cursor.com/agents) / team Plugins & MCPs / project config surfaces. After adding the server, **authorize on the Cloud Agents row** (separate from Desktop sign-in).
+### Why OAuth fails on Cloud / iOS
 
-## Fastest setup (recommended): OAuth in Cursor
+Calling Kaggle’s `authorize` from a Cloud Agent returns:
 
-1. Confirm `.cursor/mcp.json` contains:
+```text
+Redirect uri must be a localhost uri:
+"https://www.cursor.com/agents/mcp/oauth/callback"
+```
+
+Kaggle’s OAuth only accepts **localhost** redirect URIs. Cursor Cloud/iOS use a hosted callback, so **browser OAuth cannot complete for Cloud Agents**. Desktop Cursor (localhost) can still use OAuth.
+
+**Use a KGAT bearer token for Cloud Agents and the iOS app.**
+
+## Cloud Agents + iOS (required path)
+
+1. On Kaggle: [Settings](https://www.kaggle.com/settings) → **Generate New Token** → copy token starting with `KGAT`.
+2. Open [cursor.com/agents](https://cursor.com/agents) (Safari on iPhone is fine).
+3. Tap **`+`** left of the prompt → **MCP Servers** → **Add MCP** → **Custom MCP**  
+   (or edit the existing `kaggle` entry).
+4. Configure:
+   - **Type:** HTTP  
+   - **Name:** `kaggle`  
+   - **URL:** `https://www.kaggle.com/mcp`  
+   - **Headers:** `Authorization` = `Bearer KGAT…`  
+     Paste the token **literally** — `${env:…}` does **not** resolve in Cloud Agent MCP configs. Headers are encrypted at rest.
+5. Enable **kaggle**, then start a **new** agent (existing runs keep the old unauthenticated connection).
+6. In the **iOS app**, when launching a run, select **kaggle** in the MCP picker.
+
+Smoke test for the agent: call `get_accelerator_quota`. Expected: weekly GPU/TPU usage, not `Unauthenticated`.
+
+Do **not** paste the KGAT into chat. Put it only in the MCP header field on cursor.com/agents.
+
+## Desktop Cursor (optional OAuth)
+
+`.cursor/mcp.json` already has:
 
 ```json
 "kaggle": { "url": "https://www.kaggle.com/mcp" }
 ```
 
-2. In Cursor → **Customize → MCP**: enable **kaggle**.
-3. Sign in / authorize (OAuth). For Cloud Agents: authorize the **Cloud / “Cursor’s servers”** row, not only Desktop.
-4. Phone-verify your Kaggle account (required for GPU + Internet on notebooks).
-5. Ask the agent: “Call `get_accelerator_quota`, then upload and run our benchmark notebook.”
+Then **Customize → MCP → enable kaggle → Authorize**. Desktop OAuth works because the redirect is localhost. That sign-in does **not** apply to Cloud/iOS.
 
-No token in git. Prefer this over pasting KGAT into chat.
-
-## Fallback: KGAT bearer token
-
-1. Kaggle → Settings → **Generate New Token** (starts with `KGAT`).
-2. Put it in Cursor secrets / env as `KAGGLE_API_TOKEN` (never commit).
-3. Optional header form (Desktop `mcp.json` only if OAuth fails):
+If Desktop OAuth fails, use the same KGAT header form (Desktop `mcp.json`):
 
 ```json
 "kaggle": {
@@ -48,7 +69,7 @@ No token in git. Prefer this over pasting KGAT into chat.
 
 Legacy `kaggle.json` username/key is **not** a Bearer token for MCP.
 
-## Efficient GPU workflow once MCP is live
+## Efficient GPU workflow once MCP is authenticated
 
 1. `get_accelerator_quota` — confirm ~30 GPU-h left  
 2. `save_notebook` — push `ps2-pipeline/kaggle/benchmark_kaggle_gpu.ipynb` (or a Wan notebook)  
@@ -56,7 +77,7 @@ Legacy `kaggle.json` username/key is **not** a Bearer token for MCP.
 4. Poll `get_notebook_session_status`  
 5. `download_notebook_output` / `_zip` — pull `benchmark_report.json` (+ later mp4)
 
-Keep models as a **Kaggle Dataset** and attach them — avoids re-downloading into the 20 GB working disk every session.
+Phone-verify the Kaggle account (required for GPU + Internet). Keep models as a **Kaggle Dataset** and attach them — avoids re-downloading into the 20 GB working disk every session.
 
 ## CLI fallback (no MCP)
 

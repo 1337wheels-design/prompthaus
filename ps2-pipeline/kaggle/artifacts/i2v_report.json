@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-05T22:13:22.916467+00:00",
+  "phase": "i2v_directed_head_turn_4s_paced_v15",
+  "hero_path": "/kaggle/working/hero_s01_ps2_480x832.jpg",
+  "hero_bytes": 76454,
+  "wan_i2v": {
+    "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "pipeline_class": "WanImageToVideoPipeline",
+    "diffusers_version": "0.44.0.dev0",
+    "started_at": "2026-12-05T22:14:18.303021+00:00",
+    "goal": "same hero \u2192 ~4s paced continuous head turn (no snap/freeze)",
+    "vram_notes": "t4safe sequential_cpu_offload + fp16; OOM ladder 65\u219249\u219233 frames",
+    "call_signature_has_image": true,
+    "vae_load_s": 18.0,
+    "pipe_load_s": 268.2,
+    "offload": "sequential_cpu_offload",
+    "attempts": [
+      {
+        "height": 832,
+        "width": 480,
+        "num_frames": 65,
+        "fps": 16,
+        "steps": 15,
+        "infer_s": 484.6,
+        "status": "ok"
+      }
+    ],
+    "conditioning": "image",
+    "infer_s": 484.6,
+    "config": {
+      "height": 832,
+      "width": 480,
+      "num_frames": 65,
+      "fps": 16,
+      "steps": 15,
+      "torch_dtype": "float16",
+      "guidance_scale": 5.0,
+      "duration_s": 4.06,
+      "prompt": "Low-poly PlayStation 2 style 3D character sitting in a car, short buzz cut, bright red zip jacket, black seatbelt, flat baked lighting, chunky polygons. Camera locked. He starts in strict side profile looking at the road. Then he performs one continuous slow neck rotation toward the camera that lasts the entire clip: second 1 still mostly profile, second 2 three-quarter view, second 3 nearly facing camera, second 4 fully looking into the lens. Motion never freezes or snaps; head keeps turning every frame; eyes and face stay the same identity; jacket and seatbelt unchanged; no cut, no teleport."
+    },
+    "output_mp4": "/kaggle/working/i2v_s01.mp4",
+    "output_bytes": 292160,
+    "status": "ok",
+    "finished_at": "2026-12-05T22:27:11.581067+00:00"
+  }
+}

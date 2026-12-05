@@ -2,6 +2,9 @@
   "mcpServers": {
     "vercel": {
       "url": "https://mcp.vercel.com/1337wheels-design/payday"
+    },
+    "kaggle": {
+      "url": "https://www.kaggle.com/mcp"
     }
   }
 }

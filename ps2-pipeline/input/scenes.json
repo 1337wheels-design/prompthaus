@@ -1,0 +1,34 @@
+{
+  "character": {
+    "id": "figur_a",
+    "description": "erfundene Figur, rote Jacke, kurze Haare, Low-Poly PS2-Look",
+    "reference_image": "input/figur_a_sheet.png"
+  },
+  "style": "PS2-Ära, Low-Poly, niedrig aufgelöste Texturen, harte Kanten, baked lighting",
+  "scenes": [
+    {
+      "id": "s01",
+      "image_prompt": "Figur steht nachts vor einem Kiosk, Halbtotale",
+      "motion_prompt": "Figur hebt die Hand, Kamera fährt langsam heran",
+      "dialogue": "Heute passiert etwas Seltsames.",
+      "duration_seconds": 5,
+      "seed": 1234
+    },
+    {
+      "id": "s02",
+      "image_prompt": "Figur im Inneren des Kiosks, Neonlicht, Nahaufnahme",
+      "motion_prompt": "Figur schaut zur Seite, leichter Kameraschwenk",
+      "dialogue": "Die Kasse summt. Niemand ist da.",
+      "duration_seconds": 4,
+      "seed": 2345
+    },
+    {
+      "id": "s03",
+      "image_prompt": "Figur vor dem Kiosk, Regen, Totale",
+      "motion_prompt": "Figur geht aus dem Bild, Kamera bleibt stehen",
+      "dialogue": "Ich sollte nicht hier sein.",
+      "duration_seconds": 5,
+      "seed": 3456
+    }
+  ]
+}

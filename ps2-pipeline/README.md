@@ -1,0 +1,53 @@
+# PS2 Pipeline (lokal, offline)
+
+Lokales Python-CLI, das aus `input/scenes.json` später ein Hochformat-Video (9:16) mit **erfundenen** Charakteren im PS2-Stil erzeugt.
+
+**Meilenstein 1 (dieser Stand):** Gerüst, Schema-Validierung, `--dry-run`, Tests. Noch keine Modelle.
+
+Hintergrund / Reverse Engineering der öffentlichen 3DDamien-Methode: [`docs/reverse-engineering.md`](docs/reverse-engineering.md)
+
+MVP-Plan (Cloud/MCP-maximal vs Desktop): [`docs/mvp-cloud-workflow.md`](docs/mvp-cloud-workflow.md)
+
+Kaggle free-GPU benchmark (expected output + notebook): [`docs/kaggle-benchmark.md`](docs/kaggle-benchmark.md) · [`kaggle/benchmark_kaggle_gpu.ipynb`](kaggle/benchmark_kaggle_gpu.ipynb)
+
+Kaggle MCP setup (official `https://www.kaggle.com/mcp`): [`docs/kaggle-mcp-setup.md`](docs/kaggle-mcp-setup.md)
+
+## Sicherheitsregeln (Laufzeit)
+
+- Keine Cloud-APIs, kein Datenabfluss — nur Verbindungen zu `127.0.0.1` / `localhost`
+- Keine Secrets / `.env`-Nutzung im Code
+- Nur erfundene Figuren, keine realen Gesichter/Stimmen
+- FFmpeg später nur mit Argumentliste (`shell=False`)
+- Modelle nur nach Rückfrage installieren
+
+## Setup
+
+```bash
+cd ps2-pipeline
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+## Befehle (Meilenstein 1)
+
+```bash
+ps2-pipeline validate
+ps2-pipeline --dry-run
+ps2-pipeline plan --json
+pytest
+```
+
+## Architektur (Ziel)
+
+| Stufe | Werkzeug | Status |
+|---|---|---|
+| 1 Skript | lokales LLM (Ollama) | geplant |
+| 2 Bilder | ComfyUI + Qwen-Image | geplant |
+| 3 Stimme | Qwen3-TTS | geplant |
+| 4 Video | ComfyUI + Wan 2.2 | geplant |
+| 5 Schnitt | FFmpeg | geplant |
+
+## Web-Übersicht
+
+Statische Erklärung unter `web/index.html` — kein Generator, nur Dokumentation und Client-seitige Schema-Checks.

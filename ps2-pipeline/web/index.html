@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PS2 Pipeline — Offline Shorts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0b1210;
+      --bg1: #13201b;
+      --fog: #1f3a2f;
+      --ink: #e8f2ea;
+      --muted: #8fa898;
+      --line: rgba(232, 242, 234, 0.12);
+      --accent: #7dffb3;
+      --warn: #ffc857;
+      --danger: #ff6b6b;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 700px at 80% -10%, rgba(125, 255, 179, 0.12), transparent 55%),
+        radial-gradient(900px 600px at -10% 20%, rgba(31, 58, 47, 0.9), transparent 50%),
+        linear-gradient(180deg, var(--bg1), var(--bg0) 40%, #08100d);
+      min-height: 100vh;
+    }
+
+    .noise {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+
+    /* Hero: one composition, brand first */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-content: end;
+      padding: 4rem 0 3.5rem;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 8% -8% auto auto;
+      width: min(72vw, 640px);
+      aspect-ratio: 9 / 16;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(160deg, rgba(125,255,179,0.08), transparent 45%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(232,242,234,0.03) 0 1px,
+          transparent 1px 4px
+        ),
+        #0e1a15;
+      transform: rotate(-6deg);
+      z-index: -1;
+      animation: floaty 8s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: rotate(-6deg) translateY(0); }
+      50% { transform: rotate(-4deg) translateY(-12px); }
+    }
+
+    .brand {
+      font-family: Syne, system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 10vw, 6.5rem);
+      letter-spacing: -0.04em;
+      line-height: 0.92;
+      margin: 0 0 1rem;
+      max-width: 12ch;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .lede {
+      max-width: 38ch;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.55;
+      margin: 0 0 1.75rem;
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #04110a;
+      font: inherit;
+      font-weight: 600;
+      padding: 0.85rem 1.15rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); background: #b6ffd4; }
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      font-family: Syne, system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+    }
+
+    .section-lede {
+      color: var(--muted);
+      max-width: 52ch;
+      margin: 0 0 2rem;
+      line-height: 1.55;
+    }
+
+    .flow {
+      display: grid;
+      gap: 0;
+      counter-reset: step;
+    }
+
+    .flow li {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 3.2rem 1fr;
+      gap: 1rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+      counter-increment: step;
+    }
+
+    .flow li::before {
+      content: counter(step, decimal-leading-zero);
+      color: var(--accent);
+      font-family: Syne, sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding-top: 0.15rem;
+    }
+
+    .flow strong {
+      display: block;
+      font-family: Syne, sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .flow span { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+
+    .compare {
+      display: grid;
+      gap: 1.5rem;
+    }
+    @media (min-width: 800px) {
+      .compare { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    .compare h3 {
+      font-family: Syne, sans-serif;
+      font-size: 1.05rem;
+      margin: 0 0 0.75rem;
+      color: var(--accent);
+    }
+    .compare ul { margin: 0; padding-left: 1.1rem; color: var(--muted); line-height: 1.7; }
+
+    .note {
+      border-left: 3px solid var(--warn);
+      padding: 0.85rem 1rem;
+      color: var(--muted);
+      margin: 1.5rem 0 0;
+      max-width: 60ch;
+    }
+
+    /* Validator: interactive = allowed "card"-like surface */
+    .validator {
+      border: 1px solid var(--line);
+      background: rgba(8, 16, 13, 0.55);
+      padding: 1rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 280px;
+      resize: vertical;
+      background: #07110d;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font: inherit;
+      padding: 0.85rem;
+      line-height: 1.45;
+    }
+    .validator-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      align-items: center;
+    }
+    #result {
+      margin-top: 1rem;
+      min-height: 1.5rem;
+      white-space: pre-wrap;
+      color: var(--muted);
+    }
+    #result.ok { color: var(--accent); }
+    #result.bad { color: var(--danger); }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before { animation: none; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="hero wrap">
+    <p class="brand">PS2<br /><span>Pipeline</span></p>
+    <p class="lede">
+      Offline-Weg zu Shorts im PS2-Cutscene-Look: Charakter sperren, Still erzeugen, bewegen, sprechen, schneiden — ohne Cloud-Laufzeit.
+    </p>
+    <div class="cta-row">
+      <a class="btn" href="#method">Methode</a>
+      <a class="btn ghost" href="#validate">scenes.json prüfen</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap" id="method">
+      <h2>Rekonstruiertes Muster</h2>
+      <p class="section-lede">
+        Öffentliche Claims von 3ddamien.com: eigener Charakter, PS2-Stil, TikTok-Länge, keine Kamera, keine 3D-Software, bezahlte KI-Tools. Der bezahlte Kursinhalt bleibt unberührt — hier nur das rekonstruierte Produktionsmuster.
+      </p>
+      <ol class="flow">
+        <li>
+          <div>
+            <strong>Charakterblatt</strong>
+            <span>Eine erfundene Figur mit festem Look (Referenzbild). Identität vor Stil-Prompts.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Hero-Stills</strong>
+            <span>Jede Beat-Szene als Standbild: Figur + Ort + Framing im Low-Poly-/baked-light Look.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Stimme</strong>
+            <span>Monolog/Dialog separat als TTS — lokal, keine Realstimmen.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Image-to-Video</strong>
+            <span>Kurze Clips (oft ≤5s). Cloud-Nische: Seedance-Klasse. Lokal: Wan 2.2 über ComfyUI.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Schnitt</strong>
+            <span>ffmpeg: Sync, Titel, Auflösung bewusst niedrig halten — der Look lebt von der Limitierung.</span>
+          </div>
+        </li>
+      </ol>
+      <p class="note">
+        Verwandte öffentliche Guides (z.&nbsp;B. „480 Method“) nennen GPT Image + ElevenLabs + Seedance bei ~480p. Damien betont explizit: ohne 3D-Software.
+      </p>
+    </section>
+
+    <section class="wrap" id="stacks">
+      <h2>Cloud-Kurs vs. dieses Repo</h2>
+      <p class="section-lede">Gleicher dramaturgischer Funnel, andere Runtime.</p>
+      <div class="compare">
+        <div>
+          <h3>Typischer Cloud-Stack</h3>
+          <ul>
+            <li>Chat-LLM für Skript</li>
+            <li>GPT Image / ähnliche Bildmodelle</li>
+            <li>ElevenLabs o. ä.</li>
+            <li>Seedance / Domo-ähnliche I2V</li>
+            <li>CapCut / ffmpeg</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lokaler Offline-Stack</h3>
+          <ul>
+            <li>Ollama (127.0.0.1)</li>
+            <li>ComfyUI + Qwen-Image</li>
+            <li>Qwen3-TTS</li>
+            <li>ComfyUI + Wan 2.2</li>
+            <li>FFmpeg</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="validate">
+      <h2>scenes.json prüfen</h2>
+      <p class="section-lede">
+        Client-seitige Validierung — keine Uploads, kein Server. Entspricht dem Schema der lokalen CLI (Meilenstein 1).
+      </p>
+      <div class="validator">
+        <label for="scenes" class="visually-hidden" style="position:absolute;left:-9999px">scenes.json</label>
+        <textarea id="scenes" spellcheck="false"></textarea>
+        <div class="validator-actions">
+          <button class="btn" type="button" id="check">Prüfen</button>
+          <button class="btn ghost" type="button" id="loadSample">Beispiel laden</button>
+        </div>
+        <div id="result" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Meilenstein 1 · nur Dry-Run / Schema · keine Modell-Downloads in diesem Stand.
+  </footer>
+
+  <script>
+    const ID = /^[a-z0-9_]+$/;
+    const sample = {
+      character: {
+        id: "figur_a",
+        description: "erfundene Figur, rote Jacke, kurze Haare",
+        reference_image: "input/figur_a_sheet.png"
+      },
+      style: "PS2-Ära, Low-Poly, niedrig aufgelöste Texturen, harte Kanten",
+      scenes: [
+        {
+          id: "s01",
+          image_prompt: "Figur steht nachts vor einem Kiosk, Halbtotale",
+          motion_prompt: "Figur hebt die Hand, Kamera fährt langsam heran",
+          dialogue: "Heute passiert etwas Seltsames.",
+          duration_seconds: 5,
+          seed: 1234
+        },
+        {
+          id: "s02",
+          image_prompt: "Figur im Inneren des Kiosks, Neonlicht, Nahaufnahme",
+          motion_prompt: "Figur schaut zur Seite, leichter Kameraschwenk",
+          dialogue: "Die Kasse summt. Niemand ist da.",
+          duration_seconds: 4,
+          seed: 2345
+        },
+        {
+          id: "s03",
+          image_prompt: "Figur vor dem Kiosk, Regen, Totale",
+          motion_prompt: "Figur geht aus dem Bild, Kamera bleibt stehen",
+          dialogue: "Ich sollte nicht hier sein.",
+          duration_seconds: 5,
+          seed: 3456
+        }
+      ]
+    };
+
+    const ta = document.getElementById("scenes");
+    const result = document.getElementById("result");
+    ta.value = JSON.stringify(sample, null, 2);
+
+    function requireStr(obj, key, ctx) {
+      const v = obj?.[key];
+      if (typeof v !== "string" || !v.trim()) throw new Error(`${ctx}: ${key} muss ein nicht-leerer String sein`);
+      return v.trim();
+    }
+
+    function requireId(v, ctx) {
+      if (!ID.test(v)) throw new Error(`${ctx}: id darf nur [a-z0-9_] enthalten`);
+      return v;
+    }
+
+    function validate(data) {
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        throw new Error("Root muss ein Objekt sein");
+      }
+      const ch = data.character;
+      if (!ch || typeof ch !== "object") throw new Error("character muss ein Objekt sein");
+      requireId(requireStr(ch, "id", "character"), "character");
+      requireStr(ch, "description", "character");
+      requireStr(ch, "reference_image", "character");
+      requireStr(data, "style", "root");
+      if (!Array.isArray(data.scenes) || !data.scenes.length) {
+        throw new Error("scenes muss eine nicht-leere Liste sein");
+      }
+      const ids = new Set();
+      data.scenes.forEach((sc, i) => {
+        const ctx = `scenes[${i}]`;
+        if (!sc || typeof sc !== "object") throw new Error(`${ctx} muss ein Objekt sein`);
+        const id = requireId(requireStr(sc, "id", ctx), ctx);
+        if (ids.has(id)) throw new Error("Scene-IDs müssen eindeutig sein");
+        ids.add(id);
+        requireStr(sc, "image_prompt", ctx);
+        requireStr(sc, "motion_prompt", ctx);
+        requireStr(sc, "dialogue", ctx);
+        const d = sc.duration_seconds;
+        if (typeof d !== "number" || !(d > 0 && d <= 30)) {
+          throw new Error(`${ctx}: duration_seconds muss in (0, 30] liegen`);
+        }
+        if (!Number.isInteger(sc.seed)) throw new Error(`${ctx}: seed muss eine Ganzzahl sein`);
+      });
+      return `OK: ${data.scenes.length} Szenen, Charakter „${data.character.id}“`;
+    }
+
+    document.getElementById("check").addEventListener("click", () => {
+      result.className = "";
+      try {
+        const data = JSON.parse(ta.value);
+        result.textContent = validate(data);
+        result.className = "ok";
+      } catch (err) {
+        result.textContent = `Fehler: ${err.message}`;
+        result.className = "bad";
+      }
+    });
+
+    document.getElementById("loadSample").addEventListener("click", () => {
+      ta.value = JSON.stringify(sample, null, 2);
+      result.textContent = "";
+      result.className = "";
+    });
+  </script>
+</body>
+</html>

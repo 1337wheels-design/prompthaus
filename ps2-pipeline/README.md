@@ -8,6 +8,8 @@ Hintergrund / Reverse Engineering der öffentlichen 3DDamien-Methode: [`docs/rev
 
 MVP-Plan (Cloud/MCP-maximal vs Desktop): [`docs/mvp-cloud-workflow.md`](docs/mvp-cloud-workflow.md)
 
+Kaggle free-GPU benchmark (expected output + notebook): [`docs/kaggle-benchmark.md`](docs/kaggle-benchmark.md) · [`kaggle/benchmark_kaggle_gpu.ipynb`](kaggle/benchmark_kaggle_gpu.ipynb)
+
 ## Sicherheitsregeln (Laufzeit)
 
 - Keine Cloud-APIs, kein Datenabfluss — nur Verbindungen zu `127.0.0.1` / `localhost`

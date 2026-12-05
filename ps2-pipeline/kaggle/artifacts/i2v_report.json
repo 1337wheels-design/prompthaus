@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-05T20:17:25.692441+00:00",
+  "phase": "i2v_first_frame",
+  "hero_path": "/kaggle/working/hero_s01_ps2_480x832.jpg",
+  "hero_bytes": 76454,
+  "wan_i2v": {
+    "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "started_at": "2026-12-05T20:18:15.504624+00:00",
+    "vae_load_s": 18.2,
+    "pipe_load_s": 209.9,
+    "image_typeerror": "TypeError(\"WanPipeline.__call__() got an unexpected keyword argument 'image'\")",
+    "conditioning": "text_only_fallback",
+    "infer_s": 789.2,
+    "config": {
+      "height": 832,
+      "width": 480,
+      "num_frames": 33,
+      "num_inference_steps": 15,
+      "fps": 16,
+      "prompt": "Low-poly PlayStation 2 style character in a car, subtle head turn and idle motion, flat baked lighting, chunky polygons, keep identity and red jacket, soft overcast light through window."
+    },
+    "output_mp4": "/kaggle/working/i2v_s01.mp4",
+    "output_bytes": 127810,
+    "status": "ok",
+    "finished_at": "2026-12-05T20:35:14.735697+00:00"
+  }
+}

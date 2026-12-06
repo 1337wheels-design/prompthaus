@@ -40,3 +40,15 @@ kaggle/artifacts/id_pack.zip     # id + hero + masks for notebook download
 ## Notebook
 
 [`kaggle/ps2_v2v_source_control.ipynb`](../kaggle/ps2_v2v_source_control.ipynb) on branch `cursor/ps2-identity-feedin-7695`.
+
+## 1 fps temporal anchors (next build)
+
+Extracted from `control_source.mp4` at t=0…16 s → `anchors_1fps/` + `anchors_1fps.zip`.
+
+| Use | Which frames |
+|---|---|
+| Identity RGB refs | Only `usable_as_id_ref` (driver profile: a01, a08, a13) + ID pack |
+| Motion | Canny from all frames |
+| Never as hero ID | NSFW dash-screen anchors; other passengers (a14–a16) |
+
+Full QA of the identity-feedin pass: [`qa-identity-v2v.md`](qa-identity-v2v.md).

@@ -19,7 +19,23 @@
         "side",
         "jacket"
       ],
-      "primary_id_view": "three_quarter"
+      "primary_id_view": "three_quarter",
+      "anchor_ids": [
+        "a00",
+        "a01",
+        "a02",
+        "a03",
+        "a04"
+      ],
+      "anchor_id_refs": [
+        "a01"
+      ],
+      "anchor_motion_only": [
+        "a00",
+        "a02",
+        "a03",
+        "a04"
+      ]
     },
     {
       "id": "s02",
@@ -37,7 +53,21 @@
         "side",
         "jacket"
       ],
-      "primary_id_view": "front"
+      "primary_id_view": "front",
+      "anchor_ids": [
+        "a05",
+        "a06",
+        "a07",
+        "a08"
+      ],
+      "anchor_id_refs": [
+        "a08"
+      ],
+      "anchor_motion_only": [
+        "a05",
+        "a06",
+        "a07"
+      ]
     },
     {
       "id": "s03",
@@ -55,7 +85,23 @@
         "side",
         "jacket"
       ],
-      "primary_id_view": "jacket"
+      "primary_id_view": "jacket",
+      "anchor_ids": [
+        "a09",
+        "a10",
+        "a11",
+        "a12"
+      ],
+      "anchor_id_refs": [
+        "a08"
+      ],
+      "anchor_motion_only": [
+        "a09",
+        "a10",
+        "a11",
+        "a12"
+      ],
+      "anchor_id_refs_note": "borrowed nearest prior clean driver profile (a08)"
     },
     {
       "id": "s04",
@@ -73,7 +119,21 @@
         "side",
         "jacket"
       ],
-      "primary_id_view": "side"
+      "primary_id_view": "side",
+      "anchor_ids": [
+        "a13",
+        "a14",
+        "a15",
+        "a16"
+      ],
+      "anchor_id_refs": [
+        "a13"
+      ],
+      "anchor_motion_only": [
+        "a14",
+        "a15",
+        "a16"
+      ]
     }
   ],
   "identity": {
@@ -93,5 +153,26 @@
     "identity": "reference_images",
     "roi": "subject_masks",
     "bridge": "prev_segment_last_frame_as_extra_ref"
+  },
+  "anchors_1fps": {
+    "zip": "anchors_1fps.zip",
+    "manifest": "anchors_1fps_manifest.json",
+    "count": 17,
+    "fps_sample": 1,
+    "id_ref_anchors": [
+      "a01",
+      "a08",
+      "a13"
+    ],
+    "nsfw_screen_anchors": [
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06",
+      "a09",
+      "a10",
+      "a11"
+    ]
   }
 }

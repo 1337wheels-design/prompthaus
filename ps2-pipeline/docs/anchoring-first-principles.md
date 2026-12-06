@@ -77,3 +77,12 @@ One SaveAndRunAll, model once, checkpoint per segment, then concat. Do not burn 
 | Identity | Same face/jacket language across segs (ID mid-locks) |
 | NSFW bleed | None (no dash RGB locks) |
 | Overall QA | ≥ 3/5 before further style tuning |
+
+## v24 result (2026-12-06 ~17:20 Vienna)
+
+Kaggle v24 COMPLETE · phase `v2v_keyframe_lock` · all 4 segs ok · locks `[0,24]` · **overall still 2/5**.
+
+- Seams at ~4/8/12 s **not fixed** despite black-mask bridges  
+- New failure: **Canny wireframe bleed** into output (~2–3 s)  
+- Jacket color holds; face/hair still drift  
+- Full write-up: `docs/qa-v24-keyframe-lock.md`

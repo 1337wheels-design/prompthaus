@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T01:40:08.117795+00:00",
-  "phase": "v2v_exact_source_ps2_all_segments_one_session",
-  "source": "user iOS clip \u2192 4 equal segments, one Kaggle GPU session",
+  "generated_at": "2026-12-06T07:35:34.687660+00:00",
+  "phase": "v2v_identity_feedin_all_segments_one_session",
+  "source": "user iOS clip \u2192 identity pack + canny + masks; one Kaggle GPU session",
   "manifest": {
     "source": "control_source.mp4",
     "duration_s": 17.163333,
@@ -14,7 +14,16 @@
         "frames": 65,
         "zip": "control_source_s01_frames.zip",
         "mp4_artifact": "/opt/cursor/artifacts/control_source_s01.mp4",
-        "zip_bytes": 829918
+        "zip_bytes": 829918,
+        "hero_still": "input/bundle/control_source/hero/s01_start.jpg",
+        "mask": "input/bundle/control_source/masks/s01_subject.png",
+        "reference_views": [
+          "front",
+          "three_quarter",
+          "side",
+          "jacket"
+        ],
+        "primary_id_view": "three_quarter"
       },
       {
         "id": "s02",
@@ -23,7 +32,16 @@
         "frames": 65,
         "zip": "control_source_s02_frames.zip",
         "mp4_artifact": "/opt/cursor/artifacts/control_source_s02.mp4",
-        "zip_bytes": 699539
+        "zip_bytes": 699539,
+        "hero_still": "input/bundle/control_source/hero/s02_start.jpg",
+        "mask": "input/bundle/control_source/masks/s02_subject.png",
+        "reference_views": [
+          "front",
+          "three_quarter",
+          "side",
+          "jacket"
+        ],
+        "primary_id_view": "front"
       },
       {
         "id": "s03",
@@ -32,7 +50,16 @@
         "frames": 65,
         "zip": "control_source_s03_frames.zip",
         "mp4_artifact": "/opt/cursor/artifacts/control_source_s03.mp4",
-        "zip_bytes": 793400
+        "zip_bytes": 793400,
+        "hero_still": "input/bundle/control_source/hero/s03_start.jpg",
+        "mask": "input/bundle/control_source/masks/s03_subject.png",
+        "reference_views": [
+          "front",
+          "three_quarter",
+          "side",
+          "jacket"
+        ],
+        "primary_id_view": "jacket"
       },
       {
         "id": "s04",
@@ -41,20 +68,47 @@
         "frames": 65,
         "zip": "control_source_s04_frames.zip",
         "mp4_artifact": "/opt/cursor/artifacts/control_source_s04.mp4",
-        "zip_bytes": 611384
+        "zip_bytes": 611384,
+        "hero_still": "input/bundle/control_source/hero/s04_start.jpg",
+        "mask": "input/bundle/control_source/masks/s04_subject.png",
+        "reference_views": [
+          "front",
+          "three_quarter",
+          "side",
+          "jacket"
+        ],
+        "primary_id_view": "side"
       }
-    ]
+    ],
+    "identity": {
+      "sheet": "input/figur_a_sheet.png",
+      "views": {
+        "front": "input/bundle/control_source/id/front.jpg",
+        "three_quarter": "input/bundle/control_source/id/three_quarter.jpg",
+        "side": "input/bundle/control_source/id/side.jpg",
+        "jacket": "input/bundle/control_source/id/jacket.jpg"
+      },
+      "kaggle_artifact_dir": "ps2-pipeline/kaggle/artifacts/id"
+    },
+    "style_anchor": "input/bundle/control_source/style/ps2_anchor.jpg",
+    "overlap_frames": 8,
+    "feed": {
+      "motion": "canny_control_video",
+      "identity": "reference_images",
+      "roi": "subject_masks",
+      "bridge": "prev_segment_last_frame_as_extra_ref"
+    }
   },
-  "session_strategy": "load_model_once; checkpoint each segment; concat; no restarts",
+  "session_strategy": "load_model_once; reference_images; subject masks; last-frame bridge; checkpoint; concat",
   "wan_v2v": {
     "model_id": "Wan-AI/Wan2.1-VACE-1.3B-diffusers",
     "pipeline_class": "WanVACEPipeline",
     "diffusers_version": "0.44.0.dev0",
-    "started_at": "2026-12-06T01:41:14.990254+00:00",
-    "goal": "all segments back-to-back in one session (avoid Kaggle 2-session limit)",
-    "vram_notes": "sequential_cpu_offload + fp16; per-segment OOM ladder; model loaded once",
-    "vae_load_s": 8.0,
-    "pipe_load_s": 158.4,
+    "started_at": "2026-12-06T07:36:40.123153+00:00",
+    "goal": "feed identity+motion+roi+bridge in one session",
+    "vram_notes": "sequential_cpu_offload + fp16; reference_images id pack; per-seg OOM ladder",
+    "vae_load_s": 4.6,
+    "pipe_load_s": 155.8,
     "offload": "sequential_cpu_offload",
     "segments": [
       {
@@ -68,12 +122,14 @@
             "num_frames": 49,
             "fps": 12,
             "steps": 12,
-            "infer_s": 858.2,
+            "infer_s": 1111.3,
             "status": "ok"
           }
         ],
+        "primary_id_view": "three_quarter",
+        "n_reference_images": 5,
         "status": "ok",
-        "conditioning": "canny_control_video",
+        "conditioning": "canny+reference_images+subject_mask+prev_last_ref",
         "config": {
           "height": 832,
           "width": 480,
@@ -83,8 +139,8 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s01.mp4",
-        "output_bytes": 405289,
-        "infer_s": 858.2
+        "output_bytes": 560490,
+        "infer_s": 1111.3
       },
       {
         "id": "s02",
@@ -97,12 +153,14 @@
             "num_frames": 49,
             "fps": 12,
             "steps": 12,
-            "infer_s": 862.6,
+            "infer_s": 1189.9,
             "status": "ok"
           }
         ],
+        "primary_id_view": "front",
+        "n_reference_images": 6,
         "status": "ok",
-        "conditioning": "canny_control_video",
+        "conditioning": "canny+reference_images+subject_mask+prev_last_ref",
         "config": {
           "height": 832,
           "width": 480,
@@ -112,8 +170,8 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s02.mp4",
-        "output_bytes": 345809,
-        "infer_s": 862.6
+        "output_bytes": 383397,
+        "infer_s": 1189.9
       },
       {
         "id": "s03",
@@ -126,12 +184,14 @@
             "num_frames": 49,
             "fps": 12,
             "steps": 12,
-            "infer_s": 862.0,
+            "infer_s": 1199.3,
             "status": "ok"
           }
         ],
+        "primary_id_view": "jacket",
+        "n_reference_images": 6,
         "status": "ok",
-        "conditioning": "canny_control_video",
+        "conditioning": "canny+reference_images+subject_mask+prev_last_ref",
         "config": {
           "height": 832,
           "width": 480,
@@ -141,8 +201,8 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s03.mp4",
-        "output_bytes": 335149,
-        "infer_s": 862.0
+        "output_bytes": 513124,
+        "infer_s": 1199.3
       },
       {
         "id": "s04",
@@ -155,12 +215,14 @@
             "num_frames": 49,
             "fps": 12,
             "steps": 12,
-            "infer_s": 864.1,
+            "infer_s": 1195.0,
             "status": "ok"
           }
         ],
+        "primary_id_view": "side",
+        "n_reference_images": 6,
         "status": "ok",
-        "conditioning": "canny_control_video",
+        "conditioning": "canny+reference_images+subject_mask+prev_last_ref",
         "config": {
           "height": 832,
           "width": 480,
@@ -170,13 +232,13 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s04.mp4",
-        "output_bytes": 270188,
-        "infer_s": 864.1
+        "output_bytes": 611311,
+        "infer_s": 1195.0
       }
     ],
     "output_full_mp4": "/kaggle/working/v2v_full.mp4",
-    "output_full_bytes": 1354266,
-    "conditioning": "canny_control_video",
+    "output_full_bytes": 2066182,
+    "conditioning": "canny+reference_images+subject_mask+prev_last_ref",
     "locked_config": {
       "height": 832,
       "width": 480,
@@ -184,7 +246,8 @@
       "fps": 12,
       "steps": 12
     },
+    "n_base_reference_images": 4,
     "status": "ok",
-    "finished_at": "2026-12-06T02:41:41.208097+00:00"
+    "finished_at": "2026-12-06T08:57:50.129274+00:00"
   }
 }

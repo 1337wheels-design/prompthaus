@@ -57,9 +57,13 @@
     }
   ],
   "v2v": {
-    "conditioning": "mesh_lock_rgb_black_mask + depth_free_frames + compact_refs",
+    "conditioning": "keyframe_lock_rgb_black_mask + depth_free_frames + compact_refs",
+    "phase": "v2v_depth_keyframe_lock",
+    "kaggle_version_target": 25,
     "segment_bridge": "prev_last_as_video0_black_mask",
     "replace_canny": true,
-    "soft_seam_crossfade_s": 0.35
+    "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",
+    "soft_seam_crossfade_s": 0.35,
+    "mesh_locks": "planned_after_meshy_or_instantmesh"
   }
 }

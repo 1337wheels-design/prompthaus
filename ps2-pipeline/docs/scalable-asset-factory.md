@@ -86,12 +86,12 @@ Cabin: optional **blockout proxy** (Meshy prop or Blender cubes), not photogramm
 4. Render lock pack at fixed cameras → replace `locks/*.jpg`
 5. Commit locks + catalog; keep GLB out of git if large (Blob / release asset)
 
-### Phase 2 — Depth free frames (2)
+### Phase 2 — Depth free frames (2) — **IN FLIGHT (v25)**
 
-1. Run temporally consistent depth on control source (Video Depth Anything / DepthCrafter on Kaggle)
-2. Notebook: free indices use **depth RGB** (or normalized depth) instead of Canny
+1. ~~Run temporally consistent depth on control source~~ → **Depth Anything V2 Small** precompute in-notebook (all control frames before Wan load)
+2. Notebook `prep()` free indices use **depth RGB** instead of Canny
 3. Keep black-mask RGB locks at frame 0 / mid / prev_last bridge
-4. Relaunch single SaveAndRunAll → QA vs v24
+4. Kaggle SaveAndRunAll **v25** · phase `v2v_depth_keyframe_lock` · QA vs v24
 
 ### Phase 3 — Scale out
 

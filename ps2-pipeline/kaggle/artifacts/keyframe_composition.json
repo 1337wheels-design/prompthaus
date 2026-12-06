@@ -1,0 +1,161 @@
+{
+  "phase": "v28_keyframe_stable",
+  "strategy": "lowest_mutual_similarity_among_safe_anchors",
+  "seed": "a01",
+  "k": 6,
+  "avg_pairwise_similarity": 0.8721,
+  "camera_flip_after_s": 11.0,
+  "keyframes": [
+    {
+      "id": "a00",
+      "t_s": 0.0,
+      "role": "motion_context",
+      "note": "blurry backseat; driver back",
+      "file": "a00_t00s.jpg",
+      "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a00_t00s.jpg",
+      "camera_side": "pre_flip"
+    },
+    {
+      "id": "a01",
+      "t_s": 1.0,
+      "role": "identity_profile",
+      "note": "driver profile red jacket",
+      "file": "a01_t01s.jpg",
+      "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a01_t01s.jpg",
+      "camera_side": "pre_flip"
+    },
+    {
+      "id": "a07",
+      "t_s": 7.0,
+      "role": "wheel_hand",
+      "note": "steering wheel / instruments",
+      "file": "a07_t07s.jpg",
+      "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a07_t07s.jpg",
+      "camera_side": "pre_flip"
+    },
+    {
+      "id": "a12",
+      "t_s": 12.0,
+      "role": "hand_object",
+      "note": "hand + fog road",
+      "file": "a12_t12s.jpg",
+      "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a12_t12s.jpg",
+      "camera_side": "post_flip"
+    },
+    {
+      "id": "a13",
+      "t_s": 13.0,
+      "role": "identity_profile",
+      "note": "driver profile",
+      "file": "a13_t13s.jpg",
+      "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a13_t13s.jpg",
+      "camera_side": "post_flip"
+    },
+    {
+      "id": "a15",
+      "t_s": 15.0,
+      "role": "passenger_blur",
+      "note": "blurry other passenger",
+      "file": "a15_t15s.jpg",
+      "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a15_t15s.jpg",
+      "camera_side": "post_flip"
+    }
+  ],
+  "pre_flip": [
+    "a00",
+    "a01",
+    "a07"
+  ],
+  "post_flip": [
+    "a12",
+    "a13",
+    "a15"
+  ],
+  "excluded_nsfw": [
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "a09",
+    "a10",
+    "a11"
+  ],
+  "pairwise": [
+    {
+      "a": "a00",
+      "b": "a12",
+      "similarity": 0.7852
+    },
+    {
+      "a": "a07",
+      "b": "a12",
+      "similarity": 0.8041
+    },
+    {
+      "a": "a07",
+      "b": "a13",
+      "similarity": 0.8228
+    },
+    {
+      "a": "a00",
+      "b": "a13",
+      "similarity": 0.8258
+    },
+    {
+      "a": "a00",
+      "b": "a01",
+      "similarity": 0.8419
+    },
+    {
+      "a": "a01",
+      "b": "a07",
+      "similarity": 0.8451
+    },
+    {
+      "a": "a00",
+      "b": "a15",
+      "similarity": 0.8751
+    },
+    {
+      "a": "a13",
+      "b": "a15",
+      "similarity": 0.8808
+    },
+    {
+      "a": "a12",
+      "b": "a13",
+      "similarity": 0.9029
+    },
+    {
+      "a": "a00",
+      "b": "a07",
+      "similarity": 0.9098
+    },
+    {
+      "a": "a01",
+      "b": "a13",
+      "similarity": 0.9107
+    },
+    {
+      "a": "a12",
+      "b": "a15",
+      "similarity": 0.9163
+    },
+    {
+      "a": "a01",
+      "b": "a15",
+      "similarity": 0.9166
+    },
+    {
+      "a": "a07",
+      "b": "a15",
+      "similarity": 0.9189
+    },
+    {
+      "a": "a01",
+      "b": "a12",
+      "similarity": 0.9261
+    }
+  ]
+}

@@ -35,6 +35,24 @@
         "a02",
         "a03",
         "a04"
+      ],
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "locks/s01_f00.jpg",
+          "source": "hero/s01_start.jpg",
+          "role": "segment_start"
+        },
+        {
+          "index": 24,
+          "asset": "locks/s01_mid.jpg",
+          "source": "id/three_quarter.jpg",
+          "role": "mid_id",
+          "informed_by_anchor": "a01"
+        }
+      ],
+      "anchor_id_refs_soft": [
+        "a01"
       ]
     },
     {
@@ -67,6 +85,24 @@
         "a05",
         "a06",
         "a07"
+      ],
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "runtime:prev_last",
+          "fallback": "locks/s02_f00.jpg",
+          "role": "bridge_from_prev"
+        },
+        {
+          "index": 24,
+          "asset": "locks/s02_mid.jpg",
+          "source": "id/front.jpg",
+          "role": "mid_id",
+          "informed_by_anchor": "a08"
+        }
+      ],
+      "anchor_id_refs_soft": [
+        "a08"
       ]
     },
     {
@@ -101,7 +137,25 @@
         "a11",
         "a12"
       ],
-      "anchor_id_refs_note": "borrowed nearest prior clean driver profile (a08)"
+      "anchor_id_refs_note": "borrowed nearest prior clean driver profile (a08)",
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "runtime:prev_last",
+          "fallback": "locks/s03_f00.jpg",
+          "role": "bridge_from_prev"
+        },
+        {
+          "index": 24,
+          "asset": "locks/s03_mid.jpg",
+          "source": "id/jacket.jpg",
+          "role": "mid_id",
+          "informed_by_anchor": "a08"
+        }
+      ],
+      "anchor_id_refs_soft": [
+        "a08"
+      ]
     },
     {
       "id": "s04",
@@ -133,6 +187,24 @@
         "a14",
         "a15",
         "a16"
+      ],
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "runtime:prev_last",
+          "fallback": "locks/s04_f00.jpg",
+          "role": "bridge_from_prev"
+        },
+        {
+          "index": 24,
+          "asset": "locks/s04_mid.jpg",
+          "source": "id/side.jpg",
+          "role": "mid_id",
+          "informed_by_anchor": "a13"
+        }
+      ],
+      "anchor_id_refs_soft": [
+        "a13"
       ]
     }
   ],
@@ -149,10 +221,11 @@
   "style_anchor": "input/bundle/control_source/style/ps2_anchor.jpg",
   "overlap_frames": 8,
   "feed": {
-    "motion": "canny_control_video",
-    "identity": "reference_images",
-    "roi": "subject_masks",
-    "bridge": "prev_segment_last_frame_as_extra_ref"
+    "motion": "canny_on_free_frames",
+    "identity_soft": "reference_images_max_3",
+    "identity_hard": "black_mask_rgb_keyframe_locks",
+    "bridge": "prev_last_as_video0_black_mask",
+    "roi_legacy_soft_masks": "deprecated_for_v21"
   },
   "anchors_1fps": {
     "zip": "anchors_1fps.zip",
@@ -174,5 +247,7 @@
       "a10",
       "a11"
     ]
-  }
+  },
+  "lock_schedule": "lock_schedule.json",
+  "phase": "v2v_keyframe_lock"
 }

@@ -30,21 +30,22 @@ Do **not** launch a second kernel while this run is active.
 | `ps2-pipeline/kaggle/artifacts/control_source_manifest.json` | Segment index |
 | `ps2-pipeline/kaggle/artifacts/control_source_s0N_frames.zip` | 65 JPG frames / segment (git-friendly; `*.mp4` ignored) |
 
-## Method (Kaggle T4)
+## Method (Kaggle T4) — keyframe lock
 
 Notebook: [`kaggle/ps2_v2v_source_control.ipynb`](../kaggle/ps2_v2v_source_control.ipynb)
 
-1. Download manifest + frame zips + `id_pack.zip`  
-2. Build **Canny** control video per segment  
-3. Load **identity pack** (`reference_images`) + per-seg hero + subject masks  
-4. `WanVACEPipeline` 1.3B — bridge with previous segment last frame as extra ref  
+1. Download manifest + frame zips + `id_pack.zip` (+ `lock_schedule.json`)  
+2. Per frame: **lock** → PS2 RGB + mask `0` · **free** → Canny + mask `255`  
+3. Compact `reference_images` (≤3 ID views)  
+4. Bridge: previous last frame → next `video[0]` + black mask (pixel lock)  
 5. Sequential CPU offload; OOM ladder shared after first success  
 6. Concat all segment MP4s  
 
-Identity pack / schema details: [`identity-feedin.md`](identity-feedin.md)
+Why (v18/v20 failed with soft refs only): [`anchoring-first-principles.md`](anchoring-first-principles.md)  
+Identity pack / schema: [`identity-feedin.md`](identity-feedin.md)
 
 ## Limits
 
 - Fun Control 14B / Animate need more VRAM; 1.3B VACE is the T4 path.  
 - “Exact” means **same camera/subjects/timing via control**, not a pixel copy.  
-- Subject masks are soft ROI templates (not SAM) — improve if identity still drifts.
+- Soft subject masks alone are insufficient — use black-mask keyframe locks.

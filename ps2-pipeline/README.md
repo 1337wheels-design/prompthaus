@@ -14,7 +14,7 @@ Kaggle MCP setup (official `https://www.kaggle.com/mcp`): [`docs/kaggle-mcp-setu
 
 Exact source-clip V2V (control video → PS2 restyle): [`docs/v2v-source-control.md`](docs/v2v-source-control.md) · [`kaggle/ps2_v2v_source_control.ipynb`](kaggle/ps2_v2v_source_control.ipynb)
 
-Identity feed-in (ID pack + masks + schema): [`docs/identity-feedin.md`](docs/identity-feedin.md) · `input/bundle/control_source/`
+Identity feed-in / keyframe lock: [`docs/identity-feedin.md`](docs/identity-feedin.md) · [`docs/anchoring-first-principles.md`](docs/anchoring-first-principles.md) · [`docs/qa-v24-keyframe-lock.md`](docs/qa-v24-keyframe-lock.md) · `input/bundle/control_source/`
 
 ## Sicherheitsregeln (Laufzeit)
 

@@ -1,219 +1,218 @@
 {
-  "generated_at": "2026-12-06T17:11:36.949073+00:00",
-  "phase": "v2v_depth_keyframe_lock",
-  "source": "user iOS clip \u2192 black-mask RGB keyframe locks + Depth-Anything free frames; one Kaggle GPU session",
+  "generated_at": "2026-12-06T21:11:53.417182+00:00",
+  "phase": "v2v_rigid_pins",
+  "source": "user iOS clip \u2192 ~2s segments; scene-matched PS2 black-mask locks + Depth-Anything free frames; soft xfade concat",
   "manifest": {
     "source": "control_source.mp4",
     "duration_s": 17.163333,
-    "num_segments": 4,
+    "num_segments": 8,
     "segments": [
       {
         "id": "s01",
         "start_s": 0.0,
-        "duration_s": 4.291,
-        "frames": 65,
+        "duration_s": 2.145,
+        "frames": 32,
         "zip": "control_source_s01_frames.zip",
         "mp4_artifact": "/opt/cursor/artifacts/control_source_s01.mp4",
-        "zip_bytes": 829918,
+        "zip_bytes": 1569997,
         "hero_still": "input/bundle/control_source/hero/s01_start.jpg",
-        "mask": "input/bundle/control_source/masks/s01_subject.png",
-        "reference_views": [
-          "front",
-          "three_quarter",
-          "side",
-          "jacket"
-        ],
         "primary_id_view": "three_quarter",
-        "anchor_ids": [
-          "a00",
-          "a01",
-          "a02",
-          "a03",
-          "a04"
-        ],
-        "anchor_id_refs": [
-          "a01"
-        ],
-        "anchor_motion_only": [
-          "a00",
-          "a02",
-          "a03",
-          "a04"
-        ],
         "lock_frames": [
           {
             "index": 0,
             "asset": "locks/s01_f00.jpg",
             "source": "hero/s01_start.jpg",
-            "role": "segment_start"
+            "role": "segment_start",
+            "t_s": 0.0
           },
           {
-            "index": 24,
+            "index": 12,
             "asset": "locks/s01_mid.jpg",
-            "source": "id/three_quarter.jpg",
-            "role": "mid_id",
-            "informed_by_anchor": "a01"
+            "source": "scene_matched_ps2",
+            "role": "mid_scene",
+            "t_s": 1.072
           }
         ],
-        "anchor_id_refs_soft": [
-          "a01"
-        ]
+        "anchor_id_refs_soft": []
       },
       {
         "id": "s02",
-        "start_s": 4.291,
-        "duration_s": 4.291,
-        "frames": 65,
+        "start_s": 2.145,
+        "duration_s": 2.145,
+        "frames": 32,
         "zip": "control_source_s02_frames.zip",
         "mp4_artifact": "/opt/cursor/artifacts/control_source_s02.mp4",
-        "zip_bytes": 699539,
+        "zip_bytes": 1949812,
         "hero_still": "input/bundle/control_source/hero/s02_start.jpg",
-        "mask": "input/bundle/control_source/masks/s02_subject.png",
-        "reference_views": [
-          "front",
-          "three_quarter",
-          "side",
-          "jacket"
-        ],
-        "primary_id_view": "front",
-        "anchor_ids": [
-          "a05",
-          "a06",
-          "a07",
-          "a08"
-        ],
-        "anchor_id_refs": [
-          "a08"
-        ],
-        "anchor_motion_only": [
-          "a05",
-          "a06",
-          "a07"
-        ],
+        "primary_id_view": "three_quarter",
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
             "fallback": "locks/s02_f00.jpg",
-            "role": "bridge_from_prev"
-          },
-          {
-            "index": 24,
-            "asset": "locks/s02_mid.jpg",
-            "source": "id/front.jpg",
-            "role": "mid_id",
-            "informed_by_anchor": "a08"
+            "role": "bridge_from_prev",
+            "t_s": 2.145
           }
         ],
-        "anchor_id_refs_soft": [
-          "a08"
-        ]
+        "anchor_id_refs_soft": []
       },
       {
         "id": "s03",
-        "start_s": 8.582,
-        "duration_s": 4.291,
-        "frames": 65,
+        "start_s": 4.291,
+        "duration_s": 2.145,
+        "frames": 32,
         "zip": "control_source_s03_frames.zip",
         "mp4_artifact": "/opt/cursor/artifacts/control_source_s03.mp4",
-        "zip_bytes": 793400,
+        "zip_bytes": 1509903,
         "hero_still": "input/bundle/control_source/hero/s03_start.jpg",
-        "mask": "input/bundle/control_source/masks/s03_subject.png",
-        "reference_views": [
-          "front",
-          "three_quarter",
-          "side",
-          "jacket"
-        ],
         "primary_id_view": "jacket",
-        "anchor_ids": [
-          "a09",
-          "a10",
-          "a11",
-          "a12"
-        ],
-        "anchor_id_refs": [
-          "a08"
-        ],
-        "anchor_motion_only": [
-          "a09",
-          "a10",
-          "a11",
-          "a12"
-        ],
-        "anchor_id_refs_note": "borrowed nearest prior clean driver profile (a08)",
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
             "fallback": "locks/s03_f00.jpg",
-            "role": "bridge_from_prev"
-          },
-          {
-            "index": 24,
-            "asset": "locks/s03_mid.jpg",
-            "source": "id/jacket.jpg",
-            "role": "mid_id",
-            "informed_by_anchor": "a08"
+            "role": "bridge_from_prev",
+            "t_s": 4.291
           }
         ],
-        "anchor_id_refs_soft": [
-          "a08"
-        ]
+        "anchor_id_refs_soft": []
       },
       {
         "id": "s04",
-        "start_s": 12.872,
-        "duration_s": 4.291,
-        "frames": 65,
+        "start_s": 6.436,
+        "duration_s": 2.145,
+        "frames": 32,
         "zip": "control_source_s04_frames.zip",
         "mp4_artifact": "/opt/cursor/artifacts/control_source_s04.mp4",
-        "zip_bytes": 611384,
+        "zip_bytes": 1327124,
         "hero_still": "input/bundle/control_source/hero/s04_start.jpg",
-        "mask": "input/bundle/control_source/masks/s04_subject.png",
-        "reference_views": [
-          "front",
-          "three_quarter",
-          "side",
-          "jacket"
-        ],
-        "primary_id_view": "side",
-        "anchor_ids": [
-          "a13",
-          "a14",
-          "a15",
-          "a16"
-        ],
-        "anchor_id_refs": [
-          "a13"
-        ],
-        "anchor_motion_only": [
-          "a14",
-          "a15",
-          "a16"
-        ],
+        "primary_id_view": "jacket",
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
             "fallback": "locks/s04_f00.jpg",
-            "role": "bridge_from_prev"
+            "role": "bridge_from_prev",
+            "t_s": 6.436
+          },
+          {
+            "index": 12,
+            "asset": "locks/s04_mid.jpg",
+            "source": "scene_matched_ps2",
+            "role": "mid_scene",
+            "t_s": 7.508
+          }
+        ],
+        "anchor_id_refs_soft": []
+      },
+      {
+        "id": "s05",
+        "start_s": 8.582,
+        "duration_s": 2.145,
+        "frames": 32,
+        "zip": "control_source_s05_frames.zip",
+        "mp4_artifact": "/opt/cursor/artifacts/control_source_s05.mp4",
+        "zip_bytes": 1783129,
+        "hero_still": "input/bundle/control_source/hero/s05_start.jpg",
+        "primary_id_view": "front",
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s05_f00.jpg",
+            "role": "bridge_from_prev",
+            "t_s": 8.582
+          }
+        ],
+        "anchor_id_refs_soft": []
+      },
+      {
+        "id": "s06",
+        "start_s": 10.727,
+        "duration_s": 2.145,
+        "frames": 32,
+        "zip": "control_source_s06_frames.zip",
+        "mp4_artifact": "/opt/cursor/artifacts/control_source_s06.mp4",
+        "zip_bytes": 1454770,
+        "hero_still": "input/bundle/control_source/hero/s06_start.jpg",
+        "primary_id_view": "front",
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s06_f00.jpg",
+            "role": "bridge_from_prev",
+            "t_s": 10.727
+          },
+          {
+            "index": 12,
+            "asset": "locks/s06_mid.jpg",
+            "source": "scene_matched_ps2",
+            "role": "mid_scene",
+            "t_s": 11.799
           },
           {
             "index": 24,
-            "asset": "locks/s04_mid.jpg",
-            "source": "id/side.jpg",
-            "role": "mid_id",
-            "informed_by_anchor": "a13"
+            "asset": "locks/s06_last.jpg",
+            "source": "scene_matched_ps2",
+            "role": "segment_end",
+            "t_s": 12.871
           }
         ],
-        "anchor_id_refs_soft": [
-          "a13"
-        ]
+        "anchor_id_refs_soft": []
+      },
+      {
+        "id": "s07",
+        "start_s": 12.872,
+        "duration_s": 2.145,
+        "frames": 32,
+        "zip": "control_source_s07_frames.zip",
+        "mp4_artifact": "/opt/cursor/artifacts/control_source_s07.mp4",
+        "zip_bytes": 1243343,
+        "hero_still": "input/bundle/control_source/hero/s07_start.jpg",
+        "primary_id_view": "side",
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s07_f00.jpg",
+            "role": "bridge_from_prev",
+            "t_s": 12.872
+          }
+        ],
+        "anchor_id_refs_soft": []
+      },
+      {
+        "id": "s08",
+        "start_s": 15.018,
+        "duration_s": 2.145,
+        "frames": 32,
+        "zip": "control_source_s08_frames.zip",
+        "mp4_artifact": "/opt/cursor/artifacts/control_source_s08.mp4",
+        "zip_bytes": 1261459,
+        "hero_still": "input/bundle/control_source/hero/s08_start.jpg",
+        "primary_id_view": "side",
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s08_f00.jpg",
+            "role": "bridge_from_prev",
+            "t_s": 15.018
+          },
+          {
+            "index": 24,
+            "asset": "locks/s08_last.jpg",
+            "source": "scene_matched_ps2",
+            "role": "segment_end",
+            "t_s": 17.162
+          }
+        ],
+        "anchor_id_refs_soft": []
       }
     ],
     "identity": {
-      "sheet": "input/figur_a_sheet.png",
+      "pack": "id_pack.zip",
       "views": {
         "front": "input/bundle/control_source/id/front.jpg",
         "three_quarter": "input/bundle/control_source/id/three_quarter.jpg",
@@ -223,53 +222,47 @@
       "kaggle_artifact_dir": "ps2-pipeline/kaggle/artifacts/id"
     },
     "style_anchor": "input/bundle/control_source/style/ps2_anchor.jpg",
-    "overlap_frames": 8,
+    "overlap_frames": 4,
+    "soft_seam_crossfade_s": 0.3,
     "feed": {
-      "motion": "canny_on_free_frames",
+      "motion": "depth_anything_on_free_frames",
       "identity_soft": "reference_images_max_3",
-      "identity_hard": "black_mask_rgb_keyframe_locks",
+      "identity_hard": "black_mask_rgb_scene_matched_locks",
       "bridge": "prev_last_as_video0_black_mask",
-      "roi_legacy_soft_masks": "deprecated_for_v21"
-    },
-    "anchors_1fps": {
-      "zip": "anchors_1fps.zip",
-      "manifest": "anchors_1fps_manifest.json",
-      "count": 17,
-      "fps_sample": 1,
-      "id_ref_anchors": [
-        "a01",
-        "a08",
-        "a13"
-      ],
-      "nsfw_screen_anchors": [
-        "a02",
-        "a03",
-        "a04",
-        "a05",
-        "a06",
-        "a09",
-        "a10",
-        "a11"
-      ]
+      "concat": "ffmpeg_xfade_soft"
     },
     "lock_schedule": "lock_schedule.json",
-    "phase": "v2v_keyframe_lock"
+    "phase": "v2v_rigid_pins",
+    "experiment": {
+      "name": "v27_rigid_pins",
+      "num_frames_target": 25,
+      "lock_indices_default": [
+        0,
+        12,
+        24
+      ],
+      "segment_duration_s": 2.145,
+      "notes": "~2s segments; scene-matched PS2 locks; NSFW mid/last skipped"
+    }
   },
   "lock_schedule": {
-    "phase": "v2v_depth_keyframe_lock",
+    "phase": "v2v_rigid_pins",
     "model_slot_rules": {
-      "video_lock_frame": "PS2 RGB (hero / prev_last / id-pack view)",
-      "video_free_frame": "Canny of scrubbed source",
+      "video_lock_frame": "scene-matched PS2 RGB (hero/prev_last/mid/last)",
+      "video_free_frame": "Depth-Anything RGB",
       "mask_lock": 0,
       "mask_free": 255,
       "reference_images_max": 3,
-      "bridge": "prev_last -> next video[0] + black mask"
+      "bridge": "prev_last -> next video[0] + black mask",
+      "concat": "xfade soft seam"
     },
-    "num_frames_target": 49,
+    "num_frames_target": 25,
     "lock_indices_default": [
       0,
+      12,
       24
     ],
+    "soft_seam_crossfade_s": 0.3,
     "segments": [
       {
         "id": "s01",
@@ -278,20 +271,19 @@
             "index": 0,
             "asset": "locks/s01_f00.jpg",
             "source": "hero/s01_start.jpg",
-            "role": "segment_start"
+            "role": "segment_start",
+            "t_s": 0.0
           },
           {
-            "index": 24,
+            "index": 12,
             "asset": "locks/s01_mid.jpg",
-            "source": "id/three_quarter.jpg",
-            "role": "mid_id",
-            "informed_by_anchor": "a01"
+            "source": "scene_matched_ps2",
+            "role": "mid_scene",
+            "t_s": 1.072
           }
         ],
-        "anchor_id_refs_soft": [
-          "a01"
-        ],
-        "primary_id_view": "three_quarter"
+        "primary_id_view": "three_quarter",
+        "anchor_id_refs_soft": []
       },
       {
         "id": "s02",
@@ -300,20 +292,12 @@
             "index": 0,
             "asset": "runtime:prev_last",
             "fallback": "locks/s02_f00.jpg",
-            "role": "bridge_from_prev"
-          },
-          {
-            "index": 24,
-            "asset": "locks/s02_mid.jpg",
-            "source": "id/front.jpg",
-            "role": "mid_id",
-            "informed_by_anchor": "a08"
+            "role": "bridge_from_prev",
+            "t_s": 2.145
           }
         ],
-        "anchor_id_refs_soft": [
-          "a08"
-        ],
-        "primary_id_view": "front"
+        "primary_id_view": "three_quarter",
+        "anchor_id_refs_soft": []
       },
       {
         "id": "s03",
@@ -322,21 +306,12 @@
             "index": 0,
             "asset": "runtime:prev_last",
             "fallback": "locks/s03_f00.jpg",
-            "role": "bridge_from_prev"
-          },
-          {
-            "index": 24,
-            "asset": "locks/s03_mid.jpg",
-            "source": "id/jacket.jpg",
-            "role": "mid_id",
-            "informed_by_anchor": "a08"
+            "role": "bridge_from_prev",
+            "t_s": 4.291
           }
         ],
-        "anchor_id_refs_soft": [
-          "a08"
-        ],
         "primary_id_view": "jacket",
-        "note": "no clean ID in window; mid lock from pack, informed by nearest a08"
+        "anchor_id_refs_soft": []
       },
       {
         "id": "s04",
@@ -345,199 +320,421 @@
             "index": 0,
             "asset": "runtime:prev_last",
             "fallback": "locks/s04_f00.jpg",
-            "role": "bridge_from_prev"
+            "role": "bridge_from_prev",
+            "t_s": 6.436
+          },
+          {
+            "index": 12,
+            "asset": "locks/s04_mid.jpg",
+            "source": "scene_matched_ps2",
+            "role": "mid_scene",
+            "t_s": 7.508
+          }
+        ],
+        "primary_id_view": "jacket",
+        "anchor_id_refs_soft": []
+      },
+      {
+        "id": "s05",
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s05_f00.jpg",
+            "role": "bridge_from_prev",
+            "t_s": 8.582
+          }
+        ],
+        "primary_id_view": "front",
+        "anchor_id_refs_soft": []
+      },
+      {
+        "id": "s06",
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s06_f00.jpg",
+            "role": "bridge_from_prev",
+            "t_s": 10.727
+          },
+          {
+            "index": 12,
+            "asset": "locks/s06_mid.jpg",
+            "source": "scene_matched_ps2",
+            "role": "mid_scene",
+            "t_s": 11.799
           },
           {
             "index": 24,
-            "asset": "locks/s04_mid.jpg",
-            "source": "id/side.jpg",
-            "role": "mid_id",
-            "informed_by_anchor": "a13"
+            "asset": "locks/s06_last.jpg",
+            "source": "scene_matched_ps2",
+            "role": "segment_end",
+            "t_s": 12.871
           }
         ],
-        "anchor_id_refs_soft": [
-          "a13"
+        "primary_id_view": "front",
+        "anchor_id_refs_soft": []
+      },
+      {
+        "id": "s07",
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s07_f00.jpg",
+            "role": "bridge_from_prev",
+            "t_s": 12.872
+          }
         ],
-        "primary_id_view": "side"
+        "primary_id_view": "side",
+        "anchor_id_refs_soft": []
+      },
+      {
+        "id": "s08",
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s08_f00.jpg",
+            "role": "bridge_from_prev",
+            "t_s": 15.018
+          },
+          {
+            "index": 24,
+            "asset": "locks/s08_last.jpg",
+            "source": "scene_matched_ps2",
+            "role": "segment_end",
+            "t_s": 17.162
+          }
+        ],
+        "primary_id_view": "side",
+        "anchor_id_refs_soft": []
       }
     ],
     "reference_images": [
-      "id/front.jpg",
-      "id/three_quarter.jpg",
-      "id/jacket.jpg"
+      "front.jpg",
+      "three_quarter.jpg",
+      "jacket.jpg"
     ],
-    "do_not_rgb_lock": {
-      "nsfw_screen_anchors": [
-        "a02",
-        "a03",
-        "a04",
-        "a05",
-        "a06",
-        "a09",
-        "a10",
-        "a11"
-      ],
-      "passenger_anchors": [
-        "a14",
-        "a15",
-        "a16"
-      ]
-    },
+    "do_not_rgb_lock": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      14,
+      15,
+      16
+    ],
     "free_frame_control": "depth_anything_v2_small",
-    "notes": " | v25: free frames use Depth-Anything RGB (not Canny)"
+    "notes": "v27: ~2s segs; locks [0,mid,last] scene-matched; skip NSFW/passenger RGB pins"
   },
-  "session_strategy": "depth_all_frames_first; load_model_once; video+mask keyframe locks; prev_last bridge; compact refs; checkpoint; concat",
+  "session_strategy": "depth_all_frames_first; load_model_once; dense scene locks; prev_last bridge; compact refs; checkpoint; xfade concat",
   "wan_v2v": {
     "model_id": "Wan-AI/Wan2.1-VACE-1.3B-diffusers",
     "pipeline_class": "WanVACEPipeline",
     "diffusers_version": "0.44.0.dev0",
-    "started_at": "2026-12-06T17:12:42.790657+00:00",
-    "goal": "pixel keyframe locks + depth free frames for cabin grounding; compact ID refs",
-    "vram_notes": "depth precompute then sequential_cpu_offload + fp16; \u22643 reference_images",
+    "started_at": "2026-12-06T21:12:57.929408+00:00",
+    "goal": "rigid pins: short segments + scene-matched locks + depth free frames",
+    "vram_notes": "depth precompute then sequential_cpu_offload + fp16; \u22643 reference_images; prefer 25f",
     "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",
-    "depth_precompute_s": 40.1,
-    "vae_load_s": 3.8,
-    "pipe_load_s": 145.1,
+    "depth_precompute_s": 38.5,
+    "vae_load_s": 4.0,
+    "pipe_load_s": 158.8,
     "offload": "sequential_cpu_offload",
     "segments": [
       {
         "id": "s01",
         "start_s": 0.0,
-        "source_duration_s": 4.291,
+        "source_duration_s": 2.145,
         "attempts": [
           {
             "height": 832,
             "width": 480,
-            "num_frames": 49,
+            "num_frames": 25,
             "fps": 12,
             "steps": 12,
             "lock_indices": [
               0,
-              24
+              12
             ],
-            "infer_s": 1046.4,
+            "infer_s": 532.4,
             "status": "ok"
           }
         ],
         "primary_id_view": "three_quarter",
-        "conditioning": "keyframe_lock+depth_free+compact_refs",
+        "conditioning": "rigid_pins+depth_free+compact_refs",
         "status": "ok",
         "lock_indices": [
           0,
-          24
+          12
         ],
         "n_reference_images": 3,
         "config": {
           "height": 832,
           "width": 480,
-          "num_frames": 49,
+          "num_frames": 25,
           "fps": 12,
           "steps": 12,
-          "duration_s": 4.08
+          "duration_s": 2.08
         },
         "output_mp4": "/kaggle/working/v2v_s01.mp4",
-        "output_bytes": 425409,
-        "infer_s": 1046.4
+        "output_bytes": 294977,
+        "infer_s": 532.4
       },
       {
         "id": "s02",
-        "start_s": 4.291,
-        "source_duration_s": 4.291,
+        "start_s": 2.145,
+        "source_duration_s": 2.145,
         "attempts": [
           {
             "height": 832,
             "width": 480,
-            "num_frames": 49,
+            "num_frames": 25,
             "fps": 12,
             "steps": 12,
             "lock_indices": [
-              0,
-              24
+              0
             ],
-            "infer_s": 1045.1,
+            "infer_s": 527.9,
             "status": "ok"
           }
         ],
-        "primary_id_view": "front",
-        "conditioning": "keyframe_lock+depth_free+compact_refs",
+        "primary_id_view": "three_quarter",
+        "conditioning": "rigid_pins+depth_free+compact_refs",
         "status": "ok",
         "lock_indices": [
-          0,
-          24
+          0
         ],
         "n_reference_images": 3,
         "config": {
           "height": 832,
           "width": 480,
-          "num_frames": 49,
+          "num_frames": 25,
           "fps": 12,
           "steps": 12,
-          "duration_s": 4.08
+          "duration_s": 2.08
         },
         "output_mp4": "/kaggle/working/v2v_s02.mp4",
-        "output_bytes": 506508,
-        "infer_s": 1045.1
+        "output_bytes": 338843,
+        "infer_s": 527.9
       },
       {
         "id": "s03",
-        "start_s": 8.582,
-        "source_duration_s": 4.291,
+        "start_s": 4.291,
+        "source_duration_s": 2.145,
         "attempts": [
           {
             "height": 832,
             "width": 480,
-            "num_frames": 49,
+            "num_frames": 25,
             "fps": 12,
             "steps": 12,
             "lock_indices": [
-              0,
-              24
+              0
             ],
-            "infer_s": 1047.3,
+            "infer_s": 528.4,
             "status": "ok"
           }
         ],
         "primary_id_view": "jacket",
-        "conditioning": "keyframe_lock+depth_free+compact_refs",
+        "conditioning": "rigid_pins+depth_free+compact_refs",
+        "status": "ok",
+        "lock_indices": [
+          0
+        ],
+        "n_reference_images": 3,
+        "config": {
+          "height": 832,
+          "width": 480,
+          "num_frames": 25,
+          "fps": 12,
+          "steps": 12,
+          "duration_s": 2.08
+        },
+        "output_mp4": "/kaggle/working/v2v_s03.mp4",
+        "output_bytes": 222475,
+        "infer_s": 528.4
+      },
+      {
+        "id": "s04",
+        "start_s": 6.436,
+        "source_duration_s": 2.145,
+        "attempts": [
+          {
+            "height": 832,
+            "width": 480,
+            "num_frames": 25,
+            "fps": 12,
+            "steps": 12,
+            "lock_indices": [
+              0,
+              12
+            ],
+            "infer_s": 528.3,
+            "status": "ok"
+          }
+        ],
+        "primary_id_view": "jacket",
+        "conditioning": "rigid_pins+depth_free+compact_refs",
         "status": "ok",
         "lock_indices": [
           0,
+          12
+        ],
+        "n_reference_images": 3,
+        "config": {
+          "height": 832,
+          "width": 480,
+          "num_frames": 25,
+          "fps": 12,
+          "steps": 12,
+          "duration_s": 2.08
+        },
+        "output_mp4": "/kaggle/working/v2v_s04.mp4",
+        "output_bytes": 247820,
+        "infer_s": 528.3
+      },
+      {
+        "id": "s05",
+        "start_s": 8.582,
+        "source_duration_s": 2.145,
+        "attempts": [
+          {
+            "height": 832,
+            "width": 480,
+            "num_frames": 25,
+            "fps": 12,
+            "steps": 12,
+            "lock_indices": [
+              0
+            ],
+            "infer_s": 527.6,
+            "status": "ok"
+          }
+        ],
+        "primary_id_view": "front",
+        "conditioning": "rigid_pins+depth_free+compact_refs",
+        "status": "ok",
+        "lock_indices": [
+          0
+        ],
+        "n_reference_images": 3,
+        "config": {
+          "height": 832,
+          "width": 480,
+          "num_frames": 25,
+          "fps": 12,
+          "steps": 12,
+          "duration_s": 2.08
+        },
+        "output_mp4": "/kaggle/working/v2v_s05.mp4",
+        "output_bytes": 228284,
+        "infer_s": 527.6
+      },
+      {
+        "id": "s06",
+        "start_s": 10.727,
+        "source_duration_s": 2.145,
+        "attempts": [
+          {
+            "height": 832,
+            "width": 480,
+            "num_frames": 25,
+            "fps": 12,
+            "steps": 12,
+            "lock_indices": [
+              0,
+              12,
+              24
+            ],
+            "infer_s": 528.4,
+            "status": "ok"
+          }
+        ],
+        "primary_id_view": "front",
+        "conditioning": "rigid_pins+depth_free+compact_refs",
+        "status": "ok",
+        "lock_indices": [
+          0,
+          12,
           24
         ],
         "n_reference_images": 3,
         "config": {
           "height": 832,
           "width": 480,
-          "num_frames": 49,
+          "num_frames": 25,
           "fps": 12,
           "steps": 12,
-          "duration_s": 4.08
+          "duration_s": 2.08
         },
-        "output_mp4": "/kaggle/working/v2v_s03.mp4",
-        "output_bytes": 211532,
-        "infer_s": 1047.3
+        "output_mp4": "/kaggle/working/v2v_s06.mp4",
+        "output_bytes": 333788,
+        "infer_s": 528.4
       },
       {
-        "id": "s04",
+        "id": "s07",
         "start_s": 12.872,
-        "source_duration_s": 4.291,
+        "source_duration_s": 2.145,
         "attempts": [
           {
             "height": 832,
             "width": 480,
-            "num_frames": 49,
+            "num_frames": 25,
+            "fps": 12,
+            "steps": 12,
+            "lock_indices": [
+              0
+            ],
+            "infer_s": 528.5,
+            "status": "ok"
+          }
+        ],
+        "primary_id_view": "side",
+        "conditioning": "rigid_pins+depth_free+compact_refs",
+        "status": "ok",
+        "lock_indices": [
+          0
+        ],
+        "n_reference_images": 3,
+        "config": {
+          "height": 832,
+          "width": 480,
+          "num_frames": 25,
+          "fps": 12,
+          "steps": 12,
+          "duration_s": 2.08
+        },
+        "output_mp4": "/kaggle/working/v2v_s07.mp4",
+        "output_bytes": 175176,
+        "infer_s": 528.5
+      },
+      {
+        "id": "s08",
+        "start_s": 15.018,
+        "source_duration_s": 2.145,
+        "attempts": [
+          {
+            "height": 832,
+            "width": 480,
+            "num_frames": 25,
             "fps": 12,
             "steps": 12,
             "lock_indices": [
               0,
               24
             ],
-            "infer_s": 1045.6,
+            "infer_s": 527.6,
             "status": "ok"
           }
         ],
         "primary_id_view": "side",
-        "conditioning": "keyframe_lock+depth_free+compact_refs",
+        "conditioning": "rigid_pins+depth_free+compact_refs",
         "status": "ok",
         "lock_indices": [
           0,
@@ -547,28 +744,33 @@
         "config": {
           "height": 832,
           "width": 480,
-          "num_frames": 49,
+          "num_frames": 25,
           "fps": 12,
           "steps": 12,
-          "duration_s": 4.08
+          "duration_s": 2.08
         },
-        "output_mp4": "/kaggle/working/v2v_s04.mp4",
-        "output_bytes": 517436,
-        "infer_s": 1045.6
+        "output_mp4": "/kaggle/working/v2v_s08.mp4",
+        "output_bytes": 223286,
+        "infer_s": 527.6
       }
     ],
+    "concat": {
+      "mode": "xfade",
+      "crossfade_s": 0.3,
+      "seg_duration_s": 2.0833333333333335
+    },
     "output_full_mp4": "/kaggle/working/v2v_full.mp4",
-    "output_full_bytes": 1658848,
-    "conditioning": "keyframe_lock+depth_free+compact_refs",
+    "output_full_bytes": 2053901,
+    "conditioning": "rigid_pins+depth_free+compact_refs",
     "locked_config": {
       "height": 832,
       "width": 480,
-      "num_frames": 49,
+      "num_frames": 25,
       "fps": 12,
       "steps": 12
     },
     "n_base_reference_images": 3,
     "status": "ok",
-    "finished_at": "2026-12-06T18:25:49.021631+00:00"
+    "finished_at": "2026-12-06T22:27:13.513976+00:00"
   }
 }

@@ -1,18 +1,21 @@
 {
-  "phase": "v2v_depth_keyframe_lock",
+  "phase": "v2v_rigid_pins",
   "model_slot_rules": {
-    "video_lock_frame": "PS2 RGB (hero / prev_last / id-pack view)",
-    "video_free_frame": "Canny of scrubbed source",
+    "video_lock_frame": "scene-matched PS2 RGB (hero/prev_last/mid/last)",
+    "video_free_frame": "Depth-Anything RGB",
     "mask_lock": 0,
     "mask_free": 255,
     "reference_images_max": 3,
-    "bridge": "prev_last -> next video[0] + black mask"
+    "bridge": "prev_last -> next video[0] + black mask",
+    "concat": "xfade soft seam"
   },
-  "num_frames_target": 49,
+  "num_frames_target": 25,
   "lock_indices_default": [
     0,
+    12,
     24
   ],
+  "soft_seam_crossfade_s": 0.3,
   "segments": [
     {
       "id": "s01",
@@ -21,20 +24,19 @@
           "index": 0,
           "asset": "locks/s01_f00.jpg",
           "source": "hero/s01_start.jpg",
-          "role": "segment_start"
+          "role": "segment_start",
+          "t_s": 0.0
         },
         {
-          "index": 24,
+          "index": 12,
           "asset": "locks/s01_mid.jpg",
-          "source": "id/three_quarter.jpg",
-          "role": "mid_id",
-          "informed_by_anchor": "a01"
+          "source": "scene_matched_ps2",
+          "role": "mid_scene",
+          "t_s": 1.072
         }
       ],
-      "anchor_id_refs_soft": [
-        "a01"
-      ],
-      "primary_id_view": "three_quarter"
+      "primary_id_view": "three_quarter",
+      "anchor_id_refs_soft": []
     },
     {
       "id": "s02",
@@ -43,20 +45,12 @@
           "index": 0,
           "asset": "runtime:prev_last",
           "fallback": "locks/s02_f00.jpg",
-          "role": "bridge_from_prev"
-        },
-        {
-          "index": 24,
-          "asset": "locks/s02_mid.jpg",
-          "source": "id/front.jpg",
-          "role": "mid_id",
-          "informed_by_anchor": "a08"
+          "role": "bridge_from_prev",
+          "t_s": 2.145
         }
       ],
-      "anchor_id_refs_soft": [
-        "a08"
-      ],
-      "primary_id_view": "front"
+      "primary_id_view": "three_quarter",
+      "anchor_id_refs_soft": []
     },
     {
       "id": "s03",
@@ -65,21 +59,12 @@
           "index": 0,
           "asset": "runtime:prev_last",
           "fallback": "locks/s03_f00.jpg",
-          "role": "bridge_from_prev"
-        },
-        {
-          "index": 24,
-          "asset": "locks/s03_mid.jpg",
-          "source": "id/jacket.jpg",
-          "role": "mid_id",
-          "informed_by_anchor": "a08"
+          "role": "bridge_from_prev",
+          "t_s": 4.291
         }
       ],
-      "anchor_id_refs_soft": [
-        "a08"
-      ],
       "primary_id_view": "jacket",
-      "note": "no clean ID in window; mid lock from pack, informed by nearest a08"
+      "anchor_id_refs_soft": []
     },
     {
       "id": "s04",
@@ -88,44 +73,116 @@
           "index": 0,
           "asset": "runtime:prev_last",
           "fallback": "locks/s04_f00.jpg",
-          "role": "bridge_from_prev"
+          "role": "bridge_from_prev",
+          "t_s": 6.436
+        },
+        {
+          "index": 12,
+          "asset": "locks/s04_mid.jpg",
+          "source": "scene_matched_ps2",
+          "role": "mid_scene",
+          "t_s": 7.508
+        }
+      ],
+      "primary_id_view": "jacket",
+      "anchor_id_refs_soft": []
+    },
+    {
+      "id": "s05",
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "runtime:prev_last",
+          "fallback": "locks/s05_f00.jpg",
+          "role": "bridge_from_prev",
+          "t_s": 8.582
+        }
+      ],
+      "primary_id_view": "front",
+      "anchor_id_refs_soft": []
+    },
+    {
+      "id": "s06",
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "runtime:prev_last",
+          "fallback": "locks/s06_f00.jpg",
+          "role": "bridge_from_prev",
+          "t_s": 10.727
+        },
+        {
+          "index": 12,
+          "asset": "locks/s06_mid.jpg",
+          "source": "scene_matched_ps2",
+          "role": "mid_scene",
+          "t_s": 11.799
         },
         {
           "index": 24,
-          "asset": "locks/s04_mid.jpg",
-          "source": "id/side.jpg",
-          "role": "mid_id",
-          "informed_by_anchor": "a13"
+          "asset": "locks/s06_last.jpg",
+          "source": "scene_matched_ps2",
+          "role": "segment_end",
+          "t_s": 12.871
         }
       ],
-      "anchor_id_refs_soft": [
-        "a13"
+      "primary_id_view": "front",
+      "anchor_id_refs_soft": []
+    },
+    {
+      "id": "s07",
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "runtime:prev_last",
+          "fallback": "locks/s07_f00.jpg",
+          "role": "bridge_from_prev",
+          "t_s": 12.872
+        }
       ],
-      "primary_id_view": "side"
+      "primary_id_view": "side",
+      "anchor_id_refs_soft": []
+    },
+    {
+      "id": "s08",
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "runtime:prev_last",
+          "fallback": "locks/s08_f00.jpg",
+          "role": "bridge_from_prev",
+          "t_s": 15.018
+        },
+        {
+          "index": 24,
+          "asset": "locks/s08_last.jpg",
+          "source": "scene_matched_ps2",
+          "role": "segment_end",
+          "t_s": 17.162
+        }
+      ],
+      "primary_id_view": "side",
+      "anchor_id_refs_soft": []
     }
   ],
   "reference_images": [
-    "id/front.jpg",
-    "id/three_quarter.jpg",
-    "id/jacket.jpg"
+    "front.jpg",
+    "three_quarter.jpg",
+    "jacket.jpg"
   ],
-  "do_not_rgb_lock": {
-    "nsfw_screen_anchors": [
-      "a02",
-      "a03",
-      "a04",
-      "a05",
-      "a06",
-      "a09",
-      "a10",
-      "a11"
-    ],
-    "passenger_anchors": [
-      "a14",
-      "a15",
-      "a16"
-    ]
-  },
+  "do_not_rgb_lock": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11,
+    14,
+    15,
+    16
+  ],
   "free_frame_control": "depth_anything_v2_small",
-  "notes": " | v26: Depth-Anything free frames validated (QA 3/5); mid-lock sheet flashes + s03 blackout remain"
+  "notes": "v27: ~2s segs; locks [0,mid,last] scene-matched; skip NSFW/passenger RGB pins"
 }

@@ -26,20 +26,21 @@ Do **not** launch a second kernel while this run is active.
 | Path | Role |
 |---|---|
 | `/opt/cursor/artifacts/control_source.mp4` | Full user upload (~17.2s) on Cloud Agent |
-| `/opt/cursor/artifacts/control_source_s0N.mp4` | Equal ~4.29s segments |
+| `/opt/cursor/artifacts/control_source_s0N.mp4` | v27: eight ~2.15s segments (was four ~4.29s) |
 | `ps2-pipeline/kaggle/artifacts/control_source_manifest.json` | Segment index |
-| `ps2-pipeline/kaggle/artifacts/control_source_s0N_frames.zip` | 65 JPG frames / segment (git-friendly; `*.mp4` ignored) |
+| `ps2-pipeline/kaggle/artifacts/control_source_s0N_frames.zip` | ~32 JPG frames / segment (git-friendly; `*.mp4` ignored) |
 
-## Method (Kaggle T4) — keyframe lock
+## Method (Kaggle T4) — rigid pins (v27)
 
 Notebook: [`kaggle/ps2_v2v_source_control.ipynb`](../kaggle/ps2_v2v_source_control.ipynb)
 
 1. Download manifest + frame zips + `id_pack.zip` (+ `lock_schedule.json`)  
-2. Per frame: **lock** → PS2 RGB + mask `0` · **free** → Canny + mask `255`  
-3. Compact `reference_images` (≤3 ID views)  
-4. Bridge: previous last frame → next `video[0]` + black mask (pixel lock)  
-5. Sequential CPU offload; OOM ladder shared after first success  
-6. Concat all segment MP4s  
+2. Per frame: **lock** → scene-matched PS2 RGB + mask `0` · **free** → Depth-Anything RGB + mask `255`  
+3. Prefer **25f @ 12fps**; locks at start/mid/last (skip NSFW mid/last)  
+4. Compact `reference_images` (≤3 ID views)  
+5. Bridge: previous last frame → next `video[0]` + black mask  
+6. Soft `xfade` concat (~0.3s)  
+7. Builder: [`scripts/build_rigid_pins_bundle.py`](../scripts/build_rigid_pins_bundle.py)
 
 Why (v18/v20 failed with soft refs only): [`anchoring-first-principles.md`](anchoring-first-principles.md)  
 Identity pack / schema: [`identity-feedin.md`](identity-feedin.md)

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T07:35:34.687660+00:00",
-  "phase": "v2v_identity_feedin_all_segments_one_session",
+  "generated_at": "2026-12-06T09:51:27.168501+00:00",
+  "phase": "v2v_identity_feedin_1fps_anchors",
   "source": "user iOS clip \u2192 identity pack + canny + masks; one Kaggle GPU session",
   "manifest": {
     "source": "control_source.mp4",
@@ -23,7 +23,23 @@
           "side",
           "jacket"
         ],
-        "primary_id_view": "three_quarter"
+        "primary_id_view": "three_quarter",
+        "anchor_ids": [
+          "a00",
+          "a01",
+          "a02",
+          "a03",
+          "a04"
+        ],
+        "anchor_id_refs": [
+          "a01"
+        ],
+        "anchor_motion_only": [
+          "a00",
+          "a02",
+          "a03",
+          "a04"
+        ]
       },
       {
         "id": "s02",
@@ -41,7 +57,21 @@
           "side",
           "jacket"
         ],
-        "primary_id_view": "front"
+        "primary_id_view": "front",
+        "anchor_ids": [
+          "a05",
+          "a06",
+          "a07",
+          "a08"
+        ],
+        "anchor_id_refs": [
+          "a08"
+        ],
+        "anchor_motion_only": [
+          "a05",
+          "a06",
+          "a07"
+        ]
       },
       {
         "id": "s03",
@@ -59,7 +89,23 @@
           "side",
           "jacket"
         ],
-        "primary_id_view": "jacket"
+        "primary_id_view": "jacket",
+        "anchor_ids": [
+          "a09",
+          "a10",
+          "a11",
+          "a12"
+        ],
+        "anchor_id_refs": [
+          "a08"
+        ],
+        "anchor_motion_only": [
+          "a09",
+          "a10",
+          "a11",
+          "a12"
+        ],
+        "anchor_id_refs_note": "borrowed nearest prior clean driver profile (a08)"
       },
       {
         "id": "s04",
@@ -77,7 +123,21 @@
           "side",
           "jacket"
         ],
-        "primary_id_view": "side"
+        "primary_id_view": "side",
+        "anchor_ids": [
+          "a13",
+          "a14",
+          "a15",
+          "a16"
+        ],
+        "anchor_id_refs": [
+          "a13"
+        ],
+        "anchor_motion_only": [
+          "a14",
+          "a15",
+          "a16"
+        ]
       }
     ],
     "identity": {
@@ -97,6 +157,27 @@
       "identity": "reference_images",
       "roi": "subject_masks",
       "bridge": "prev_segment_last_frame_as_extra_ref"
+    },
+    "anchors_1fps": {
+      "zip": "anchors_1fps.zip",
+      "manifest": "anchors_1fps_manifest.json",
+      "count": 17,
+      "fps_sample": 1,
+      "id_ref_anchors": [
+        "a01",
+        "a08",
+        "a13"
+      ],
+      "nsfw_screen_anchors": [
+        "a02",
+        "a03",
+        "a04",
+        "a05",
+        "a06",
+        "a09",
+        "a10",
+        "a11"
+      ]
     }
   },
   "session_strategy": "load_model_once; reference_images; subject masks; last-frame bridge; checkpoint; concat",
@@ -104,11 +185,11 @@
     "model_id": "Wan-AI/Wan2.1-VACE-1.3B-diffusers",
     "pipeline_class": "WanVACEPipeline",
     "diffusers_version": "0.44.0.dev0",
-    "started_at": "2026-12-06T07:36:40.123153+00:00",
-    "goal": "feed identity+motion+roi+bridge in one session",
+    "started_at": "2026-12-06T09:52:36.336918+00:00",
+    "goal": "feed identity+1fps anchors+motion+roi+bridge in one session",
     "vram_notes": "sequential_cpu_offload + fp16; reference_images id pack; per-seg OOM ladder",
     "vae_load_s": 4.6,
-    "pipe_load_s": 155.8,
+    "pipe_load_s": 146.1,
     "offload": "sequential_cpu_offload",
     "segments": [
       {
@@ -122,12 +203,15 @@
             "num_frames": 49,
             "fps": 12,
             "steps": 12,
-            "infer_s": 1111.3,
+            "infer_s": 1349.1,
             "status": "ok"
           }
         ],
         "primary_id_view": "three_quarter",
-        "n_reference_images": 5,
+        "n_reference_images": 6,
+        "anchor_id_refs": [
+          "a01"
+        ],
         "status": "ok",
         "conditioning": "canny+reference_images+subject_mask+prev_last_ref",
         "config": {
@@ -139,8 +223,8 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s01.mp4",
-        "output_bytes": 560490,
-        "infer_s": 1111.3
+        "output_bytes": 439612,
+        "infer_s": 1349.1
       },
       {
         "id": "s02",
@@ -153,12 +237,15 @@
             "num_frames": 49,
             "fps": 12,
             "steps": 12,
-            "infer_s": 1189.9,
+            "infer_s": 1472.4,
             "status": "ok"
           }
         ],
         "primary_id_view": "front",
-        "n_reference_images": 6,
+        "n_reference_images": 7,
+        "anchor_id_refs": [
+          "a08"
+        ],
         "status": "ok",
         "conditioning": "canny+reference_images+subject_mask+prev_last_ref",
         "config": {
@@ -170,8 +257,8 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s02.mp4",
-        "output_bytes": 383397,
-        "infer_s": 1189.9
+        "output_bytes": 359891,
+        "infer_s": 1472.4
       },
       {
         "id": "s03",
@@ -184,12 +271,15 @@
             "num_frames": 49,
             "fps": 12,
             "steps": 12,
-            "infer_s": 1199.3,
+            "infer_s": 1470.7,
             "status": "ok"
           }
         ],
         "primary_id_view": "jacket",
-        "n_reference_images": 6,
+        "n_reference_images": 7,
+        "anchor_id_refs": [
+          "a08"
+        ],
         "status": "ok",
         "conditioning": "canny+reference_images+subject_mask+prev_last_ref",
         "config": {
@@ -201,8 +291,8 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s03.mp4",
-        "output_bytes": 513124,
-        "infer_s": 1199.3
+        "output_bytes": 447528,
+        "infer_s": 1470.7
       },
       {
         "id": "s04",
@@ -215,12 +305,15 @@
             "num_frames": 49,
             "fps": 12,
             "steps": 12,
-            "infer_s": 1195.0,
+            "infer_s": 1469.4,
             "status": "ok"
           }
         ],
         "primary_id_view": "side",
-        "n_reference_images": 6,
+        "n_reference_images": 7,
+        "anchor_id_refs": [
+          "a13"
+        ],
         "status": "ok",
         "conditioning": "canny+reference_images+subject_mask+prev_last_ref",
         "config": {
@@ -232,12 +325,12 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s04.mp4",
-        "output_bytes": 611311,
-        "infer_s": 1195.0
+        "output_bytes": 540750,
+        "infer_s": 1469.4
       }
     ],
     "output_full_mp4": "/kaggle/working/v2v_full.mp4",
-    "output_full_bytes": 2066182,
+    "output_full_bytes": 1785715,
     "conditioning": "canny+reference_images+subject_mask+prev_last_ref",
     "locked_config": {
       "height": 832,
@@ -248,6 +341,6 @@
     },
     "n_base_reference_images": 4,
     "status": "ok",
-    "finished_at": "2026-12-06T08:57:50.129274+00:00"
+    "finished_at": "2026-12-06T11:31:21.974757+00:00"
   }
 }

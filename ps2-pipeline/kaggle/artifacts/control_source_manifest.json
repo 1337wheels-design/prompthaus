@@ -1,0 +1,43 @@
+{
+  "source": "control_source.mp4",
+  "duration_s": 17.163333,
+  "num_segments": 4,
+  "segments": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "duration_s": 4.291,
+      "frames": 65,
+      "zip": "control_source_s01_frames.zip",
+      "mp4_artifact": "/opt/cursor/artifacts/control_source_s01.mp4",
+      "zip_bytes": 829918
+    },
+    {
+      "id": "s02",
+      "start_s": 4.291,
+      "duration_s": 4.291,
+      "frames": 65,
+      "zip": "control_source_s02_frames.zip",
+      "mp4_artifact": "/opt/cursor/artifacts/control_source_s02.mp4",
+      "zip_bytes": 699539
+    },
+    {
+      "id": "s03",
+      "start_s": 8.582,
+      "duration_s": 4.291,
+      "frames": 65,
+      "zip": "control_source_s03_frames.zip",
+      "mp4_artifact": "/opt/cursor/artifacts/control_source_s03.mp4",
+      "zip_bytes": 793400
+    },
+    {
+      "id": "s04",
+      "start_s": 12.872,
+      "duration_s": 4.291,
+      "frames": 65,
+      "zip": "control_source_s04_frames.zip",
+      "mp4_artifact": "/opt/cursor/artifacts/control_source_s04.mp4",
+      "zip_bytes": 611384
+    }
+  ]
+}

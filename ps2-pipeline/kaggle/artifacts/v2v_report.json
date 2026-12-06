@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T15:07:32.013453+00:00",
-  "phase": "v2v_keyframe_lock",
-  "source": "user iOS clip \u2192 black-mask RGB keyframe locks + canny free frames; one Kaggle GPU session",
+  "generated_at": "2026-12-06T17:11:36.949073+00:00",
+  "phase": "v2v_depth_keyframe_lock",
+  "source": "user iOS clip \u2192 black-mask RGB keyframe locks + Depth-Anything free frames; one Kaggle GPU session",
   "manifest": {
     "source": "control_source.mp4",
     "duration_s": 17.163333,
@@ -256,7 +256,7 @@
     "phase": "v2v_keyframe_lock"
   },
   "lock_schedule": {
-    "phase": "v2v_keyframe_lock",
+    "phase": "v2v_depth_keyframe_lock",
     "model_slot_rules": {
       "video_lock_frame": "PS2 RGB (hero / prev_last / id-pack view)",
       "video_free_frame": "Canny of scrubbed source",
@@ -382,18 +382,22 @@
         "a15",
         "a16"
       ]
-    }
+    },
+    "free_frame_control": "depth_anything_v2_small",
+    "notes": " | v25: free frames use Depth-Anything RGB (not Canny)"
   },
-  "session_strategy": "load_model_once; video+mask keyframe locks; prev_last bridge as video[0]; compact refs; checkpoint; concat",
+  "session_strategy": "depth_all_frames_first; load_model_once; video+mask keyframe locks; prev_last bridge; compact refs; checkpoint; concat",
   "wan_v2v": {
     "model_id": "Wan-AI/Wan2.1-VACE-1.3B-diffusers",
     "pipeline_class": "WanVACEPipeline",
     "diffusers_version": "0.44.0.dev0",
-    "started_at": "2026-12-06T15:08:40.940297+00:00",
-    "goal": "pixel keyframe locks (black mask) + canny free frames; compact ID refs",
-    "vram_notes": "sequential_cpu_offload + fp16; \u22643 reference_images; OOM ladder",
-    "vae_load_s": 6.3,
-    "pipe_load_s": 144.9,
+    "started_at": "2026-12-06T17:12:42.790657+00:00",
+    "goal": "pixel keyframe locks + depth free frames for cabin grounding; compact ID refs",
+    "vram_notes": "depth precompute then sequential_cpu_offload + fp16; \u22643 reference_images",
+    "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",
+    "depth_precompute_s": 40.1,
+    "vae_load_s": 3.8,
+    "pipe_load_s": 145.1,
     "offload": "sequential_cpu_offload",
     "segments": [
       {
@@ -411,12 +415,12 @@
               0,
               24
             ],
-            "infer_s": 985.2,
+            "infer_s": 1046.4,
             "status": "ok"
           }
         ],
         "primary_id_view": "three_quarter",
-        "conditioning": "keyframe_lock+canny_free+compact_refs",
+        "conditioning": "keyframe_lock+depth_free+compact_refs",
         "status": "ok",
         "lock_indices": [
           0,
@@ -432,8 +436,8 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s01.mp4",
-        "output_bytes": 467856,
-        "infer_s": 985.2
+        "output_bytes": 425409,
+        "infer_s": 1046.4
       },
       {
         "id": "s02",
@@ -450,12 +454,12 @@
               0,
               24
             ],
-            "infer_s": 985.1,
+            "infer_s": 1045.1,
             "status": "ok"
           }
         ],
         "primary_id_view": "front",
-        "conditioning": "keyframe_lock+canny_free+compact_refs",
+        "conditioning": "keyframe_lock+depth_free+compact_refs",
         "status": "ok",
         "lock_indices": [
           0,
@@ -471,8 +475,8 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s02.mp4",
-        "output_bytes": 435873,
-        "infer_s": 985.1
+        "output_bytes": 506508,
+        "infer_s": 1045.1
       },
       {
         "id": "s03",
@@ -489,12 +493,12 @@
               0,
               24
             ],
-            "infer_s": 983.5,
+            "infer_s": 1047.3,
             "status": "ok"
           }
         ],
         "primary_id_view": "jacket",
-        "conditioning": "keyframe_lock+canny_free+compact_refs",
+        "conditioning": "keyframe_lock+depth_free+compact_refs",
         "status": "ok",
         "lock_indices": [
           0,
@@ -510,8 +514,8 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s03.mp4",
-        "output_bytes": 635160,
-        "infer_s": 983.5
+        "output_bytes": 211532,
+        "infer_s": 1047.3
       },
       {
         "id": "s04",
@@ -528,12 +532,12 @@
               0,
               24
             ],
-            "infer_s": 983.8,
+            "infer_s": 1045.6,
             "status": "ok"
           }
         ],
         "primary_id_view": "side",
-        "conditioning": "keyframe_lock+canny_free+compact_refs",
+        "conditioning": "keyframe_lock+depth_free+compact_refs",
         "status": "ok",
         "lock_indices": [
           0,
@@ -549,13 +553,13 @@
           "duration_s": 4.08
         },
         "output_mp4": "/kaggle/working/v2v_s04.mp4",
-        "output_bytes": 559421,
-        "infer_s": 983.8
+        "output_bytes": 517436,
+        "infer_s": 1045.6
       }
     ],
     "output_full_mp4": "/kaggle/working/v2v_full.mp4",
-    "output_full_bytes": 2096194,
-    "conditioning": "keyframe_lock+canny_free+compact_refs",
+    "output_full_bytes": 1658848,
+    "conditioning": "keyframe_lock+depth_free+compact_refs",
     "locked_config": {
       "height": 832,
       "width": 480,
@@ -565,6 +569,6 @@
     },
     "n_base_reference_images": 3,
     "status": "ok",
-    "finished_at": "2026-12-06T16:17:03.414526+00:00"
+    "finished_at": "2026-12-06T18:25:49.021631+00:00"
   }
 }

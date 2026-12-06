@@ -1,5 +1,5 @@
 {
-  "phase": "v2v_keyframe_lock",
+  "phase": "v2v_depth_keyframe_lock",
   "model_slot_rules": {
     "video_lock_frame": "PS2 RGB (hero / prev_last / id-pack view)",
     "video_free_frame": "Canny of scrubbed source",
@@ -125,5 +125,7 @@
       "a15",
       "a16"
     ]
-  }
+  },
+  "free_frame_control": "depth_anything_v2_small",
+  "notes": " | v26: Depth-Anything free frames validated (QA 3/5); mid-lock sheet flashes + s03 blackout remain"
 }

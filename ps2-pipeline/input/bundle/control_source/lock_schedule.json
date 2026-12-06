@@ -127,5 +127,5 @@
     ]
   },
   "free_frame_control": "depth_anything_v2_small",
-  "notes": " | v25: free frames use Depth-Anything RGB (not Canny)"
+  "notes": " | v26: Depth-Anything free frames validated (QA 3/5); mid-lock sheet flashes + s03 blackout remain"
 }

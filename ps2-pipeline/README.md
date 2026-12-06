@@ -16,7 +16,7 @@ Exact source-clip V2V (control video → PS2 restyle): [`docs/v2v-source-control
 
 Identity feed-in / keyframe lock: [`docs/identity-feedin.md`](docs/identity-feedin.md) · [`docs/anchoring-first-principles.md`](docs/anchoring-first-principles.md) · [`docs/qa-v24-keyframe-lock.md`](docs/qa-v24-keyframe-lock.md) · `input/bundle/control_source/`
 
-**Scalable next:** Meshy-style asset factory + depth VACE — [`docs/scalable-asset-factory.md`](docs/scalable-asset-factory.md) · [`assets/catalog.json`](assets/catalog.json) · [`docs/qa-v26-depth-keyframe.md`](docs/qa-v26-depth-keyframe.md) (v26 QA **3/5**) · [`docs/qa-v27-rigid-pins-plan.md`](docs/qa-v27-rigid-pins-plan.md) (v27 in flight)
+**Scalable next:** Meshy-style asset factory + depth VACE — [`docs/scalable-asset-factory.md`](docs/scalable-asset-factory.md) · [`assets/catalog.json`](assets/catalog.json) · [`docs/qa-v26-depth-keyframe.md`](docs/qa-v26-depth-keyframe.md) (v26 QA **3/5**) · [`docs/qa-v27-rigid-pins.md`](docs/qa-v27-rigid-pins.md) (v27 QA **3/5**)
 
 ## Sicherheitsregeln (Laufzeit)
 

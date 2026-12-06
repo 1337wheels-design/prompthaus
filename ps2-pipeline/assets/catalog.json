@@ -61,6 +61,7 @@
     "phase": "v2v_rigid_pins",
     "kaggle_version_target": 27,
     "last_qa_overall": 3,
+    "last_qa_note": "v27 rigid pins: sheet flashes gone; warp remains",
     "segment_bridge": "prev_last_as_video0_black_mask",
     "replace_canny": true,
     "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",

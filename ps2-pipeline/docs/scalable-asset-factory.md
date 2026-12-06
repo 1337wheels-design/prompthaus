@@ -94,13 +94,12 @@ Cabin: optional **blockout proxy** (Meshy prop or Blender cubes), not photogramm
 4. Kaggle **v26** COMPLETE · overall **3/5** vs v24 **2/5** — cabin grounding + seam win; s03 blackout + mid-lock flashes remain  
    Write-up: `docs/qa-v26-depth-keyframe.md`
 
-### Phase 2b — Rigid pins (v27) — **IN FLIGHT**
+### Phase 2b — Rigid pins (v27) — **DONE (QA 3/5 vs v26 2/5 head-to-head)**
 
-1. **8 × ~2.15s** segments (was 4 × ~4.3s)
-2. Prefer **25f @ 12fps**; locks **`[0, mid, last]`** scene-matched PS2 (no ID sheets)
-3. Skip NSFW/passenger mid/last RGB locks
-4. Soft **`xfade` ~0.3s** concat
-5. Plan: `docs/qa-v27-rigid-pins-plan.md` · branch `cursor/ps2-rigid-pins-7695`
+1. **8 × ~2.15s** segments · **25f @ 12fps** · scene-matched locks · soft xfade  
+2. Kaggle **v27** COMPLETE · sheet flashes largely gone; dark collapse fixed; **warp remains**  
+3. Write-up: `docs/qa-v27-rigid-pins.md`  
+4. Next: cabin-ROI locks on free/NSFW frames + mesh identity locks
 
 ### Phase 3 — Scale out
 

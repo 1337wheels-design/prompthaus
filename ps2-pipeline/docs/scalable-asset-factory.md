@@ -94,10 +94,18 @@ Cabin: optional **blockout proxy** (Meshy prop or Blender cubes), not photogramm
 4. Kaggle **v26** COMPLETE · overall **3/5** vs v24 **2/5** — cabin grounding + seam win; s03 blackout + mid-lock flashes remain  
    Write-up: `docs/qa-v26-depth-keyframe.md`
 
+### Phase 2b — Rigid pins (v27) — **IN FLIGHT**
+
+1. **8 × ~2.15s** segments (was 4 × ~4.3s)
+2. Prefer **25f @ 12fps**; locks **`[0, mid, last]`** scene-matched PS2 (no ID sheets)
+3. Skip NSFW/passenger mid/last RGB locks
+4. Soft **`xfade` ~0.3s** concat
+5. Plan: `docs/qa-v27-rigid-pins-plan.md` · branch `cursor/ps2-rigid-pins-7695`
+
 ### Phase 3 — Scale out
 
 - Multi-hero catalog; scene packs share cabin_proxy
-- Soft concat crossfade (0.25–0.5 s) at segment seams
+- Soft concat crossfade (landed in v27 notebook)
 - Optional Blender MCP on desktop worker for lock re-renders
 - Later: cabin prop set via Meshy T2 (fast props) for env consistency
 

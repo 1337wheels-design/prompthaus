@@ -57,14 +57,17 @@
     }
   ],
   "v2v": {
-    "conditioning": "keyframe_lock_rgb_black_mask + depth_free_frames + compact_refs",
-    "phase": "v2v_depth_keyframe_lock",
-    "kaggle_version_target": 26,
+    "conditioning": "rigid_pins_scene_matched + depth_free_frames + compact_refs + soft_xfade",
+    "phase": "v2v_rigid_pins",
+    "kaggle_version_target": 27,
     "last_qa_overall": 3,
     "segment_bridge": "prev_last_as_video0_black_mask",
     "replace_canny": true,
     "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",
-    "soft_seam_crossfade_s": 0.35,
+    "soft_seam_crossfade_s": 0.3,
+    "num_segments": 8,
+    "num_frames_target": 25,
+    "lock_indices_default": [0, 12, 24],
     "mesh_locks": "planned_after_meshy_or_instantmesh"
   }
 }

@@ -109,9 +109,9 @@
   "v2v": {
     "conditioning": "ps2_keyframe_locks_both_ends + depth_free + compact_refs + soft_xfade",
     "phase": "v2v_keyframe_stable",
-    "kaggle_version_target": 28,
-    "last_qa_overall": 3,
-    "last_qa_note": "v27 lost PS2 look; v28 recovers via style-palette KF locks + KF→KF only",
+    "kaggle_version_target": 29,
+    "last_qa_overall": 2,
+    "last_qa_note": "v28 PS2_look 3>v27 2 but overall 2 (smear/identity swap); need hold-heavy + mesh locks",
     "segment_bridge": "prev_last_as_video0_black_mask",
     "replace_canny": true,
     "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",

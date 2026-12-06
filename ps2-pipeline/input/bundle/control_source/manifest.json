@@ -1,210 +1,192 @@
 {
   "source": "control_source.mp4",
   "duration_s": 17.163333,
-  "num_segments": 8,
+  "num_segments": 5,
   "segments": [
     {
       "id": "s01",
       "start_s": 0.0,
-      "duration_s": 2.145,
-      "frames": 32,
+      "duration_s": 1.0,
+      "frames": 12,
       "zip": "control_source_s01_frames.zip",
-      "mp4_artifact": "/opt/cursor/artifacts/control_source_s01.mp4",
-      "zip_bytes": 1569997,
+      "zip_bytes": 568695,
       "hero_still": "input/bundle/control_source/hero/s01_start.jpg",
       "primary_id_view": "three_quarter",
+      "from_keyframe": "a00",
+      "to_keyframe": "a01",
+      "camera_side": "pre_flip",
       "lock_frames": [
         {
           "index": 0,
           "asset": "locks/s01_f00.jpg",
-          "source": "hero/s01_start.jpg",
-          "role": "segment_start",
+          "fallback": "locks/s01_f00.jpg",
+          "role": "keyframe_start",
+          "keyframe_id": "a00",
           "t_s": 0.0
         },
         {
-          "index": 12,
+          "index": 5,
           "asset": "locks/s01_mid.jpg",
-          "source": "scene_matched_ps2",
-          "role": "mid_scene",
-          "t_s": 1.072
+          "role": "keyframe_hold",
+          "keyframe_id": "a00",
+          "t_s": 0.0
+        },
+        {
+          "index": 16,
+          "asset": "locks/s01_last.jpg",
+          "role": "keyframe_end",
+          "keyframe_id": "a01",
+          "t_s": 1.0
         }
-      ],
-      "anchor_id_refs_soft": []
+      ]
     },
     {
       "id": "s02",
-      "start_s": 2.145,
-      "duration_s": 2.145,
-      "frames": 32,
+      "start_s": 1.0,
+      "duration_s": 6.0,
+      "frames": 72,
       "zip": "control_source_s02_frames.zip",
-      "mp4_artifact": "/opt/cursor/artifacts/control_source_s02.mp4",
-      "zip_bytes": 1949812,
+      "zip_bytes": 3775196,
       "hero_still": "input/bundle/control_source/hero/s02_start.jpg",
       "primary_id_view": "three_quarter",
+      "from_keyframe": "a01",
+      "to_keyframe": "a07",
+      "camera_side": "pre_flip",
       "lock_frames": [
         {
           "index": 0,
           "asset": "runtime:prev_last",
           "fallback": "locks/s02_f00.jpg",
-          "role": "bridge_from_prev",
-          "t_s": 2.145
+          "role": "keyframe_start",
+          "keyframe_id": "a01",
+          "t_s": 1.0
+        },
+        {
+          "index": 5,
+          "asset": "locks/s02_mid.jpg",
+          "role": "keyframe_hold",
+          "keyframe_id": "a01",
+          "t_s": 1.0
+        },
+        {
+          "index": 16,
+          "asset": "locks/s02_last.jpg",
+          "role": "keyframe_end",
+          "keyframe_id": "a07",
+          "t_s": 7.0
         }
-      ],
-      "anchor_id_refs_soft": []
+      ]
     },
     {
       "id": "s03",
-      "start_s": 4.291,
-      "duration_s": 2.145,
-      "frames": 32,
+      "start_s": 7.0,
+      "duration_s": 5.0,
+      "frames": 60,
       "zip": "control_source_s03_frames.zip",
-      "mp4_artifact": "/opt/cursor/artifacts/control_source_s03.mp4",
-      "zip_bytes": 1509903,
+      "zip_bytes": 2983907,
       "hero_still": "input/bundle/control_source/hero/s03_start.jpg",
-      "primary_id_view": "jacket",
+      "primary_id_view": "three_quarter",
+      "from_keyframe": "a07",
+      "to_keyframe": "a12",
+      "camera_side": "pre_flip",
       "lock_frames": [
         {
           "index": 0,
           "asset": "runtime:prev_last",
           "fallback": "locks/s03_f00.jpg",
-          "role": "bridge_from_prev",
-          "t_s": 4.291
+          "role": "keyframe_start",
+          "keyframe_id": "a07",
+          "t_s": 7.0
+        },
+        {
+          "index": 5,
+          "asset": "locks/s03_mid.jpg",
+          "role": "keyframe_hold",
+          "keyframe_id": "a07",
+          "t_s": 7.0
+        },
+        {
+          "index": 16,
+          "asset": "locks/s03_last.jpg",
+          "role": "keyframe_end",
+          "keyframe_id": "a12",
+          "t_s": 12.0
         }
-      ],
-      "anchor_id_refs_soft": []
+      ]
     },
     {
       "id": "s04",
-      "start_s": 6.436,
-      "duration_s": 2.145,
-      "frames": 32,
+      "start_s": 12.0,
+      "duration_s": 1.0,
+      "frames": 12,
       "zip": "control_source_s04_frames.zip",
-      "mp4_artifact": "/opt/cursor/artifacts/control_source_s04.mp4",
-      "zip_bytes": 1327124,
+      "zip_bytes": 450283,
       "hero_still": "input/bundle/control_source/hero/s04_start.jpg",
-      "primary_id_view": "jacket",
+      "primary_id_view": "front",
+      "from_keyframe": "a12",
+      "to_keyframe": "a13",
+      "camera_side": "post_flip",
       "lock_frames": [
         {
           "index": 0,
           "asset": "runtime:prev_last",
           "fallback": "locks/s04_f00.jpg",
-          "role": "bridge_from_prev",
-          "t_s": 6.436
+          "role": "keyframe_start",
+          "keyframe_id": "a12",
+          "t_s": 12.0
         },
         {
-          "index": 12,
+          "index": 5,
           "asset": "locks/s04_mid.jpg",
-          "source": "scene_matched_ps2",
-          "role": "mid_scene",
-          "t_s": 7.508
+          "role": "keyframe_hold",
+          "keyframe_id": "a12",
+          "t_s": 12.0
+        },
+        {
+          "index": 16,
+          "asset": "locks/s04_last.jpg",
+          "role": "keyframe_end",
+          "keyframe_id": "a13",
+          "t_s": 13.0
         }
-      ],
-      "anchor_id_refs_soft": []
+      ]
     },
     {
       "id": "s05",
-      "start_s": 8.582,
-      "duration_s": 2.145,
-      "frames": 32,
+      "start_s": 13.0,
+      "duration_s": 2.0,
+      "frames": 24,
       "zip": "control_source_s05_frames.zip",
-      "mp4_artifact": "/opt/cursor/artifacts/control_source_s05.mp4",
-      "zip_bytes": 1783129,
+      "zip_bytes": 918578,
       "hero_still": "input/bundle/control_source/hero/s05_start.jpg",
       "primary_id_view": "front",
+      "from_keyframe": "a13",
+      "to_keyframe": "a15",
+      "camera_side": "post_flip",
       "lock_frames": [
         {
           "index": 0,
           "asset": "runtime:prev_last",
           "fallback": "locks/s05_f00.jpg",
-          "role": "bridge_from_prev",
-          "t_s": 8.582
-        }
-      ],
-      "anchor_id_refs_soft": []
-    },
-    {
-      "id": "s06",
-      "start_s": 10.727,
-      "duration_s": 2.145,
-      "frames": 32,
-      "zip": "control_source_s06_frames.zip",
-      "mp4_artifact": "/opt/cursor/artifacts/control_source_s06.mp4",
-      "zip_bytes": 1454770,
-      "hero_still": "input/bundle/control_source/hero/s06_start.jpg",
-      "primary_id_view": "front",
-      "lock_frames": [
-        {
-          "index": 0,
-          "asset": "runtime:prev_last",
-          "fallback": "locks/s06_f00.jpg",
-          "role": "bridge_from_prev",
-          "t_s": 10.727
+          "role": "keyframe_start",
+          "keyframe_id": "a13",
+          "t_s": 13.0
         },
         {
-          "index": 12,
-          "asset": "locks/s06_mid.jpg",
-          "source": "scene_matched_ps2",
-          "role": "mid_scene",
-          "t_s": 11.799
+          "index": 5,
+          "asset": "locks/s05_mid.jpg",
+          "role": "keyframe_hold",
+          "keyframe_id": "a13",
+          "t_s": 13.0
         },
         {
-          "index": 24,
-          "asset": "locks/s06_last.jpg",
-          "source": "scene_matched_ps2",
-          "role": "segment_end",
-          "t_s": 12.871
+          "index": 16,
+          "asset": "locks/s05_last.jpg",
+          "role": "keyframe_end",
+          "keyframe_id": "a15",
+          "t_s": 15.0
         }
-      ],
-      "anchor_id_refs_soft": []
-    },
-    {
-      "id": "s07",
-      "start_s": 12.872,
-      "duration_s": 2.145,
-      "frames": 32,
-      "zip": "control_source_s07_frames.zip",
-      "mp4_artifact": "/opt/cursor/artifacts/control_source_s07.mp4",
-      "zip_bytes": 1243343,
-      "hero_still": "input/bundle/control_source/hero/s07_start.jpg",
-      "primary_id_view": "side",
-      "lock_frames": [
-        {
-          "index": 0,
-          "asset": "runtime:prev_last",
-          "fallback": "locks/s07_f00.jpg",
-          "role": "bridge_from_prev",
-          "t_s": 12.872
-        }
-      ],
-      "anchor_id_refs_soft": []
-    },
-    {
-      "id": "s08",
-      "start_s": 15.018,
-      "duration_s": 2.145,
-      "frames": 32,
-      "zip": "control_source_s08_frames.zip",
-      "mp4_artifact": "/opt/cursor/artifacts/control_source_s08.mp4",
-      "zip_bytes": 1261459,
-      "hero_still": "input/bundle/control_source/hero/s08_start.jpg",
-      "primary_id_view": "side",
-      "lock_frames": [
-        {
-          "index": 0,
-          "asset": "runtime:prev_last",
-          "fallback": "locks/s08_f00.jpg",
-          "role": "bridge_from_prev",
-          "t_s": 15.018
-        },
-        {
-          "index": 24,
-          "asset": "locks/s08_last.jpg",
-          "source": "scene_matched_ps2",
-          "role": "segment_end",
-          "t_s": 17.162
-        }
-      ],
-      "anchor_id_refs_soft": []
+      ]
     }
   ],
   "identity": {
@@ -214,30 +196,28 @@
       "three_quarter": "input/bundle/control_source/id/three_quarter.jpg",
       "side": "input/bundle/control_source/id/side.jpg",
       "jacket": "input/bundle/control_source/id/jacket.jpg"
-    },
-    "kaggle_artifact_dir": "ps2-pipeline/kaggle/artifacts/id"
+    }
   },
   "style_anchor": "input/bundle/control_source/style/ps2_anchor.jpg",
-  "overlap_frames": 4,
-  "soft_seam_crossfade_s": 0.3,
+  "keyframe_composition": "keyframe_composition.json",
+  "soft_seam_crossfade_s": 0.25,
   "feed": {
     "motion": "depth_anything_on_free_frames",
     "identity_soft": "reference_images_max_3",
-    "identity_hard": "black_mask_rgb_scene_matched_locks",
+    "identity_hard": "black_mask_ps2_keyframes_both_ends",
     "bridge": "prev_last_as_video0_black_mask",
-    "concat": "ffmpeg_xfade_soft"
+    "concat": "ffmpeg_xfade_soft",
+    "stabilization": "keyframe_to_keyframe_only_no_full_shake_restyle"
   },
-  "lock_schedule": "lock_schedule.json",
-  "phase": "v2v_rigid_pins",
+  "phase": "v2v_keyframe_stable",
   "experiment": {
-    "name": "v27_rigid_pins",
-    "num_frames_target": 25,
+    "name": "v28_keyframe_stable",
+    "num_frames_target": 17,
     "lock_indices_default": [
       0,
-      12,
-      24
+      5,
+      16
     ],
-    "segment_duration_s": 2.145,
-    "notes": "~2s segments; scene-matched PS2 locks; NSFW mid/last skipped"
+    "notes": "Strong PS2 locks at low-sim anchors; short KF\u2192KF transitions; NSFW excluded"
   }
 }

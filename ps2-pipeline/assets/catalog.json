@@ -1,12 +1,22 @@
 {
-  "version": 1,
-  "phase": "asset_factory",
+  "version": 2,
+  "phase": "keyframe_stable_cast",
   "style": {
     "look": "ps2_low_poly",
     "poly_budget_character": 6000,
     "poly_budget_prop": 2000,
     "texture": "flat_baked_no_pbr_gloss",
-    "notes": "Meshy game-asset pattern: strong 2D → Image-to-3D → remesh to budget → Blender locks"
+    "notes": "Strong PS2 stills first; Meshy Image→3D when MESHY_API_KEY present; never lock phone NSFW screen RGB"
+  },
+  "scene": {
+    "id": "cabin_five_up",
+    "description": "Full car: 2 front + 3 back. Filmed from middle back seat. iPhone propped on middle console playing video. Recording camera flips once (~11s).",
+    "camera": {
+      "mount": "middle_back_seat",
+      "console_phone_prop": true,
+      "flip_after_s": 11.0
+    },
+    "seats": ["front_driver", "front_passenger", "back_left", "back_center", "back_right"]
   },
   "providers": {
     "image_to_3d": {
@@ -19,17 +29,18 @@
         "target_formats": ["glb"],
         "secret": "MESHY_API_KEY"
       },
-      "fallback": "instantmesh_kaggle"
+      "fallback": "instantmesh_kaggle_or_ps2_stills"
     },
     "depth": {
       "primary": "video_depth_anything_kaggle",
-      "role": "free_frame_control_replaces_canny"
+      "role": "free_frame_control_between_keyframes"
     }
   },
   "heroes": [
     {
-      "id": "driver_red_jacket",
-      "status": "planned",
+      "id": "front_driver_red_jacket",
+      "seat": "front_driver",
+      "status": "stills_ready_mesh_planned",
       "source_stills": [
         "input/bundle/control_source/id/front.jpg",
         "input/bundle/control_source/id/three_quarter.jpg",
@@ -43,32 +54,72 @@
         {"id": "jacket", "yaw_deg": 20, "pitch_deg": -15, "framing": "torso"}
       ],
       "outputs": {
-        "model_glb": "assets/heroes/driver_red_jacket/model.glb",
-        "locks_dir": "assets/heroes/driver_red_jacket/locks/"
+        "model_glb": "assets/heroes/front_driver_red_jacket/model.glb",
+        "locks_dir": "assets/heroes/front_driver_red_jacket/locks/"
       }
+    },
+    {
+      "id": "front_passenger",
+      "seat": "front_passenger",
+      "status": "needs_concept_still",
+      "source_stills": [],
+      "notes": "Visible from middle-back POV; capture/generate PS2 still then Meshy"
+    },
+    {
+      "id": "back_left",
+      "seat": "back_left",
+      "status": "needs_concept_still",
+      "source_stills": [],
+      "notes": "May appear at a14/a16-like angles; do not use raw passenger photoreal as RGB lock"
+    },
+    {
+      "id": "back_center",
+      "seat": "back_center",
+      "status": "camera_gap_or_operator",
+      "source_stills": [],
+      "notes": "Camera mount occupies middle-back; often empty in frame"
+    },
+    {
+      "id": "back_right",
+      "seat": "back_right",
+      "status": "needs_concept_still",
+      "source_stills": []
     }
   ],
   "props": [
     {
       "id": "cabin_proxy",
-      "status": "optional_later",
-      "role": "blockout_for_depth_layout_not_photogrammetry",
+      "status": "planned",
+      "role": "blockout_seats_dash_wheel_console",
       "poly_budget": 2000
+    },
+    {
+      "id": "console_phone",
+      "status": "planned",
+      "role": "propped_phone_playing_safe_texture_never_nsfw_plate",
+      "poly_budget": 800
     }
   ],
+  "keyframes": {
+    "composition": "input/bundle/control_source/keyframe_composition.json",
+    "selected": ["a00", "a01", "a07", "a12", "a13", "a15"],
+    "strategy": "lowest_mutual_similarity_safe_anchors",
+    "ps2_locks_dir": "kaggle/artifacts/keyframes_ps2/"
+  },
   "v2v": {
-    "conditioning": "rigid_pins_scene_matched + depth_free_frames + compact_refs + soft_xfade",
-    "phase": "v2v_rigid_pins",
-    "kaggle_version_target": 27,
+    "conditioning": "ps2_keyframe_locks_both_ends + depth_free + compact_refs + soft_xfade",
+    "phase": "v2v_keyframe_stable",
+    "kaggle_version_target": 28,
     "last_qa_overall": 3,
-    "last_qa_note": "v27 rigid pins: sheet flashes gone; warp remains",
+    "last_qa_note": "v27 lost PS2 look; v28 recovers via style-palette KF locks + KF→KF only",
     "segment_bridge": "prev_last_as_video0_black_mask",
     "replace_canny": true,
     "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",
-    "soft_seam_crossfade_s": 0.3,
-    "num_segments": 8,
-    "num_frames_target": 25,
-    "lock_indices_default": [0, 12, 24],
+    "soft_seam_crossfade_s": 0.25,
+    "num_segments": 5,
+    "num_frames_target": 17,
+    "lock_indices_default": [0, 5, 16],
+    "stabilization": "keyframe_to_keyframe_only",
     "mesh_locks": "planned_after_meshy_or_instantmesh"
   }
 }

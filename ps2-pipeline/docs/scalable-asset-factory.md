@@ -96,17 +96,23 @@ Cabin: optional **blockout proxy** (Meshy prop or Blender cubes), not photogramm
 
 ### Phase 2b — Rigid pins (v27) — **DONE (QA 3/5 vs v26 2/5 head-to-head)**
 
-1. **8 × ~2.15s** segments · **25f @ 12fps** · scene-matched locks · soft xfade  
-2. Kaggle **v27** COMPLETE · sheet flashes largely gone; dark collapse fixed; **warp remains**  
-3. Write-up: `docs/qa-v27-rigid-pins.md`  
-4. Next: cabin-ROI locks on free/NSFW frames + mesh identity locks
+1. **8 × ~2.15s** segments · scene-matched locks · soft xfade  
+2. Sheet flashes gone; **PS2 look weakened** (phone posterize locks)  
+3. Write-up: `docs/qa-v27-rigid-pins.md`
+
+### Phase 2c — Keyframe-stable (v28) — **IN FLIGHT**
+
+1. Low-sim safe anchors `a00,a01,a07,a12,a13,a15` (pre/post flip)  
+2. **Strong PS2 palette locks** (style anchor + ID), not phone posterize  
+3. **KF→KF only** short transitions (17f) · depth free · soft xfade  
+4. 5-seat cast + cabin/phone props in `assets/catalog.json`  
+5. Plan: `docs/qa-v28-keyframe-stable-plan.md` · branch `cursor/ps2-keyframe-stable-7695`
 
 ### Phase 3 — Scale out
 
-- Multi-hero catalog; scene packs share cabin_proxy
-- Soft concat crossfade (landed in v27 notebook)
-- Optional Blender MCP on desktop worker for lock re-renders
-- Later: cabin prop set via Meshy T2 (fast props) for env consistency
+- Multi-hero Meshy meshes when `MESHY_API_KEY` present  
+- Cabin proxy + console phone prop (safe screen texture)  
+- Optional Blender MCP for lock re-renders
 
 ## Success criteria (vs v24)
 

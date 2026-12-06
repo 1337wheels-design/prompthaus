@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "phase": "asset_factory",
+  "style": {
+    "look": "ps2_low_poly",
+    "poly_budget_character": 6000,
+    "poly_budget_prop": 2000,
+    "texture": "flat_baked_no_pbr_gloss",
+    "notes": "Meshy game-asset pattern: strong 2D → Image-to-3D → remesh to budget → Blender locks"
+  },
+  "providers": {
+    "image_to_3d": {
+      "primary": "meshy",
+      "meshy": {
+        "endpoint": "https://api.meshy.ai/openapi/v2/image-to-3d",
+        "ai_model": "meshy-t2.5",
+        "texture_model": "meshy-n1",
+        "target_polycount": 6000,
+        "target_formats": ["glb"],
+        "secret": "MESHY_API_KEY"
+      },
+      "fallback": "instantmesh_kaggle"
+    },
+    "depth": {
+      "primary": "video_depth_anything_kaggle",
+      "role": "free_frame_control_replaces_canny"
+    }
+  },
+  "heroes": [
+    {
+      "id": "driver_red_jacket",
+      "status": "planned",
+      "source_stills": [
+        "input/bundle/control_source/id/front.jpg",
+        "input/bundle/control_source/id/three_quarter.jpg",
+        "input/bundle/control_source/id/jacket.jpg"
+      ],
+      "preprocess": ["unlight", "remove_bg", "ps2_palette_pass"],
+      "lock_cameras": [
+        {"id": "front", "yaw_deg": 0, "pitch_deg": 0},
+        {"id": "three_quarter", "yaw_deg": 35, "pitch_deg": -5},
+        {"id": "side", "yaw_deg": 80, "pitch_deg": 0},
+        {"id": "jacket", "yaw_deg": 20, "pitch_deg": -15, "framing": "torso"}
+      ],
+      "outputs": {
+        "model_glb": "assets/heroes/driver_red_jacket/model.glb",
+        "locks_dir": "assets/heroes/driver_red_jacket/locks/"
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "cabin_proxy",
+      "status": "optional_later",
+      "role": "blockout_for_depth_layout_not_photogrammetry",
+      "poly_budget": 2000
+    }
+  ],
+  "v2v": {
+    "conditioning": "mesh_lock_rgb_black_mask + depth_free_frames + compact_refs",
+    "segment_bridge": "prev_last_as_video0_black_mask",
+    "replace_canny": true,
+    "soft_seam_crossfade_s": 0.35
+  }
+}

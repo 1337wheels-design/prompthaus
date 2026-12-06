@@ -1,0 +1,129 @@
+{
+  "phase": "v2v_keyframe_lock",
+  "model_slot_rules": {
+    "video_lock_frame": "PS2 RGB (hero / prev_last / id-pack view)",
+    "video_free_frame": "Canny of scrubbed source",
+    "mask_lock": 0,
+    "mask_free": 255,
+    "reference_images_max": 3,
+    "bridge": "prev_last -> next video[0] + black mask"
+  },
+  "num_frames_target": 49,
+  "lock_indices_default": [
+    0,
+    24
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "locks/s01_f00.jpg",
+          "source": "hero/s01_start.jpg",
+          "role": "segment_start"
+        },
+        {
+          "index": 24,
+          "asset": "locks/s01_mid.jpg",
+          "source": "id/three_quarter.jpg",
+          "role": "mid_id",
+          "informed_by_anchor": "a01"
+        }
+      ],
+      "anchor_id_refs_soft": [
+        "a01"
+      ],
+      "primary_id_view": "three_quarter"
+    },
+    {
+      "id": "s02",
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "runtime:prev_last",
+          "fallback": "locks/s02_f00.jpg",
+          "role": "bridge_from_prev"
+        },
+        {
+          "index": 24,
+          "asset": "locks/s02_mid.jpg",
+          "source": "id/front.jpg",
+          "role": "mid_id",
+          "informed_by_anchor": "a08"
+        }
+      ],
+      "anchor_id_refs_soft": [
+        "a08"
+      ],
+      "primary_id_view": "front"
+    },
+    {
+      "id": "s03",
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "runtime:prev_last",
+          "fallback": "locks/s03_f00.jpg",
+          "role": "bridge_from_prev"
+        },
+        {
+          "index": 24,
+          "asset": "locks/s03_mid.jpg",
+          "source": "id/jacket.jpg",
+          "role": "mid_id",
+          "informed_by_anchor": "a08"
+        }
+      ],
+      "anchor_id_refs_soft": [
+        "a08"
+      ],
+      "primary_id_view": "jacket",
+      "note": "no clean ID in window; mid lock from pack, informed by nearest a08"
+    },
+    {
+      "id": "s04",
+      "lock_frames": [
+        {
+          "index": 0,
+          "asset": "runtime:prev_last",
+          "fallback": "locks/s04_f00.jpg",
+          "role": "bridge_from_prev"
+        },
+        {
+          "index": 24,
+          "asset": "locks/s04_mid.jpg",
+          "source": "id/side.jpg",
+          "role": "mid_id",
+          "informed_by_anchor": "a13"
+        }
+      ],
+      "anchor_id_refs_soft": [
+        "a13"
+      ],
+      "primary_id_view": "side"
+    }
+  ],
+  "reference_images": [
+    "id/front.jpg",
+    "id/three_quarter.jpg",
+    "id/jacket.jpg"
+  ],
+  "do_not_rgb_lock": {
+    "nsfw_screen_anchors": [
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06",
+      "a09",
+      "a10",
+      "a11"
+    ],
+    "passenger_anchors": [
+      "a14",
+      "a15",
+      "a16"
+    ]
+  }
+}

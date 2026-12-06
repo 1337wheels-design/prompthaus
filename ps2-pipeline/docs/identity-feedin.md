@@ -1,4 +1,4 @@
-# Identity feed-in (core video elements)
+# Identity feed-in → keyframe lock
 
 Stand: 2026-12-06 (Europe/Vienna)
 
@@ -6,49 +6,55 @@ Stand: 2026-12-06 (Europe/Vienna)
 
 Feed **identity, motion, ROI, style, and timing** as separate channels — not one prompt — into the Kaggle V2V path.
 
+**v18/v20 lesson:** soft `reference_images` + nearly-white masks do **not** anchor identity. See [`anchoring-first-principles.md`](anchoring-first-principles.md).
+
 ## Bundle
 
 ```text
 input/bundle/control_source/
   id/{front,three_quarter,side,jacket}.jpg
   hero/s0N_start.jpg
-  masks/s0N_subject.png
+  locks/s0N_{f00,mid}.jpg     # PS2 RGB lock plates
+  lock_schedule.json
+  masks/s0N_subject.png       # legacy soft ROI (deprecated for v21+)
   style/ps2_anchor.jpg
+  anchors_1fps/               # classify only; NSFW/passenger never RGB-lock
   manifest.json
-input/figur_a_sheet.png          # 2×2 sheet (also character.reference_image)
-kaggle/artifacts/id_pack.zip     # id + hero + masks for notebook download
+kaggle/artifacts/id_pack.zip  # id + hero + locks + schedule for notebook
+kaggle/artifacts/lock_schedule.json
 ```
 
-## Model slots (WanVACE 1.3B @ T4)
+## Model slots (WanVACE 1.3B @ T4) — v21+
 
 | Element | Feed |
 |---|---|
-| Motion / camera | Canny control video → `video=` |
-| Identity / outfit | ID pack (+ per-seg hero) → `reference_images=` |
-| ROI | Subject masks → `mask=` (white=generate) |
-| Cross-seg bridge | Previous segment last frame → extra `reference_images` entry |
-| Style | Baked into ID/hero + short PS2 prompt/neg |
+| Motion / camera | Canny on **free** frames → `video=` |
+| Hard identity | PS2 RGB lock plates → `video[i]` + **mask 0** |
+| Soft identity | ≤3 ID pack views → `reference_images=` |
+| Cross-seg bridge | `prev_last` → next `video[0]` + **mask 0** |
+| Style | Baked into lock plates + short PS2 prompt/neg |
 | Timing | Manifest segments; one-session loop; ffmpeg concat |
+
+### Do not
+
+- Put photoreal NSFW dash frames or passenger faces into RGB locks  
+- Use all-white / ~94%-white soft masks as the only “ROI”  
+- Rely on 5–7 competing `reference_images` without pixel locks  
 
 ## Schema
 
-`scenes.json` now supports:
+`scenes.json` supports:
 
 - `character.reference_images[]`
 - per scene: `hero_still`, `control_video`, `subject_mask`
 
+Lock schedule lives in `lock_schedule.json` (Kaggle path of record).
+
 ## Notebook
 
-[`kaggle/ps2_v2v_source_control.ipynb`](../kaggle/ps2_v2v_source_control.ipynb) on branch `cursor/ps2-identity-feedin-7695`.
+[`kaggle/ps2_v2v_source_control.ipynb`](../kaggle/ps2_v2v_source_control.ipynb) on branch `cursor/ps2-keyframe-lock-7695` · phase `v2v_keyframe_lock`.
 
-## 1 fps temporal anchors (next build)
+## QA history
 
-Extracted from `control_source.mp4` at t=0…16 s → `anchors_1fps/` + `anchors_1fps.zip`.
-
-| Use | Which frames |
-|---|---|
-| Identity RGB refs | Only `usable_as_id_ref` (driver profile: a01, a08, a13) + ID pack |
-| Motion | Canny from all frames |
-| Never as hero ID | NSFW dash-screen anchors; other passengers (a14–a16) |
-
-Full QA of the identity-feedin pass: [`qa-identity-v2v.md`](qa-identity-v2v.md).
+- v18 identity-feedin: [`qa-identity-v2v.md`](qa-identity-v2v.md) → 2/5  
+- v20 1fps soft anchors: [`qa-v20-1fps.md`](qa-v20-1fps.md) → 2/5  

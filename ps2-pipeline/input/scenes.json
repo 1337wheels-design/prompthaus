@@ -2,33 +2,59 @@
   "character": {
     "id": "figur_a",
     "description": "erfundene Figur, rote Jacke, kurze Haare, Low-Poly PS2-Look",
-    "reference_image": "input/figur_a_sheet.png"
+    "reference_image": "input/figur_a_sheet.png",
+    "reference_images": [
+      "input/bundle/control_source/id/front.jpg",
+      "input/bundle/control_source/id/three_quarter.jpg",
+      "input/bundle/control_source/id/side.jpg",
+      "input/bundle/control_source/id/jacket.jpg"
+    ]
   },
   "style": "PS2-Ära, Low-Poly, niedrig aufgelöste Texturen, harte Kanten, baked lighting",
   "scenes": [
     {
       "id": "s01",
-      "image_prompt": "Figur steht nachts vor einem Kiosk, Halbtotale",
-      "motion_prompt": "Figur hebt die Hand, Kamera fährt langsam heran",
+      "image_prompt": "Backseat view toward driver in red jacket, car interior, overcast daylight",
+      "motion_prompt": "Handheld phone camera shake matching control segment s01",
       "dialogue": "Heute passiert etwas Seltsames.",
-      "duration_seconds": 5,
-      "seed": 1234
+      "duration_seconds": 4.291,
+      "seed": 1234,
+      "hero_still": "input/bundle/control_source/hero/s01_start.jpg",
+      "control_video": "input/bundle/control_source/manifest.json",
+      "subject_mask": "input/bundle/control_source/masks/s01_subject.png"
     },
     {
       "id": "s02",
-      "image_prompt": "Figur im Inneren des Kiosks, Neonlicht, Nahaufnahme",
-      "motion_prompt": "Figur schaut zur Seite, leichter Kameraschwenk",
+      "image_prompt": "Dashboard forward view, highway, PS2 driver identity locked",
+      "motion_prompt": "Handheld camera matching control segment s02",
       "dialogue": "Die Kasse summt. Niemand ist da.",
-      "duration_seconds": 4,
-      "seed": 2345
+      "duration_seconds": 4.291,
+      "seed": 2345,
+      "hero_still": "input/bundle/control_source/hero/s02_start.jpg",
+      "control_video": "input/bundle/control_source/manifest.json",
+      "subject_mask": "input/bundle/control_source/masks/s02_subject.png"
     },
     {
       "id": "s03",
-      "image_prompt": "Figur vor dem Kiosk, Regen, Totale",
-      "motion_prompt": "Figur geht aus dem Bild, Kamera bleibt stehen",
+      "image_prompt": "Driver POV steering wheel and red sleeve, PS2 outfit lock",
+      "motion_prompt": "Handheld camera matching control segment s03",
       "dialogue": "Ich sollte nicht hier sein.",
-      "duration_seconds": 5,
-      "seed": 3456
+      "duration_seconds": 4.291,
+      "seed": 3456,
+      "hero_still": "input/bundle/control_source/hero/s03_start.jpg",
+      "control_video": "input/bundle/control_source/manifest.json",
+      "subject_mask": "input/bundle/control_source/masks/s03_subject.png"
+    },
+    {
+      "id": "s04",
+      "image_prompt": "Side profile of driver in red jacket looking out window",
+      "motion_prompt": "Handheld camera matching control segment s04",
+      "dialogue": "Weiterfahren.",
+      "duration_seconds": 4.291,
+      "seed": 4567,
+      "hero_still": "input/bundle/control_source/hero/s04_start.jpg",
+      "control_video": "input/bundle/control_source/manifest.json",
+      "subject_mask": "input/bundle/control_source/masks/s04_subject.png"
     }
   ]
 }

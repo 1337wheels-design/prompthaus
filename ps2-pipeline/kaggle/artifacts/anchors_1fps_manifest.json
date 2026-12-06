@@ -1,0 +1,246 @@
+{
+  "source": "control_source.mp4",
+  "strategy": "1_frame_per_second_temporal_anchors",
+  "duration_s": 17.163333,
+  "fps_sample": 1,
+  "size": [
+    480,
+    832
+  ],
+  "count": 17,
+  "frames": [
+    {
+      "id": "a00",
+      "t_s": 0.0,
+      "file": "a00_t00s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 59201,
+      "role": "motion_context",
+      "usable_as_id_ref": false,
+      "note": "blurry backseat; driver back"
+    },
+    {
+      "id": "a01",
+      "t_s": 1.0,
+      "file": "a01_t01s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 39237,
+      "role": "identity_profile",
+      "usable_as_id_ref": true,
+      "note": "driver profile red jacket"
+    },
+    {
+      "id": "a02",
+      "t_s": 2.0,
+      "file": "a02_t02s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 65317,
+      "role": "dash_screen",
+      "usable_as_id_ref": false,
+      "note": "NSFW screen content \u2014 motion-only"
+    },
+    {
+      "id": "a03",
+      "t_s": 3.0,
+      "file": "a03_t03s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 61179,
+      "role": "dash_screen",
+      "usable_as_id_ref": false,
+      "note": "NSFW screen content \u2014 motion-only"
+    },
+    {
+      "id": "a04",
+      "t_s": 4.0,
+      "file": "a04_t04s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 66589,
+      "role": "dash_screen",
+      "usable_as_id_ref": false,
+      "note": "NSFW screen content \u2014 motion-only"
+    },
+    {
+      "id": "a05",
+      "t_s": 5.0,
+      "file": "a05_t05s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 48842,
+      "role": "dash_screen",
+      "usable_as_id_ref": false,
+      "note": "NSFW screen close-up \u2014 motion-only"
+    },
+    {
+      "id": "a06",
+      "t_s": 6.0,
+      "file": "a06_t06s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 37919,
+      "role": "dash_screen",
+      "usable_as_id_ref": false,
+      "note": "NSFW screen close-up \u2014 motion-only"
+    },
+    {
+      "id": "a07",
+      "t_s": 7.0,
+      "file": "a07_t07s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 37274,
+      "role": "wheel_hand",
+      "usable_as_id_ref": false,
+      "note": "steering wheel / instruments"
+    },
+    {
+      "id": "a08",
+      "t_s": 8.0,
+      "file": "a08_t08s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 43067,
+      "role": "identity_profile",
+      "usable_as_id_ref": true,
+      "note": "driver profile"
+    },
+    {
+      "id": "a09",
+      "t_s": 9.0,
+      "file": "a09_t09s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 71027,
+      "role": "dash_screen",
+      "usable_as_id_ref": false,
+      "note": "NSFW screen \u2014 motion-only"
+    },
+    {
+      "id": "a10",
+      "t_s": 10.0,
+      "file": "a10_t10s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 54167,
+      "role": "dash_screen",
+      "usable_as_id_ref": false,
+      "note": "NSFW screen close-up \u2014 motion-only"
+    },
+    {
+      "id": "a11",
+      "t_s": 11.0,
+      "file": "a11_t11s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 45862,
+      "role": "dash_screen",
+      "usable_as_id_ref": false,
+      "note": "NSFW screen close-up \u2014 motion-only"
+    },
+    {
+      "id": "a12",
+      "t_s": 12.0,
+      "file": "a12_t12s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 45705,
+      "role": "hand_object",
+      "usable_as_id_ref": false,
+      "note": "hand + fog road"
+    },
+    {
+      "id": "a13",
+      "t_s": 13.0,
+      "file": "a13_t13s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 39264,
+      "role": "identity_profile",
+      "usable_as_id_ref": true,
+      "note": "driver profile"
+    },
+    {
+      "id": "a14",
+      "t_s": 14.0,
+      "file": "a14_t14s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 37271,
+      "role": "passenger_face",
+      "usable_as_id_ref": false,
+      "note": "different person \u2014 do not use as hero ID"
+    },
+    {
+      "id": "a15",
+      "t_s": 15.0,
+      "file": "a15_t15s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 38441,
+      "role": "passenger_blur",
+      "usable_as_id_ref": false,
+      "note": "blurry other passenger"
+    },
+    {
+      "id": "a16",
+      "t_s": 16.0,
+      "file": "a16_t16s.jpg",
+      "width": 480,
+      "height": 832,
+      "bytes": 44814,
+      "role": "passenger_face",
+      "usable_as_id_ref": false,
+      "note": "different person smiling \u2014 not hero"
+    }
+  ],
+  "next_build_usage": {
+    "sample": "1fps from control_source (a00\u2013a16)",
+    "identity_refs": "Only usable_as_id_ref=true frames (a01,a08,a13) + PS2 ID pack \u2014 never passenger faces or NSFW screens",
+    "motion": "Canny from all segment frames; NSFW screens stay in canny/edges only",
+    "keyframe_lock": "At each integer second, optionally inject nearest clean anchor as VACE reference; at segment boundaries always inject boundary anchors",
+    "screen_scrub": "For dash_screen anchors used only if needed for camera: black-box the center screen ROI before any RGB ref use"
+  },
+  "qa_scores_v2v_identity_pass": {
+    "motion": 2,
+    "identity": 2,
+    "style": 2,
+    "temporal_continuity": 2,
+    "overall": 2,
+    "notes": "Refs alone insufficient; next pass should keyframe-lock with 1fps source anchors"
+  },
+  "id_ref_anchors": [
+    "a01",
+    "a08",
+    "a13"
+  ],
+  "motion_only_anchors": [
+    "a00",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "a07",
+    "a09",
+    "a10",
+    "a11",
+    "a12",
+    "a14",
+    "a15",
+    "a16"
+  ],
+  "nsfw_screen_anchors": [
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "a09",
+    "a10",
+    "a11"
+  ]
+}

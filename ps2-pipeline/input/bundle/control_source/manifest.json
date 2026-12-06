@@ -1,0 +1,178 @@
+{
+  "source": "control_source.mp4",
+  "duration_s": 17.163333,
+  "num_segments": 4,
+  "segments": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "duration_s": 4.291,
+      "frames": 65,
+      "zip": "control_source_s01_frames.zip",
+      "mp4_artifact": "/opt/cursor/artifacts/control_source_s01.mp4",
+      "zip_bytes": 829918,
+      "hero_still": "input/bundle/control_source/hero/s01_start.jpg",
+      "mask": "input/bundle/control_source/masks/s01_subject.png",
+      "reference_views": [
+        "front",
+        "three_quarter",
+        "side",
+        "jacket"
+      ],
+      "primary_id_view": "three_quarter",
+      "anchor_ids": [
+        "a00",
+        "a01",
+        "a02",
+        "a03",
+        "a04"
+      ],
+      "anchor_id_refs": [
+        "a01"
+      ],
+      "anchor_motion_only": [
+        "a00",
+        "a02",
+        "a03",
+        "a04"
+      ]
+    },
+    {
+      "id": "s02",
+      "start_s": 4.291,
+      "duration_s": 4.291,
+      "frames": 65,
+      "zip": "control_source_s02_frames.zip",
+      "mp4_artifact": "/opt/cursor/artifacts/control_source_s02.mp4",
+      "zip_bytes": 699539,
+      "hero_still": "input/bundle/control_source/hero/s02_start.jpg",
+      "mask": "input/bundle/control_source/masks/s02_subject.png",
+      "reference_views": [
+        "front",
+        "three_quarter",
+        "side",
+        "jacket"
+      ],
+      "primary_id_view": "front",
+      "anchor_ids": [
+        "a05",
+        "a06",
+        "a07",
+        "a08"
+      ],
+      "anchor_id_refs": [
+        "a08"
+      ],
+      "anchor_motion_only": [
+        "a05",
+        "a06",
+        "a07"
+      ]
+    },
+    {
+      "id": "s03",
+      "start_s": 8.582,
+      "duration_s": 4.291,
+      "frames": 65,
+      "zip": "control_source_s03_frames.zip",
+      "mp4_artifact": "/opt/cursor/artifacts/control_source_s03.mp4",
+      "zip_bytes": 793400,
+      "hero_still": "input/bundle/control_source/hero/s03_start.jpg",
+      "mask": "input/bundle/control_source/masks/s03_subject.png",
+      "reference_views": [
+        "front",
+        "three_quarter",
+        "side",
+        "jacket"
+      ],
+      "primary_id_view": "jacket",
+      "anchor_ids": [
+        "a09",
+        "a10",
+        "a11",
+        "a12"
+      ],
+      "anchor_id_refs": [
+        "a08"
+      ],
+      "anchor_motion_only": [
+        "a09",
+        "a10",
+        "a11",
+        "a12"
+      ],
+      "anchor_id_refs_note": "borrowed nearest prior clean driver profile (a08)"
+    },
+    {
+      "id": "s04",
+      "start_s": 12.872,
+      "duration_s": 4.291,
+      "frames": 65,
+      "zip": "control_source_s04_frames.zip",
+      "mp4_artifact": "/opt/cursor/artifacts/control_source_s04.mp4",
+      "zip_bytes": 611384,
+      "hero_still": "input/bundle/control_source/hero/s04_start.jpg",
+      "mask": "input/bundle/control_source/masks/s04_subject.png",
+      "reference_views": [
+        "front",
+        "three_quarter",
+        "side",
+        "jacket"
+      ],
+      "primary_id_view": "side",
+      "anchor_ids": [
+        "a13",
+        "a14",
+        "a15",
+        "a16"
+      ],
+      "anchor_id_refs": [
+        "a13"
+      ],
+      "anchor_motion_only": [
+        "a14",
+        "a15",
+        "a16"
+      ]
+    }
+  ],
+  "identity": {
+    "sheet": "input/figur_a_sheet.png",
+    "views": {
+      "front": "input/bundle/control_source/id/front.jpg",
+      "three_quarter": "input/bundle/control_source/id/three_quarter.jpg",
+      "side": "input/bundle/control_source/id/side.jpg",
+      "jacket": "input/bundle/control_source/id/jacket.jpg"
+    },
+    "kaggle_artifact_dir": "ps2-pipeline/kaggle/artifacts/id"
+  },
+  "style_anchor": "input/bundle/control_source/style/ps2_anchor.jpg",
+  "overlap_frames": 8,
+  "feed": {
+    "motion": "canny_control_video",
+    "identity": "reference_images",
+    "roi": "subject_masks",
+    "bridge": "prev_segment_last_frame_as_extra_ref"
+  },
+  "anchors_1fps": {
+    "zip": "anchors_1fps.zip",
+    "manifest": "anchors_1fps_manifest.json",
+    "count": 17,
+    "fps_sample": 1,
+    "id_ref_anchors": [
+      "a01",
+      "a08",
+      "a13"
+    ],
+    "nsfw_screen_anchors": [
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06",
+      "a09",
+      "a10",
+      "a11"
+    ]
+  }
+}

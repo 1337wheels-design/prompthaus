@@ -34,14 +34,17 @@ Do **not** launch a second kernel while this run is active.
 
 Notebook: [`kaggle/ps2_v2v_source_control.ipynb`](../kaggle/ps2_v2v_source_control.ipynb)
 
-1. Download manifest + all frame zips  
+1. Download manifest + frame zips + `id_pack.zip`  
 2. Build **Canny** control video per segment  
-3. `WanVACEPipeline` (`Wan-AI/Wan2.1-VACE-1.3B-diffusers`) + white masks  
-4. Sequential CPU offload; OOM ladder shared after first success  
-5. Concat all segment MP4s  
+3. Load **identity pack** (`reference_images`) + per-seg hero + subject masks  
+4. `WanVACEPipeline` 1.3B — bridge with previous segment last frame as extra ref  
+5. Sequential CPU offload; OOM ladder shared after first success  
+6. Concat all segment MP4s  
+
+Identity pack / schema details: [`identity-feedin.md`](identity-feedin.md)
 
 ## Limits
 
-- Local CLI (`scenes.json`) still has **no** `control_video` field — V2V is Kaggle-first.  
 - Fun Control 14B / Animate need more VRAM; 1.3B VACE is the T4 path.  
-- “Exact” means **same camera/subjects/timing via control**, not a pixel copy.
+- “Exact” means **same camera/subjects/timing via control**, not a pixel copy.  
+- Subject masks are soft ROI templates (not SAM) — improve if identity still drifts.

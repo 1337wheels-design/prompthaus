@@ -77,4 +77,21 @@ def test_load_rejects_reference_outside_project(
 
 def test_load_sample_scenes(project_fixture: Path) -> None:
     doc = load_scenes_json(project_fixture / "input" / "scenes.json", project_fixture)
-    assert len(doc.scenes) == 3
+    assert len(doc.scenes) == 4
+    assert len(doc.character.reference_images) == 4
+    assert doc.scenes[0].hero_still is not None
+    assert doc.scenes[0].subject_mask is not None
+
+
+def test_parse_optional_identity_fields() -> None:
+    data = json.loads(json.dumps(VALID))
+    data["character"]["reference_images"] = [
+        "input/bundle/control_source/id/front.jpg",
+        "input/bundle/control_source/id/side.jpg",
+    ]
+    data["scenes"][0]["hero_still"] = "input/bundle/control_source/hero/s01_start.jpg"
+    data["scenes"][0]["subject_mask"] = "input/bundle/control_source/masks/s01_subject.png"
+    data["scenes"][0]["control_video"] = "input/bundle/control_source/manifest.json"
+    doc = parse_scene_document(data)
+    assert doc.character.reference_images[0].endswith("front.jpg")
+    assert doc.scenes[0].control_video is not None

@@ -26,6 +26,7 @@ class Character:
     id: str
     description: str
     reference_image: str
+    reference_images: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -36,6 +37,9 @@ class Scene:
     dialogue: str
     duration_seconds: float
     seed: int
+    hero_still: str | None = None
+    control_video: str | None = None
+    subject_mask: str | None = None
 
 
 @dataclass(frozen=True)
@@ -46,6 +50,15 @@ class SceneDocument:
 
 
 def _require_str(obj: dict[str, Any], key: str, ctx: str) -> str:
+    value = obj.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise SchemaError(f"{ctx}: Feld {key!r} muss ein nicht-leerer String sein")
+    return value.strip()
+
+
+def _optional_str(obj: dict[str, Any], key: str, ctx: str) -> str | None:
+    if key not in obj or obj.get(key) is None:
+        return None
     value = obj.get(key)
     if not isinstance(value, str) or not value.strip():
         raise SchemaError(f"{ctx}: Feld {key!r} muss ein nicht-leerer String sein")
@@ -66,10 +79,29 @@ def _parse_character(raw: Any) -> Character:
     char_id = _require_id(_require_str(raw, "id", "character"), "character")
     description = _require_str(raw, "description", "character")
     reference_image = _require_str(raw, "reference_image", "character")
+
+    refs_raw = raw.get("reference_images")
+    if refs_raw is None:
+        reference_images: tuple[str, ...] = ()
+    else:
+        if not isinstance(refs_raw, list) or not refs_raw:
+            raise SchemaError(
+                "character.reference_images muss eine nicht-leere Liste sein"
+            )
+        refs: list[str] = []
+        for i, item in enumerate(refs_raw):
+            if not isinstance(item, str) or not item.strip():
+                raise SchemaError(
+                    f"character.reference_images[{i}] muss ein nicht-leerer String sein"
+                )
+            refs.append(item.strip())
+        reference_images = tuple(refs)
+
     return Character(
         id=char_id,
         description=description,
         reference_image=reference_image,
+        reference_images=reference_images,
     )
 
 
@@ -99,6 +131,9 @@ def _parse_scene(raw: Any, index: int) -> Scene:
         dialogue=dialogue,
         duration_seconds=float(duration),
         seed=seed,
+        hero_still=_optional_str(raw, "hero_still", ctx),
+        control_video=_optional_str(raw, "control_video", ctx),
+        subject_mask=_optional_str(raw, "subject_mask", ctx),
     )
 
 
@@ -122,10 +157,21 @@ def parse_scene_document(data: Any) -> SceneDocument:
     return SceneDocument(character=character, style=style, scenes=scenes)
 
 
+def _assert_project_path(rel: str, project_root: Path, ctx: str) -> None:
+    ref = Path(rel)
+    if not ref.is_absolute():
+        ref = project_root / ref
+    try:
+        assert_within_project(ref, project_root)
+    except SecurityError as exc:
+        raise SchemaError(f"{ctx}: {exc}") from exc
+
+
 def load_scenes_json(path: Path, project_root: Path) -> SceneDocument:
     """Lädt ``scenes.json`` und prüft Pfade gegen das Projektverzeichnis.
 
-    # SICHERHEIT: reference_image muss innerhalb des Projekts liegen.
+    # SICHERHEIT: reference_image / reference_images / hero_still / control_video /
+    # subject_mask müssen innerhalb des Projekts liegen.
     # Dialog-/Prompt-Inhalte werden nicht geloggt.
     """
     safe_path = assert_within_project(path, project_root)
@@ -141,12 +187,22 @@ def load_scenes_json(path: Path, project_root: Path) -> SceneDocument:
 
     document = parse_scene_document(data)
 
-    ref = Path(document.character.reference_image)
-    if not ref.is_absolute():
-        ref = project_root / ref
-    try:
-        assert_within_project(ref, project_root)
-    except SecurityError as exc:
-        raise SchemaError(str(exc)) from exc
+    _assert_project_path(
+        document.character.reference_image, project_root, "character.reference_image"
+    )
+    for i, ref in enumerate(document.character.reference_images):
+        _assert_project_path(ref, project_root, f"character.reference_images[{i}]")
+
+    for scene in document.scenes:
+        if scene.hero_still:
+            _assert_project_path(scene.hero_still, project_root, f"{scene.id}.hero_still")
+        if scene.control_video:
+            _assert_project_path(
+                scene.control_video, project_root, f"{scene.id}.control_video"
+            )
+        if scene.subject_mask:
+            _assert_project_path(
+                scene.subject_mask, project_root, f"{scene.id}.subject_mask"
+            )
 
     return document

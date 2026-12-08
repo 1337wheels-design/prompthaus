@@ -105,12 +105,12 @@ Cabin: optional **blockout proxy** (Meshy prop or Blender cubes), not photogramm
 1. KF→KF morph · PS2 endpoints better; mid-seg smear/identity swap  
 2. Write-up: `docs/qa-v28-keyframe-stable.md`
 
-### Phase 2d — Staged rebuild (v29) — **IN FLIGHT**
+### Phase 2d — Staged rebuild (v29) — **DONE (QA overall 3/5 vs v28 2/5)**
 
-1. Autobahn skit = shot grammar (hard cuts), not phone V2V plate  
-2. 7 PS2 hold locks · hold-heavy Wan (16/17 black-mask) · soft xfade  
-3. InstantMesh queue (Meshy declined) · invent back-center/right + console phone later  
-4. Plan: `docs/qa-v29-staged-rebuild-plan.md` · branch `cursor/ps2-staged-rebuild-7695`
+1. Autobahn skit shot grammar · 7 hold-heavy segments · Kaggle **v31** COMPLETE  
+2. Beats v28 on PS2 look + rigidity; xfade ghosting + static holds remain  
+3. Write-up: `docs/qa-v29-staged-rebuild.md`  
+4. Next: hard cuts · InstantMesh heroes · micro motion inside holds
 
 ### Phase 3 — Scale out
 

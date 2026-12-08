@@ -98,9 +98,9 @@
   "v2v": {
     "conditioning": "hold_heavy_ps2_stills + optional_micro_free + soft_xfade",
     "phase": "v2v_staged_rebuild",
-    "kaggle_version_target": 30,
-    "last_qa_overall": 2,
-    "last_qa_note": "v28 failed morph; v29 staged holds from Autobahn skit",
+    "kaggle_version_target": 31,
+    "last_qa_overall": 3,
+    "last_qa_note": "v29 hold-heavy beats v28 (3>2); hard cuts + InstantMesh next",
     "segment_bridge": "prev_last_as_video0_black_mask",
     "replace_canny": true,
     "soft_seam_crossfade_s": 0.15,

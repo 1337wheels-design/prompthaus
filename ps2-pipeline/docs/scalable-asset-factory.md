@@ -102,14 +102,19 @@ Cabin: optional **blockout proxy** (Meshy prop or Blender cubes), not photogramm
 
 ### Phase 2c — Keyframe-stable (v28) — **DONE (QA overall 2/5; PS2_look 3)**
 
-1. Low-sim safe anchors `a00,a01,a07,a12,a13,a15` · KF→KF 17f · style-palette locks  
-2. Kaggle **v29** COMPLETE · PS2 endpoints better than v27; mid-seg smear/identity swap loses overall  
-3. Write-up: `docs/qa-v28-keyframe-stable.md`  
-4. Next: hold-heavy stills + mesh cabin/driver locks (Meshy)
+1. KF→KF morph · PS2 endpoints better; mid-seg smear/identity swap  
+2. Write-up: `docs/qa-v28-keyframe-stable.md`
+
+### Phase 2d — Staged rebuild (v29) — **DONE (QA overall 3/5 vs v28 2/5)**
+
+1. Autobahn skit shot grammar · 7 hold-heavy segments · Kaggle **v31** COMPLETE  
+2. Beats v28 on PS2 look + rigidity; xfade ghosting + static holds remain  
+3. Write-up: `docs/qa-v29-staged-rebuild.md`  
+4. Next: hard cuts · InstantMesh heroes · micro motion inside holds
 
 ### Phase 3 — Scale out
 
-- Multi-hero Meshy meshes when `MESHY_API_KEY` present  
+- InstantMesh hero meshes from skit stills  
 - Cabin proxy + console phone prop (safe screen texture)  
 - Optional Blender MCP for lock re-renders
 

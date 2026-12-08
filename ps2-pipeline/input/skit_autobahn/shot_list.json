@@ -1,0 +1,96 @@
+{
+  "source": "input/skit_autobahn/source_demo.mp4",
+  "source_note": "Compressed demo of ScreenRecording_12-08 Autobahn skit; style+shot grammar reference",
+  "phase": "v29_staged_rebuild",
+  "target_w": 480,
+  "target_h": 832,
+  "shots": [
+    {
+      "id": "k00_grab",
+      "t_s": 0.5,
+      "camera": "driver_side_to_front_passenger",
+      "role": "front_passenger_grab",
+      "cast": [
+        "front_passenger"
+      ],
+      "raw": "input/skit_autobahn/locks/k00_grab_raw.jpg",
+      "ps2": "input/skit_autobahn/locks/k00_grab_ps2.jpg"
+    },
+    {
+      "id": "k02_driver",
+      "t_s": 2.5,
+      "camera": "hood_dash_to_driver",
+      "role": "driver_identity",
+      "cast": [
+        "driver",
+        "back_left"
+      ],
+      "raw": "input/skit_autobahn/locks/k02_driver_raw.jpg",
+      "ps2": "input/skit_autobahn/locks/k02_driver_ps2.jpg"
+    },
+    {
+      "id": "k04_rear_shock",
+      "t_s": 4.2,
+      "camera": "front_to_rear_medium",
+      "role": "back_left_reaction",
+      "cast": [
+        "back_left"
+      ],
+      "raw": "input/skit_autobahn/locks/k04_rear_shock_raw.jpg",
+      "ps2": "input/skit_autobahn/locks/k04_rear_shock_ps2.jpg"
+    },
+    {
+      "id": "k05_midback_pov",
+      "t_s": 5.5,
+      "camera": "middle_back_forward",
+      "role": "master_cabin_pov",
+      "cast": [
+        "front_passenger",
+        "driver"
+      ],
+      "primary": true,
+      "raw": "input/skit_autobahn/locks/k05_midback_pov_raw.jpg",
+      "ps2": "input/skit_autobahn/locks/k05_midback_pov_ps2.jpg"
+    },
+    {
+      "id": "k07_rear_cu",
+      "t_s": 7.5,
+      "camera": "rear_closeup",
+      "role": "back_left_cu",
+      "cast": [
+        "back_left"
+      ],
+      "raw": "input/skit_autobahn/locks/k07_rear_cu_raw.jpg",
+      "ps2": "input/skit_autobahn/locks/k07_rear_cu_ps2.jpg"
+    },
+    {
+      "id": "k09_driver_profile",
+      "t_s": 9.5,
+      "camera": "console_side_driver",
+      "role": "driver_profile",
+      "cast": [
+        "driver"
+      ],
+      "raw": "input/skit_autobahn/locks/k09_driver_profile_raw.jpg",
+      "ps2": "input/skit_autobahn/locks/k09_driver_profile_ps2.jpg"
+    },
+    {
+      "id": "k11_ots_glare",
+      "t_s": 11.0,
+      "camera": "over_driver_shoulder",
+      "role": "front_passenger_glare",
+      "cast": [
+        "front_passenger",
+        "driver"
+      ],
+      "raw": "input/skit_autobahn/locks/k11_ots_glare_raw.jpg",
+      "ps2": "input/skit_autobahn/locks/k11_ots_glare_ps2.jpg"
+    }
+  ],
+  "missing_for_five_up": [
+    "back_center",
+    "back_right",
+    "console_phone_prop"
+  ],
+  "primary_master": "k05_midback_pov"
+}

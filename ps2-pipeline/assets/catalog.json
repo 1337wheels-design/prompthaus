@@ -1,125 +1,112 @@
 {
-  "version": 2,
-  "phase": "keyframe_stable_cast",
+  "version": 3,
+  "phase": "staged_rebuild",
   "style": {
     "look": "ps2_low_poly",
     "poly_budget_character": 6000,
     "poly_budget_prop": 2000,
     "texture": "flat_baked_no_pbr_gloss",
-    "notes": "Strong PS2 stills first; Meshy Image→3D when MESHY_API_KEY present; never lock phone NSFW screen RGB"
+    "notes": "Meshy declined — InstantMesh/local PS2 stills. Skit Autobahn = style+shot grammar, not phone V2V plate."
   },
   "scene": {
-    "id": "cabin_five_up",
-    "description": "Full car: 2 front + 3 back. Filmed from middle back seat. iPhone propped on middle console playing video. Recording camera flips once (~11s).",
+    "id": "autobahn_skit_staged",
+    "description": "Shot-reverse-shot luxury sedan on Autobahn. Rebuild as locked cameras + hold-heavy PS2 stills. Expand cast to 5-up for phone-cabin project separately.",
+    "reference_clip": "input/skit_autobahn/source_demo.mp4",
     "camera": {
-      "mount": "middle_back_seat",
-      "console_phone_prop": true,
-      "flip_after_s": 11.0
+      "grammar": "hard_cuts_shot_reverse_shot",
+      "master_pov": "k05_midback_pov",
+      "flip": false
     },
-    "seats": ["front_driver", "front_passenger", "back_left", "back_center", "back_right"]
+    "seats_visible_in_skit": ["front_driver", "front_passenger", "back_left"],
+    "seats_planned_five_up": ["front_driver", "front_passenger", "back_left", "back_center", "back_right"]
   },
   "providers": {
     "image_to_3d": {
-      "primary": "meshy",
+      "primary": "instantmesh_kaggle",
       "meshy": {
-        "endpoint": "https://api.meshy.ai/openapi/v2/image-to-3d",
-        "ai_model": "meshy-t2.5",
-        "texture_model": "meshy-n1",
-        "target_polycount": 6000,
-        "target_formats": ["glb"],
+        "status": "declined",
         "secret": "MESHY_API_KEY"
       },
-      "fallback": "instantmesh_kaggle_or_ps2_stills"
+      "fallback": "ps2_stills_hold_heavy"
     },
     "depth": {
-      "primary": "video_depth_anything_kaggle",
-      "role": "free_frame_control_between_keyframes"
+      "primary": "optional_for_free_mid_frame_only",
+      "role": "micro_motion_not_full_restyle"
     }
   },
   "heroes": [
     {
-      "id": "front_driver_red_jacket",
+      "id": "skit_driver",
       "seat": "front_driver",
-      "status": "stills_ready_mesh_planned",
+      "status": "stills_ready_mesh_queued",
       "source_stills": [
-        "input/bundle/control_source/id/front.jpg",
-        "input/bundle/control_source/id/three_quarter.jpg",
-        "input/bundle/control_source/id/jacket.jpg"
-      ],
-      "preprocess": ["unlight", "remove_bg", "ps2_palette_pass"],
-      "lock_cameras": [
-        {"id": "front", "yaw_deg": 0, "pitch_deg": 0},
-        {"id": "three_quarter", "yaw_deg": 35, "pitch_deg": -5},
-        {"id": "side", "yaw_deg": 80, "pitch_deg": 0},
-        {"id": "jacket", "yaw_deg": 20, "pitch_deg": -15, "framing": "torso"}
-      ],
-      "outputs": {
-        "model_glb": "assets/heroes/front_driver_red_jacket/model.glb",
-        "locks_dir": "assets/heroes/front_driver_red_jacket/locks/"
-      }
+        "input/skit_autobahn/locks/k02_driver_ps2.jpg",
+        "input/skit_autobahn/locks/k09_driver_profile_ps2.jpg"
+      ]
     },
     {
-      "id": "front_passenger",
+      "id": "skit_front_passenger",
       "seat": "front_passenger",
-      "status": "needs_concept_still",
-      "source_stills": [],
-      "notes": "Visible from middle-back POV; capture/generate PS2 still then Meshy"
+      "status": "stills_ready_mesh_queued",
+      "source_stills": [
+        "input/skit_autobahn/locks/k00_grab_ps2.jpg",
+        "input/skit_autobahn/locks/k11_ots_glare_ps2.jpg"
+      ]
     },
     {
-      "id": "back_left",
+      "id": "skit_back_left",
       "seat": "back_left",
-      "status": "needs_concept_still",
-      "source_stills": [],
-      "notes": "May appear at a14/a16-like angles; do not use raw passenger photoreal as RGB lock"
+      "status": "stills_ready_mesh_queued",
+      "source_stills": [
+        "input/skit_autobahn/locks/k04_rear_shock_ps2.jpg",
+        "input/skit_autobahn/locks/k07_rear_cu_ps2.jpg"
+      ]
     },
     {
-      "id": "back_center",
+      "id": "skit_back_center",
       "seat": "back_center",
-      "status": "camera_gap_or_operator",
-      "source_stills": [],
-      "notes": "Camera mount occupies middle-back; often empty in frame"
+      "status": "needs_concept_still"
     },
     {
-      "id": "back_right",
+      "id": "skit_back_right",
       "seat": "back_right",
-      "status": "needs_concept_still",
-      "source_stills": []
+      "status": "needs_concept_still"
     }
   ],
   "props": [
     {
       "id": "cabin_proxy",
-      "status": "planned",
-      "role": "blockout_seats_dash_wheel_console",
+      "status": "stills_ready_from_k05",
+      "role": "blockout_from_middle_back_master",
+      "source_stills": ["input/skit_autobahn/locks/k05_midback_pov_ps2.jpg"],
       "poly_budget": 2000
     },
     {
       "id": "console_phone",
-      "status": "planned",
-      "role": "propped_phone_playing_safe_texture_never_nsfw_plate",
+      "status": "needs_concept_still",
+      "role": "safe_screen_texture_only",
       "poly_budget": 800
     }
   ],
   "keyframes": {
-    "composition": "input/bundle/control_source/keyframe_composition.json",
-    "selected": ["a00", "a01", "a07", "a12", "a13", "a15"],
-    "strategy": "lowest_mutual_similarity_safe_anchors",
-    "ps2_locks_dir": "kaggle/artifacts/keyframes_ps2/"
+    "composition": "input/skit_autobahn/shot_list.json",
+    "selected": ["k00_grab", "k02_driver", "k04_rear_shock", "k05_midback_pov", "k07_rear_cu", "k09_driver_profile", "k11_ots_glare"],
+    "strategy": "skit_shot_grammar_hold_heavy",
+    "ps2_locks_dir": "input/skit_autobahn/locks/"
   },
+  "instantmesh_queue": "assets/instantmesh_queue.json",
   "v2v": {
-    "conditioning": "ps2_keyframe_locks_both_ends + depth_free + compact_refs + soft_xfade",
-    "phase": "v2v_keyframe_stable",
-    "kaggle_version_target": 29,
-    "last_qa_overall": 2,
-    "last_qa_note": "v28 PS2_look 3>v27 2 but overall 2 (smear/identity swap); need hold-heavy + mesh locks",
+    "conditioning": "hold_heavy_ps2_stills + optional_micro_free + soft_xfade",
+    "phase": "v2v_staged_rebuild",
+    "kaggle_version_target": 31,
+    "last_qa_overall": 3,
+    "last_qa_note": "v29 hold-heavy beats v28 (3>2); hard cuts + InstantMesh next",
     "segment_bridge": "prev_last_as_video0_black_mask",
     "replace_canny": true,
-    "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",
-    "soft_seam_crossfade_s": 0.25,
-    "num_segments": 5,
+    "soft_seam_crossfade_s": 0.15,
+    "num_segments": 7,
     "num_frames_target": 17,
-    "lock_indices_default": [0, 5, 16],
-    "stabilization": "keyframe_to_keyframe_only",
-    "mesh_locks": "planned_after_meshy_or_instantmesh"
+    "stabilization": "staged_shot_holds",
+    "mesh_locks": "instantmesh_queued"
   }
 }

@@ -1,196 +1,846 @@
 {
-  "generated_at": "2026-12-06T23:01:06.689405+00:00",
-  "phase": "v2v_keyframe_stable",
-  "source": "KF\u2192KF only; strong PS2 palette locks; Depth free frames; soft xfade; NSFW excluded",
+  "generated_at": "2026-12-08T00:37:53.533631+00:00",
+  "phase": "v2v_staged_rebuild",
+  "source": "hold-heavy PS2 skit shots; one free mid frame; soft xfade; Meshy declined",
   "manifest": {
-    "source": "control_source.mp4",
-    "duration_s": 17.163333,
-    "num_segments": 5,
+    "source": "skit_autobahn/source_demo.mp4",
+    "duration_s": 12.0,
+    "num_segments": 7,
     "segments": [
       {
         "id": "s01",
-        "start_s": 0.0,
-        "duration_s": 1.0,
-        "frames": 12,
+        "start_s": 0.5,
+        "duration_s": 1.417,
+        "frames": 17,
         "zip": "control_source_s01_frames.zip",
-        "zip_bytes": 568695,
+        "zip_bytes": 912344,
         "hero_still": "input/bundle/control_source/hero/s01_start.jpg",
-        "primary_id_view": "three_quarter",
-        "from_keyframe": "a00",
-        "to_keyframe": "a01",
-        "camera_side": "pre_flip",
+        "primary_id_view": "front",
+        "shot_id": "k00_grab",
+        "camera": "driver_side_to_front_passenger",
+        "role": "front_passenger_grab",
+        "cast": [
+          "front_passenger"
+        ],
         "lock_frames": [
           {
             "index": 0,
-            "asset": "locks/s01_f00.jpg",
-            "fallback": "locks/s01_f00.jpg",
-            "role": "keyframe_start",
-            "keyframe_id": "a00",
-            "t_s": 0.0
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
           },
           {
             "index": 5,
-            "asset": "locks/s01_mid.jpg",
-            "role": "keyframe_hold",
-            "keyframe_id": "a00",
-            "t_s": 0.0
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
           },
           {
             "index": 16,
-            "asset": "locks/s01_last.jpg",
-            "role": "keyframe_end",
-            "keyframe_id": "a01",
-            "t_s": 1.0
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
           }
-        ]
+        ],
+        "free_indices": [
+          8
+        ],
+        "hold_heavy": true
       },
       {
         "id": "s02",
-        "start_s": 1.0,
-        "duration_s": 6.0,
-        "frames": 72,
+        "start_s": 2.5,
+        "duration_s": 1.417,
+        "frames": 17,
         "zip": "control_source_s02_frames.zip",
-        "zip_bytes": 3775196,
+        "zip_bytes": 852300,
         "hero_still": "input/bundle/control_source/hero/s02_start.jpg",
         "primary_id_view": "three_quarter",
-        "from_keyframe": "a01",
-        "to_keyframe": "a07",
-        "camera_side": "pre_flip",
+        "shot_id": "k02_driver",
+        "camera": "hood_dash_to_driver",
+        "role": "driver_identity",
+        "cast": [
+          "driver",
+          "back_left"
+        ],
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
-            "fallback": "locks/s02_f00.jpg",
-            "role": "keyframe_start",
-            "keyframe_id": "a01",
-            "t_s": 1.0
+            "fallback": "locks/s02_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
           },
           {
             "index": 5,
-            "asset": "locks/s02_mid.jpg",
-            "role": "keyframe_hold",
-            "keyframe_id": "a01",
-            "t_s": 1.0
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
           },
           {
             "index": 16,
-            "asset": "locks/s02_last.jpg",
-            "role": "keyframe_end",
-            "keyframe_id": "a07",
-            "t_s": 7.0
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
           }
-        ]
+        ],
+        "free_indices": [
+          8
+        ],
+        "hold_heavy": true
       },
       {
         "id": "s03",
-        "start_s": 7.0,
-        "duration_s": 5.0,
-        "frames": 60,
+        "start_s": 4.2,
+        "duration_s": 1.417,
+        "frames": 17,
         "zip": "control_source_s03_frames.zip",
-        "zip_bytes": 2983907,
+        "zip_bytes": 798512,
         "hero_still": "input/bundle/control_source/hero/s03_start.jpg",
-        "primary_id_view": "three_quarter",
-        "from_keyframe": "a07",
-        "to_keyframe": "a12",
-        "camera_side": "pre_flip",
+        "primary_id_view": "front",
+        "shot_id": "k04_rear_shock",
+        "camera": "front_to_rear_medium",
+        "role": "back_left_reaction",
+        "cast": [
+          "back_left"
+        ],
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
-            "fallback": "locks/s03_f00.jpg",
-            "role": "keyframe_start",
-            "keyframe_id": "a07",
-            "t_s": 7.0
+            "fallback": "locks/s03_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
           },
           {
             "index": 5,
-            "asset": "locks/s03_mid.jpg",
-            "role": "keyframe_hold",
-            "keyframe_id": "a07",
-            "t_s": 7.0
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
           },
           {
             "index": 16,
-            "asset": "locks/s03_last.jpg",
-            "role": "keyframe_end",
-            "keyframe_id": "a12",
-            "t_s": 12.0
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
           }
-        ]
+        ],
+        "free_indices": [
+          8
+        ],
+        "hold_heavy": true
       },
       {
         "id": "s04",
-        "start_s": 12.0,
-        "duration_s": 1.0,
-        "frames": 12,
+        "start_s": 5.5,
+        "duration_s": 1.417,
+        "frames": 17,
         "zip": "control_source_s04_frames.zip",
-        "zip_bytes": 450283,
+        "zip_bytes": 798512,
         "hero_still": "input/bundle/control_source/hero/s04_start.jpg",
-        "primary_id_view": "front",
-        "from_keyframe": "a12",
-        "to_keyframe": "a13",
-        "camera_side": "post_flip",
+        "primary_id_view": "three_quarter",
+        "shot_id": "k05_midback_pov",
+        "camera": "middle_back_forward",
+        "role": "master_cabin_pov",
+        "cast": [
+          "front_passenger",
+          "driver"
+        ],
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
-            "fallback": "locks/s04_f00.jpg",
-            "role": "keyframe_start",
-            "keyframe_id": "a12",
-            "t_s": 12.0
+            "fallback": "locks/s04_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
           },
           {
             "index": 5,
-            "asset": "locks/s04_mid.jpg",
-            "role": "keyframe_hold",
-            "keyframe_id": "a12",
-            "t_s": 12.0
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
           },
           {
             "index": 16,
-            "asset": "locks/s04_last.jpg",
-            "role": "keyframe_end",
-            "keyframe_id": "a13",
-            "t_s": 13.0
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
           }
-        ]
+        ],
+        "free_indices": [
+          8
+        ],
+        "hold_heavy": true
       },
       {
         "id": "s05",
-        "start_s": 13.0,
-        "duration_s": 2.0,
-        "frames": 24,
+        "start_s": 7.5,
+        "duration_s": 1.417,
+        "frames": 17,
         "zip": "control_source_s05_frames.zip",
-        "zip_bytes": 918578,
+        "zip_bytes": 810004,
         "hero_still": "input/bundle/control_source/hero/s05_start.jpg",
         "primary_id_view": "front",
-        "from_keyframe": "a13",
-        "to_keyframe": "a15",
-        "camera_side": "post_flip",
+        "shot_id": "k07_rear_cu",
+        "camera": "rear_closeup",
+        "role": "back_left_cu",
+        "cast": [
+          "back_left"
+        ],
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
-            "fallback": "locks/s05_f00.jpg",
-            "role": "keyframe_start",
-            "keyframe_id": "a13",
-            "t_s": 13.0
+            "fallback": "locks/s05_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
           },
           {
             "index": 5,
-            "asset": "locks/s05_mid.jpg",
-            "role": "keyframe_hold",
-            "keyframe_id": "a13",
-            "t_s": 13.0
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
           },
           {
             "index": 16,
-            "asset": "locks/s05_last.jpg",
-            "role": "keyframe_end",
-            "keyframe_id": "a15",
-            "t_s": 15.0
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
           }
-        ]
+        ],
+        "free_indices": [
+          8
+        ],
+        "hold_heavy": true
+      },
+      {
+        "id": "s06",
+        "start_s": 9.5,
+        "duration_s": 1.417,
+        "frames": 17,
+        "zip": "control_source_s06_frames.zip",
+        "zip_bytes": 759412,
+        "hero_still": "input/bundle/control_source/hero/s06_start.jpg",
+        "primary_id_view": "three_quarter",
+        "shot_id": "k09_driver_profile",
+        "camera": "console_side_driver",
+        "role": "driver_profile",
+        "cast": [
+          "driver"
+        ],
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s06_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 5,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 16,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          }
+        ],
+        "free_indices": [
+          8
+        ],
+        "hold_heavy": true
+      },
+      {
+        "id": "s07",
+        "start_s": 11.0,
+        "duration_s": 1.417,
+        "frames": 17,
+        "zip": "control_source_s07_frames.zip",
+        "zip_bytes": 712645,
+        "hero_still": "input/bundle/control_source/hero/s07_start.jpg",
+        "primary_id_view": "three_quarter",
+        "shot_id": "k11_ots_glare",
+        "camera": "over_driver_shoulder",
+        "role": "front_passenger_glare",
+        "cast": [
+          "front_passenger",
+          "driver"
+        ],
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s07_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 5,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 16,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          }
+        ],
+        "free_indices": [
+          8
+        ],
+        "hold_heavy": true
       }
     ],
     "identity": {
@@ -200,199 +850,813 @@
         "three_quarter": "input/bundle/control_source/id/three_quarter.jpg",
         "side": "input/bundle/control_source/id/side.jpg",
         "jacket": "input/bundle/control_source/id/jacket.jpg"
-      }
+      },
+      "note": "Skit cast differs from red-jacket phone hero; refs optional soft only"
     },
     "style_anchor": "input/bundle/control_source/style/ps2_anchor.jpg",
-    "keyframe_composition": "keyframe_composition.json",
-    "soft_seam_crossfade_s": 0.25,
+    "shot_list": "input/skit_autobahn/shot_list.json",
+    "soft_seam_crossfade_s": 0.15,
     "feed": {
-      "motion": "depth_anything_on_free_frames",
-      "identity_soft": "reference_images_max_3",
-      "identity_hard": "black_mask_ps2_keyframes_both_ends",
+      "motion": "hold_heavy_single_free_frame",
+      "identity_soft": "reference_images_max_3_optional",
+      "identity_hard": "black_mask_ps2_hold_almost_all_frames",
       "bridge": "prev_last_as_video0_black_mask",
-      "concat": "ffmpeg_xfade_soft",
-      "stabilization": "keyframe_to_keyframe_only_no_full_shake_restyle"
+      "concat": "ffmpeg_xfade_soft_or_hard_cut",
+      "stabilization": "staged_shot_holds_not_continuous_v2v"
     },
-    "phase": "v2v_keyframe_stable",
+    "phase": "v2v_staged_rebuild",
     "experiment": {
-      "name": "v28_keyframe_stable",
+      "name": "v29_staged_rebuild",
       "num_frames_target": 17,
-      "lock_indices_default": [
-        0,
-        5,
-        16
-      ],
-      "notes": "Strong PS2 locks at low-sim anchors; short KF\u2192KF transitions; NSFW excluded"
+      "notes": "Hold-heavy PS2 stills from Autobahn skit shot list; InstantMesh later; Meshy declined"
     }
   },
   "lock_schedule": {
-    "phase": "v2v_keyframe_stable",
+    "phase": "v2v_staged_rebuild",
     "model_slot_rules": {
-      "video_lock_frame": "strong PS2 RGB keyframe (palette-mapped, not phone posterize)",
-      "video_free_frame": "Depth-Anything RGB",
+      "video_lock_frame": "strong PS2 RGB hold still from skit beat",
+      "video_free_frame": "same still or mild depth (micro motion only)",
       "mask_lock": 0,
       "mask_free": 255,
       "reference_images_max": 3,
       "bridge": "prev_last -> next video[0] + black mask",
-      "concat": "xfade soft seam"
+      "concat": "xfade soft seam short"
     },
     "num_frames_target": 17,
     "lock_indices_default": [
       0,
+      1,
+      2,
+      3,
+      4,
       5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
       16
     ],
-    "soft_seam_crossfade_s": 0.25,
+    "soft_seam_crossfade_s": 0.15,
     "segments": [
       {
         "id": "s01",
+        "shot_id": "k00_grab",
         "lock_frames": [
           {
             "index": 0,
-            "asset": "locks/s01_f00.jpg",
-            "fallback": "locks/s01_f00.jpg",
-            "role": "keyframe_start",
-            "keyframe_id": "a00",
-            "t_s": 0.0
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
           },
           {
             "index": 5,
-            "asset": "locks/s01_mid.jpg",
-            "role": "keyframe_hold",
-            "keyframe_id": "a00",
-            "t_s": 0.0
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
           },
           {
             "index": 16,
-            "asset": "locks/s01_last.jpg",
-            "role": "keyframe_end",
-            "keyframe_id": "a01",
-            "t_s": 1.0
+            "asset": "locks/s01_hold.jpg",
+            "role": "hold",
+            "shot_id": "k00_grab"
           }
         ],
-        "primary_id_view": "three_quarter",
-        "from_keyframe": "a00",
-        "to_keyframe": "a01"
+        "free_indices": [
+          8
+        ],
+        "primary_id_view": "front",
+        "camera": "driver_side_to_front_passenger"
       },
       {
         "id": "s02",
+        "shot_id": "k02_driver",
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
-            "fallback": "locks/s02_f00.jpg",
-            "role": "keyframe_start",
-            "keyframe_id": "a01",
-            "t_s": 1.0
+            "fallback": "locks/s02_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
           },
           {
             "index": 5,
-            "asset": "locks/s02_mid.jpg",
-            "role": "keyframe_hold",
-            "keyframe_id": "a01",
-            "t_s": 1.0
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
           },
           {
             "index": 16,
-            "asset": "locks/s02_last.jpg",
-            "role": "keyframe_end",
-            "keyframe_id": "a07",
-            "t_s": 7.0
+            "asset": "locks/s02_hold.jpg",
+            "role": "hold",
+            "shot_id": "k02_driver"
           }
         ],
+        "free_indices": [
+          8
+        ],
         "primary_id_view": "three_quarter",
-        "from_keyframe": "a01",
-        "to_keyframe": "a07"
+        "camera": "hood_dash_to_driver"
       },
       {
         "id": "s03",
+        "shot_id": "k04_rear_shock",
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
-            "fallback": "locks/s03_f00.jpg",
-            "role": "keyframe_start",
-            "keyframe_id": "a07",
-            "t_s": 7.0
+            "fallback": "locks/s03_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
           },
           {
             "index": 5,
-            "asset": "locks/s03_mid.jpg",
-            "role": "keyframe_hold",
-            "keyframe_id": "a07",
-            "t_s": 7.0
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
           },
           {
             "index": 16,
-            "asset": "locks/s03_last.jpg",
-            "role": "keyframe_end",
-            "keyframe_id": "a12",
-            "t_s": 12.0
+            "asset": "locks/s03_hold.jpg",
+            "role": "hold",
+            "shot_id": "k04_rear_shock"
           }
         ],
-        "primary_id_view": "three_quarter",
-        "from_keyframe": "a07",
-        "to_keyframe": "a12"
+        "free_indices": [
+          8
+        ],
+        "primary_id_view": "front",
+        "camera": "front_to_rear_medium"
       },
       {
         "id": "s04",
+        "shot_id": "k05_midback_pov",
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
-            "fallback": "locks/s04_f00.jpg",
-            "role": "keyframe_start",
-            "keyframe_id": "a12",
-            "t_s": 12.0
+            "fallback": "locks/s04_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
           },
           {
             "index": 5,
-            "asset": "locks/s04_mid.jpg",
-            "role": "keyframe_hold",
-            "keyframe_id": "a12",
-            "t_s": 12.0
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
           },
           {
             "index": 16,
-            "asset": "locks/s04_last.jpg",
-            "role": "keyframe_end",
-            "keyframe_id": "a13",
-            "t_s": 13.0
+            "asset": "locks/s04_hold.jpg",
+            "role": "hold",
+            "shot_id": "k05_midback_pov"
           }
         ],
-        "primary_id_view": "front",
-        "from_keyframe": "a12",
-        "to_keyframe": "a13"
+        "free_indices": [
+          8
+        ],
+        "primary_id_view": "three_quarter",
+        "camera": "middle_back_forward"
       },
       {
         "id": "s05",
+        "shot_id": "k07_rear_cu",
         "lock_frames": [
           {
             "index": 0,
             "asset": "runtime:prev_last",
-            "fallback": "locks/s05_f00.jpg",
-            "role": "keyframe_start",
-            "keyframe_id": "a13",
-            "t_s": 13.0
+            "fallback": "locks/s05_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
           },
           {
             "index": 5,
-            "asset": "locks/s05_mid.jpg",
-            "role": "keyframe_hold",
-            "keyframe_id": "a13",
-            "t_s": 13.0
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
           },
           {
             "index": 16,
-            "asset": "locks/s05_last.jpg",
-            "role": "keyframe_end",
-            "keyframe_id": "a15",
-            "t_s": 15.0
+            "asset": "locks/s05_hold.jpg",
+            "role": "hold",
+            "shot_id": "k07_rear_cu"
           }
         ],
+        "free_indices": [
+          8
+        ],
         "primary_id_view": "front",
-        "from_keyframe": "a13",
-        "to_keyframe": "a15"
+        "camera": "rear_closeup"
+      },
+      {
+        "id": "s06",
+        "shot_id": "k09_driver_profile",
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s06_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 5,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          },
+          {
+            "index": 16,
+            "asset": "locks/s06_hold.jpg",
+            "role": "hold",
+            "shot_id": "k09_driver_profile"
+          }
+        ],
+        "free_indices": [
+          8
+        ],
+        "primary_id_view": "three_quarter",
+        "camera": "console_side_driver"
+      },
+      {
+        "id": "s07",
+        "shot_id": "k11_ots_glare",
+        "lock_frames": [
+          {
+            "index": 0,
+            "asset": "runtime:prev_last",
+            "fallback": "locks/s07_hold.jpg",
+            "role": "bridge_or_hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 1,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 2,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 3,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 4,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 5,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 6,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 7,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 9,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 10,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 11,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 12,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 13,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 14,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 15,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          },
+          {
+            "index": 16,
+            "asset": "locks/s07_hold.jpg",
+            "role": "hold",
+            "shot_id": "k11_ots_glare"
+          }
+        ],
+        "free_indices": [
+          8
+        ],
+        "primary_id_view": "three_quarter",
+        "camera": "over_driver_shoulder"
       }
     ],
     "reference_images": [
@@ -400,211 +1664,172 @@
       "three_quarter.jpg",
       "jacket.jpg"
     ],
-    "keyframe_composition": {
-      "phase": "v28_keyframe_stable",
-      "strategy": "lowest_mutual_similarity_among_safe_anchors",
-      "seed": "a01",
-      "k": 6,
-      "avg_pairwise_similarity": 0.8721,
-      "camera_flip_after_s": 11.0,
-      "keyframes": [
+    "shot_list": {
+      "source": "input/skit_autobahn/source_demo.mp4",
+      "source_note": "Compressed demo of ScreenRecording_12-08 Autobahn skit; style+shot grammar reference",
+      "phase": "v29_staged_rebuild",
+      "target_w": 480,
+      "target_h": 832,
+      "shots": [
         {
-          "id": "a00",
-          "t_s": 0.0,
-          "role": "motion_context",
-          "note": "blurry backseat; driver back",
-          "file": "a00_t00s.jpg",
-          "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a00_t00s.jpg",
-          "camera_side": "pre_flip"
+          "id": "k00_grab",
+          "t_s": 0.5,
+          "camera": "driver_side_to_front_passenger",
+          "role": "front_passenger_grab",
+          "cast": [
+            "front_passenger"
+          ],
+          "raw": "input/skit_autobahn/locks/k00_grab_raw.jpg",
+          "ps2": "input/skit_autobahn/locks/k00_grab_ps2.jpg"
         },
         {
-          "id": "a01",
-          "t_s": 1.0,
-          "role": "identity_profile",
-          "note": "driver profile red jacket",
-          "file": "a01_t01s.jpg",
-          "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a01_t01s.jpg",
-          "camera_side": "pre_flip"
+          "id": "k02_driver",
+          "t_s": 2.5,
+          "camera": "hood_dash_to_driver",
+          "role": "driver_identity",
+          "cast": [
+            "driver",
+            "back_left"
+          ],
+          "raw": "input/skit_autobahn/locks/k02_driver_raw.jpg",
+          "ps2": "input/skit_autobahn/locks/k02_driver_ps2.jpg"
         },
         {
-          "id": "a07",
-          "t_s": 7.0,
-          "role": "wheel_hand",
-          "note": "steering wheel / instruments",
-          "file": "a07_t07s.jpg",
-          "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a07_t07s.jpg",
-          "camera_side": "pre_flip"
+          "id": "k04_rear_shock",
+          "t_s": 4.2,
+          "camera": "front_to_rear_medium",
+          "role": "back_left_reaction",
+          "cast": [
+            "back_left"
+          ],
+          "raw": "input/skit_autobahn/locks/k04_rear_shock_raw.jpg",
+          "ps2": "input/skit_autobahn/locks/k04_rear_shock_ps2.jpg"
         },
         {
-          "id": "a12",
-          "t_s": 12.0,
-          "role": "hand_object",
-          "note": "hand + fog road",
-          "file": "a12_t12s.jpg",
-          "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a12_t12s.jpg",
-          "camera_side": "post_flip"
+          "id": "k05_midback_pov",
+          "t_s": 5.5,
+          "camera": "middle_back_forward",
+          "role": "master_cabin_pov",
+          "cast": [
+            "front_passenger",
+            "driver"
+          ],
+          "primary": true,
+          "raw": "input/skit_autobahn/locks/k05_midback_pov_raw.jpg",
+          "ps2": "input/skit_autobahn/locks/k05_midback_pov_ps2.jpg"
         },
         {
-          "id": "a13",
-          "t_s": 13.0,
-          "role": "identity_profile",
-          "note": "driver profile",
-          "file": "a13_t13s.jpg",
-          "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a13_t13s.jpg",
-          "camera_side": "post_flip"
+          "id": "k07_rear_cu",
+          "t_s": 7.5,
+          "camera": "rear_closeup",
+          "role": "back_left_cu",
+          "cast": [
+            "back_left"
+          ],
+          "raw": "input/skit_autobahn/locks/k07_rear_cu_raw.jpg",
+          "ps2": "input/skit_autobahn/locks/k07_rear_cu_ps2.jpg"
         },
         {
-          "id": "a15",
-          "t_s": 15.0,
-          "role": "passenger_blur",
-          "note": "blurry other passenger",
-          "file": "a15_t15s.jpg",
-          "scrubbed": "/agent/repos/prompthaus/ps2-pipeline/input/bundle/control_source/anchors_1fps_scrubbed/a15_t15s.jpg",
-          "camera_side": "post_flip"
+          "id": "k09_driver_profile",
+          "t_s": 9.5,
+          "camera": "console_side_driver",
+          "role": "driver_profile",
+          "cast": [
+            "driver"
+          ],
+          "raw": "input/skit_autobahn/locks/k09_driver_profile_raw.jpg",
+          "ps2": "input/skit_autobahn/locks/k09_driver_profile_ps2.jpg"
+        },
+        {
+          "id": "k11_ots_glare",
+          "t_s": 11.0,
+          "camera": "over_driver_shoulder",
+          "role": "front_passenger_glare",
+          "cast": [
+            "front_passenger",
+            "driver"
+          ],
+          "raw": "input/skit_autobahn/locks/k11_ots_glare_raw.jpg",
+          "ps2": "input/skit_autobahn/locks/k11_ots_glare_ps2.jpg"
         }
       ],
-      "pre_flip": [
-        "a00",
-        "a01",
-        "a07"
+      "missing_for_five_up": [
+        "back_center",
+        "back_right",
+        "console_phone_prop"
       ],
-      "post_flip": [
-        "a12",
-        "a13",
-        "a15"
-      ],
-      "excluded_nsfw": [
-        "a02",
-        "a03",
-        "a04",
-        "a05",
-        "a06",
-        "a09",
-        "a10",
-        "a11"
-      ],
-      "pairwise": [
-        {
-          "a": "a00",
-          "b": "a12",
-          "similarity": 0.7852
-        },
-        {
-          "a": "a07",
-          "b": "a12",
-          "similarity": 0.8041
-        },
-        {
-          "a": "a07",
-          "b": "a13",
-          "similarity": 0.8228
-        },
-        {
-          "a": "a00",
-          "b": "a13",
-          "similarity": 0.8258
-        },
-        {
-          "a": "a00",
-          "b": "a01",
-          "similarity": 0.8419
-        },
-        {
-          "a": "a01",
-          "b": "a07",
-          "similarity": 0.8451
-        },
-        {
-          "a": "a00",
-          "b": "a15",
-          "similarity": 0.8751
-        },
-        {
-          "a": "a13",
-          "b": "a15",
-          "similarity": 0.8808
-        },
-        {
-          "a": "a12",
-          "b": "a13",
-          "similarity": 0.9029
-        },
-        {
-          "a": "a00",
-          "b": "a07",
-          "similarity": 0.9098
-        },
-        {
-          "a": "a01",
-          "b": "a13",
-          "similarity": 0.9107
-        },
-        {
-          "a": "a12",
-          "b": "a15",
-          "similarity": 0.9163
-        },
-        {
-          "a": "a01",
-          "b": "a15",
-          "similarity": 0.9166
-        },
-        {
-          "a": "a07",
-          "b": "a15",
-          "similarity": 0.9189
-        },
-        {
-          "a": "a01",
-          "b": "a12",
-          "similarity": 0.9261
-        }
-      ]
+      "primary_master": "k05_midback_pov"
     },
-    "free_frame_control": "depth_anything_v2_small",
-    "notes": "v28: recover PS2 look via style-palette locks; stabilize via KF\u2192KF only"
+    "free_frame_control": "hold_or_depth_anything_v2_small",
+    "notes": "v29: staged rebuild \u2014 shot grammar from skit; hold-heavy; no Meshy"
   },
-  "session_strategy": "depth_all_frames_first; load_model_once; KF locks both ends+hold; prev_last bridge; compact refs; checkpoint; xfade",
+  "session_strategy": "depth_optional; load_model_once; hold locks almost all frames; prev_last bridge; checkpoint; xfade",
   "wan_v2v": {
     "model_id": "Wan-AI/Wan2.1-VACE-1.3B-diffusers",
     "pipeline_class": "WanVACEPipeline",
     "diffusers_version": "0.44.0.dev0",
-    "started_at": "2026-12-06T23:02:06.459028+00:00",
-    "goal": "recover PS2 look with style-palette keyframe locks; stabilize via KF\u2192KF only",
-    "vram_notes": "depth precompute then sequential_cpu_offload + fp16; \u22643 refs; prefer 17f",
+    "started_at": "2026-12-08T00:39:10.116973+00:00",
+    "goal": "staged rebuild: hold-heavy PS2 stills from Autobahn skit shot grammar",
+    "vram_notes": "depth precompute then sequential_cpu_offload + fp16; \u22643 refs; 17f hold-heavy",
     "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",
-    "depth_precompute_s": 28.9,
-    "vae_load_s": 4.3,
-    "pipe_load_s": 149.5,
+    "depth_precompute_s": 23.6,
+    "vae_load_s": 4.0,
+    "pipe_load_s": 156.2,
     "offload": "sequential_cpu_offload",
     "segments": [
       {
         "id": "s01",
-        "start_s": 0.0,
-        "source_duration_s": 1.0,
+        "start_s": 0.5,
+        "source_duration_s": 1.417,
         "attempts": [
           {
             "height": 832,
             "width": 480,
             "num_frames": 17,
             "fps": 12,
-            "steps": 12,
+            "steps": 10,
             "lock_indices": [
               0,
+              1,
+              2,
+              3,
+              4,
               5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
               16
             ],
-            "infer_s": 361.8,
+            "infer_s": 340.9,
             "status": "ok"
           }
         ],
-        "from_keyframe": "a00",
-        "to_keyframe": "a01",
-        "conditioning": "ps2_keyframe_stable+depth_free+compact_refs",
+        "shot_id": "k00_grab",
+        "camera": "driver_side_to_front_passenger",
+        "conditioning": "hold_heavy_ps2+micro_free",
         "status": "ok",
         "lock_indices": [
           0,
+          1,
+          2,
+          3,
+          4,
           5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
           16
         ],
         "n_reference_images": 3,
@@ -613,40 +1838,66 @@
           "width": 480,
           "num_frames": 17,
           "fps": 12,
-          "steps": 12,
+          "steps": 10,
           "duration_s": 1.42
         },
         "output_mp4": "/kaggle/working/v2v_s01.mp4",
-        "output_bytes": 184789,
-        "infer_s": 361.8
+        "output_bytes": 45063,
+        "infer_s": 340.9
       },
       {
         "id": "s02",
-        "start_s": 1.0,
-        "source_duration_s": 6.0,
+        "start_s": 2.5,
+        "source_duration_s": 1.417,
         "attempts": [
           {
             "height": 832,
             "width": 480,
             "num_frames": 17,
             "fps": 12,
-            "steps": 12,
+            "steps": 10,
             "lock_indices": [
               0,
+              1,
+              2,
+              3,
+              4,
               5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
               16
             ],
-            "infer_s": 360.0,
+            "infer_s": 341.6,
             "status": "ok"
           }
         ],
-        "from_keyframe": "a01",
-        "to_keyframe": "a07",
-        "conditioning": "ps2_keyframe_stable+depth_free+compact_refs",
+        "shot_id": "k02_driver",
+        "camera": "hood_dash_to_driver",
+        "conditioning": "hold_heavy_ps2+micro_free",
         "status": "ok",
         "lock_indices": [
           0,
+          1,
+          2,
+          3,
+          4,
           5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
           16
         ],
         "n_reference_images": 3,
@@ -655,40 +1906,66 @@
           "width": 480,
           "num_frames": 17,
           "fps": 12,
-          "steps": 12,
+          "steps": 10,
           "duration_s": 1.42
         },
         "output_mp4": "/kaggle/working/v2v_s02.mp4",
-        "output_bytes": 212225,
-        "infer_s": 360.0
+        "output_bytes": 51887,
+        "infer_s": 341.6
       },
       {
         "id": "s03",
-        "start_s": 7.0,
-        "source_duration_s": 5.0,
+        "start_s": 4.2,
+        "source_duration_s": 1.417,
         "attempts": [
           {
             "height": 832,
             "width": 480,
             "num_frames": 17,
             "fps": 12,
-            "steps": 12,
+            "steps": 10,
             "lock_indices": [
               0,
+              1,
+              2,
+              3,
+              4,
               5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
               16
             ],
-            "infer_s": 359.7,
+            "infer_s": 341.0,
             "status": "ok"
           }
         ],
-        "from_keyframe": "a07",
-        "to_keyframe": "a12",
-        "conditioning": "ps2_keyframe_stable+depth_free+compact_refs",
+        "shot_id": "k04_rear_shock",
+        "camera": "front_to_rear_medium",
+        "conditioning": "hold_heavy_ps2+micro_free",
         "status": "ok",
         "lock_indices": [
           0,
+          1,
+          2,
+          3,
+          4,
           5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
           16
         ],
         "n_reference_images": 3,
@@ -697,40 +1974,66 @@
           "width": 480,
           "num_frames": 17,
           "fps": 12,
-          "steps": 12,
+          "steps": 10,
           "duration_s": 1.42
         },
         "output_mp4": "/kaggle/working/v2v_s03.mp4",
-        "output_bytes": 156258,
-        "infer_s": 359.7
+        "output_bytes": 53162,
+        "infer_s": 341.0
       },
       {
         "id": "s04",
-        "start_s": 12.0,
-        "source_duration_s": 1.0,
+        "start_s": 5.5,
+        "source_duration_s": 1.417,
         "attempts": [
           {
             "height": 832,
             "width": 480,
             "num_frames": 17,
             "fps": 12,
-            "steps": 12,
+            "steps": 10,
             "lock_indices": [
               0,
+              1,
+              2,
+              3,
+              4,
               5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
               16
             ],
-            "infer_s": 359.0,
+            "infer_s": 340.9,
             "status": "ok"
           }
         ],
-        "from_keyframe": "a12",
-        "to_keyframe": "a13",
-        "conditioning": "ps2_keyframe_stable+depth_free+compact_refs",
+        "shot_id": "k05_midback_pov",
+        "camera": "middle_back_forward",
+        "conditioning": "hold_heavy_ps2+micro_free",
         "status": "ok",
         "lock_indices": [
           0,
+          1,
+          2,
+          3,
+          4,
           5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
           16
         ],
         "n_reference_images": 3,
@@ -739,40 +2042,66 @@
           "width": 480,
           "num_frames": 17,
           "fps": 12,
-          "steps": 12,
+          "steps": 10,
           "duration_s": 1.42
         },
         "output_mp4": "/kaggle/working/v2v_s04.mp4",
-        "output_bytes": 172232,
-        "infer_s": 359.0
+        "output_bytes": 52654,
+        "infer_s": 340.9
       },
       {
         "id": "s05",
-        "start_s": 13.0,
-        "source_duration_s": 2.0,
+        "start_s": 7.5,
+        "source_duration_s": 1.417,
         "attempts": [
           {
             "height": 832,
             "width": 480,
             "num_frames": 17,
             "fps": 12,
-            "steps": 12,
+            "steps": 10,
             "lock_indices": [
               0,
+              1,
+              2,
+              3,
+              4,
               5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
               16
             ],
-            "infer_s": 359.4,
+            "infer_s": 341.2,
             "status": "ok"
           }
         ],
-        "from_keyframe": "a13",
-        "to_keyframe": "a15",
-        "conditioning": "ps2_keyframe_stable+depth_free+compact_refs",
+        "shot_id": "k07_rear_cu",
+        "camera": "rear_closeup",
+        "conditioning": "hold_heavy_ps2+micro_free",
         "status": "ok",
         "lock_indices": [
           0,
+          1,
+          2,
+          3,
+          4,
           5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
           16
         ],
         "n_reference_images": 3,
@@ -781,31 +2110,167 @@
           "width": 480,
           "num_frames": 17,
           "fps": 12,
-          "steps": 12,
+          "steps": 10,
           "duration_s": 1.42
         },
         "output_mp4": "/kaggle/working/v2v_s05.mp4",
-        "output_bytes": 192391,
-        "infer_s": 359.4
+        "output_bytes": 57779,
+        "infer_s": 341.2
+      },
+      {
+        "id": "s06",
+        "start_s": 9.5,
+        "source_duration_s": 1.417,
+        "attempts": [
+          {
+            "height": 832,
+            "width": 480,
+            "num_frames": 17,
+            "fps": 12,
+            "steps": 10,
+            "lock_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "infer_s": 340.4,
+            "status": "ok"
+          }
+        ],
+        "shot_id": "k09_driver_profile",
+        "camera": "console_side_driver",
+        "conditioning": "hold_heavy_ps2+micro_free",
+        "status": "ok",
+        "lock_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "n_reference_images": 3,
+        "config": {
+          "height": 832,
+          "width": 480,
+          "num_frames": 17,
+          "fps": 12,
+          "steps": 10,
+          "duration_s": 1.42
+        },
+        "output_mp4": "/kaggle/working/v2v_s06.mp4",
+        "output_bytes": 51071,
+        "infer_s": 340.4
+      },
+      {
+        "id": "s07",
+        "start_s": 11.0,
+        "source_duration_s": 1.417,
+        "attempts": [
+          {
+            "height": 832,
+            "width": 480,
+            "num_frames": 17,
+            "fps": 12,
+            "steps": 10,
+            "lock_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "infer_s": 340.6,
+            "status": "ok"
+          }
+        ],
+        "shot_id": "k11_ots_glare",
+        "camera": "over_driver_shoulder",
+        "conditioning": "hold_heavy_ps2+micro_free",
+        "status": "ok",
+        "lock_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "n_reference_images": 3,
+        "config": {
+          "height": 832,
+          "width": 480,
+          "num_frames": 17,
+          "fps": 12,
+          "steps": 10,
+          "duration_s": 1.42
+        },
+        "output_mp4": "/kaggle/working/v2v_s07.mp4",
+        "output_bytes": 44957,
+        "infer_s": 340.6
       }
     ],
     "concat": {
       "mode": "xfade",
-      "crossfade_s": 0.25,
+      "crossfade_s": 0.15,
       "seg_duration_s": 1.4166666666666667
     },
     "output_full_mp4": "/kaggle/working/v2v_full.mp4",
-    "output_full_bytes": 872607,
-    "conditioning": "ps2_keyframe_stable+depth_free+compact_refs",
+    "output_full_bytes": 365803,
+    "conditioning": "hold_heavy_ps2+micro_free",
     "locked_config": {
       "height": 832,
       "width": 480,
       "num_frames": 17,
       "fps": 12,
-      "steps": 12
+      "steps": 10
     },
     "n_base_reference_images": 3,
     "status": "ok",
-    "finished_at": "2026-12-06T23:35:22.993643+00:00"
+    "finished_at": "2026-12-08T01:22:19.354990+00:00"
   }
 }

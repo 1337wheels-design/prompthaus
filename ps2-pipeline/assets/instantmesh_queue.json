@@ -1,0 +1,56 @@
+{
+  "provider": "instantmesh_kaggle",
+  "meshy": "declined",
+  "poly_budget": 6000,
+  "jobs": [
+    {
+      "hero_id": "skit_driver",
+      "seat": "front_driver",
+      "source": "input/skit_autobahn/locks/k02_driver_ps2.jpg",
+      "alt": "input/skit_autobahn/locks/k09_driver_profile_ps2.jpg",
+      "status": "queued_for_instantmesh"
+    },
+    {
+      "hero_id": "skit_front_passenger",
+      "seat": "front_passenger",
+      "source": "input/skit_autobahn/locks/k00_grab_ps2.jpg",
+      "alt": "input/skit_autobahn/locks/k05_midback_pov_ps2.jpg",
+      "status": "queued_for_instantmesh"
+    },
+    {
+      "hero_id": "skit_back_left",
+      "seat": "back_left",
+      "source": "input/skit_autobahn/locks/k04_rear_shock_ps2.jpg",
+      "alt": "input/skit_autobahn/locks/k07_rear_cu_ps2.jpg",
+      "status": "queued_for_instantmesh"
+    },
+    {
+      "hero_id": "skit_back_center",
+      "seat": "back_center",
+      "source": null,
+      "status": "needs_concept_still",
+      "notes": "Not in skit; invent PS2 still then InstantMesh"
+    },
+    {
+      "hero_id": "skit_back_right",
+      "seat": "back_right",
+      "source": null,
+      "status": "needs_concept_still"
+    },
+    {
+      "hero_id": "cabin_proxy",
+      "seat": null,
+      "source": "input/skit_autobahn/locks/k05_midback_pov_ps2.jpg",
+      "status": "queued_for_instantmesh_or_blender_blockout",
+      "poly_budget": 2000
+    },
+    {
+      "hero_id": "console_phone",
+      "seat": null,
+      "source": null,
+      "status": "needs_concept_still",
+      "notes": "Safe screen texture only; never NSFW plate",
+      "poly_budget": 800
+    }
+  ]
+}

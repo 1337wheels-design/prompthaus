@@ -30,7 +30,7 @@ LOGIN:             User ist in Lieferando eingeloggt (Session im Browser)
 ZAHLUNG:           User gibt Zahlungsmittel frei — Agent endet vor finaler Bestätigung, sofern nicht anders beauftragt
 GUTSCHEIN:         [optional Code] — Alkohol/Tabak zählen oft nicht zum Gutschein-MBW
 ALLERGENE/SKIP:    z. B. Erdnüsse, Sesam, Gluten
-ZUHAUSE (Stand):   **Frische** aus 4.0/4.1 **komplett** (ohne Seidentofu); **Tofu fest** da. Trocken/Saucen 4.3–4.4 **nicht** pauschal bestätigt — siehe Abschnitt **4.6** + Restliste **4.5**
+ZUHAUSE (Stand):   Frische + Tofu fest + Saucen/Vorräte laut User **da** — Rest nur Abschnitt **4.5** (7 Artikel)
 ```
 
 ---
@@ -135,52 +135,23 @@ Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht.
 | Teriyaki-Sauce | 1 Flasche | Udon Topping |
 | Erdnüsse geröstet / gehackt | 40–100 g | Salad |
 
-### 4.5 Noch zu kaufen (Restliste)
+### 4.5 Noch zu kaufen (Restliste — User-bestätigt)
 
-**Logik:** Frische (4.0/4.1) + fester Tofu = **zu Hause**. Alles in 4.3–4.4 gilt als **fehlend**, bis du es in 4.6 als ✅ markierst — **nicht** mit „normalem“ Reis/Jasminreis verwechseln.
+**Stand User:** Frische + fester Tofu + übrige Saucen/Vorräte **da**, außer unten. **Pizzateig ersetzt keine Udon-Nudeln.**
 
-#### Bestätigt fehlend (User)
+| # | Produkt | Ca.-Menge | Gericht | Lieferando-Suche | Hinweis |
+|---|---------|-----------|---------|------------------|---------|
+| 1 | **Seidentofu** | 200 g (Pack. 300–400 g) | Udon (Soße) | `Seidentofu`, `Silkentofu` | |
+| 2 | **Klebreismehl** (glutinous) | 1 Pack. (~55 g Bedarf) | Mochis | `Klebreismehl`, `Mochiko` | **≠** Jasmin-/Langkornreis |
+| 3 | **Udon-Nudeln** | 2 Port. / ~400 g vorgekocht | Udon | `Udon`, `Udon Nudeln` | nicht Pizzateig |
+| 4 | **Chiliflocken** | 1 Glas/Dose | Udon (Soße), Salad (opt.) | `Chiliflocken` | Rezept Udon: **Chilicrisp** — Flocken + Öl/Sesamöl nur Näherung |
+| 5 | **Zimtstange** | 1 (oder kleine Pack.) | Mochis (Blaubeer-Kompott) | `Zimt Stangen` | |
+| 6 | **Erdnüsse geröstet** | 40–100 g | Crispy Rice Salad | `Erdnüsse geröstet`, `Peanuts geröstet` | Topping + Crunch |
+| 7 | **Ahornsirup** | 1 kleine Flasche | Udon (Soße) | `Ahornsirup` | ~½ TL Bedarf |
 
-| Produkt | Menge | Gericht | Lieferando-Suche | Hinweis |
-|---------|-------|---------|------------------|---------|
-| **Seidentofu** | 200 g (Pack. 300–400 g) | **Udon** (Soße) | `Seidentofu`, `Silkentofu` | — |
-| **Klebreismehl** | Packung (Bedarf **55 g**) | **Mochis** (Teig) | `Klebreismehl`, `Mochiko`, `glutinous rice flour` | **≠** Jasminreis / **≠** normales Reismehl |
+Alles **nicht** in dieser Tabelle und in 4.1–4.4 genannt → **nicht** erneut bestellen (laut User-Vorrat).
 
-#### Fehlend, sofern nicht ohnehin im Vorrat (4.3 — Trocken & Nudeln)
-
-| Produkt | Menge | Gericht | Lieferando-Suche |
-|---------|-------|---------|------------------|
-| Udon-Nudeln | ~400 g vorgekocht / 2 Port. | **Udon** | `Udon` |
-| Speisestärke | Packung (~50 g) | **Mochis** | `Speisestärke` (Teig + Bestäuben) |
-| Zucker | kleine Packung, falls leer | **Mochis** | `Zucker` |
-| Zimtstange | 1 | **Mochis** (Kompott) | `Zimt Stangen` |
-| Gerösteter Sesam | kleine Packung | **Udon** | `Sesam geröstet` |
-| Lebensmittelfarbe lila | optional | Mochis | Asia / Backen |
-
-*Tipp: Eine Speisestärke-Packung deckt Teig (15 g) und Bestäuben ab.*
-
-#### Fehlend, sofern nicht im Vorrat (4.4 — Saucen & Toppings)
-
-| Produkt | Menge | Gericht(e) |
-|---------|-------|------------|
-| Sojasauce | 1 Flasche | **Salad**, **Udon** |
-| Chiliöl | 1 klein | **Salad** |
-| Erdnussmus | ~200 g | **Salad** |
-| Reisessig | 1 Flasche | **Salad**, **Udon** |
-| Helle Misopaste | 1 Glas | **Udon** |
-| Tahini | 1 Glas | **Udon** |
-| Sesamöl | 1 klein | **Udon** |
-| Chilicrisp / Chili-Crunch | 1 Glas | **Udon** |
-| Ahornsirup | 1 klein | **Udon** |
-| Teriyaki-Sauce | 1 Flasche | **Udon** |
-| Erdnüsse geröstet/gehackt | 40–100 g | **Salad** |
-| Sriracha | optional | Salad |
-
-#### Bereits zu Hause (nicht bestellen)
-
-Obst/Gemüse/Kräuter (4.1), **Heidelbeeren**, **Edamame**, **Jasminreis gekocht** oder Vorrats-Reis, **Pflanzenmilch**, **Sahne**, **Butter**, **Avocado**, **Gurke**, **Paprika**, **Frühlingszwiebeln**, **Koriander**, **Dill**, **Knoblauch**, **Limette**, **Tofu fest** — laut User.
-
-*Hinweis MBW: Nur Seidentofu + Klebreismehl reichen für den Mindestbestellwert meist **nicht** (`MBW_TOLERANZ` oder Rest aus 4.5 mitbestellen).*
+*MBW: Diese 7 Posten sollten den Mindestbestellwert i. d. R. erreichen; Gratis-Lieferung ggf. erst ab ~59 €.*
 
 ### 4.6 Inventar-Matrix (vollständig aus Datei)
 
@@ -204,14 +175,24 @@ Status: ✅ zu Hause · ❌ fehlt (bestätigt) · 🛒 fehlt (4.3/4.4, wenn nich
 | 14 | Pflanzenmilch | 4.2 | Mochis | ✅ |
 | 15 | Schlagsahne | 4.2 | Mochis | ✅ |
 | 16 | Butter | 4.2 | Mochis | ✅ |
-| 17 | Udon-Nudeln | 4.3 | Udon | 🛒 |
-| 18 | **Klebreismehl** | 4.3 | Mochis | ❌ |
-| 19 | Speisestärke | 4.3 | Mochis | 🛒 |
-| 20 | Zucker | 4.3 | Mochis | 🛒 (prüfen) |
-| 21 | Zimtstange | 4.3 | Mochis | 🛒 |
-| 22 | Gerösteter Sesam | 4.3 | Udon | 🛒 |
+| 17 | Udon-Nudeln | 4.3 | Udon | ❌ (nur Pizzateig da) |
+| 18 | Klebreismehl | 4.3 | Mochis | ❌ |
+| 19 | Speisestärke | 4.3 | Mochis | ✅ |
+| 20 | Zucker | 4.3 | Mochis | ✅ |
+| 21 | Zimtstange | 4.3 | Mochis | ❌ |
+| 22 | Gerösteter Sesam | 4.3 | Udon | ✅ |
 | 23 | Farbe lila | 4.3 | Mochis | optional |
-| 24–34 | Sojasauce … Erdnüsse (4.4) | 4.4 | Salad/Udon | 🛒 |
+| 24 | Sojasauce | 4.4 | Salad, Udon | ✅ |
+| 25 | Chiliöl | 4.4 | Salad | ✅ |
+| 26 | Erdnussmus | 4.4 | Salad | ✅ |
+| 27 | Reisessig | 4.4 | Salad, Udon | ✅ |
+| 28 | Helle Misopaste | 4.4 | Udon | ✅ |
+| 29 | Tahini | 4.4 | Udon | ✅ |
+| 30 | Sesamöl | 4.4 | Udon | ✅ |
+| 31 | Chilicrisp | 4.4 | Udon | ⚠️ → **Chiliflocken** stattdessen kaufen (❌ in 4.5) |
+| 32 | Ahornsirup | 4.4 | Udon | ❌ |
+| 33 | Teriyaki-Sauce | 4.4 | Udon | ✅ |
+| 34 | Erdnüsse geröstet | 4.4 | Salad | ❌ |
 
 **Wichtig:** **Jasminreis** (Salad) und **Klebreismehl** (Mochis) sind **zwei verschiedene Produkte**.
 

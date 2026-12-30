@@ -13,7 +13,7 @@ Dokument für einen **IDE-Browser-Agenten** am PC: Lebensmittel für die unten g
 | **Aktion** | Warenkorb auf Lieferando füllen und zur Kasse führen (**nicht** ohne ausdrückliche User-Freigabe bezahlen/abschließen). |
 | **Shop** | [REWE Express Bremen Richtweg](https://www.lieferando.de/speisekarte/rewe-express-bremen-richtweg) |
 | **Adresse Markt** | Richtweg 19, 28195 Bremen |
-| **Inhalt** | Zutaten aus Abschnitt 4 (konsolidiert). Optional nur Teilmenge — User-Vorgabe in Abschnitt 2. |
+| **Inhalt** | Zutaten aus Abschnitt 4 — nur **Mochis**, **Creamy Miso Udon**, **Crispy Rice Salad** (je 2 Pers.). |
 
 ---
 
@@ -23,7 +23,7 @@ Der Agent **stoppt und fragt**, wenn etwas fehlt:
 
 ```text
 LIEFERADRESSE:     [Straße, PLZ, Stadt — exakt wie auf Lieferando]
-GERICHTE:          [ ] alle 5  [ ] nur: _______________
+GERICHTE:          Mochis + Miso Udon + Crispy Rice Salad (fest, Abschnitt 4)
 TARGET_WARENWERT:  [ ] Mindest-MBW erfüllen  [ ] ca. 59 €+ (kostenlose Lieferung, PLZ-abhängig)
 MBW_TOLERANZ:      Extra Artikel erlaubt ja/nein bis Zielwert erreicht
 LOGIN:             User ist in Lieferando eingeloggt (Session im Browser)
@@ -53,9 +53,30 @@ Werte **nach Adresseingabe im UI prüfen** — sie können von dieser Tabelle ab
 
 ---
 
-## 4. Einkaufsliste — konsolidiert (alle Gerichte, 2 Pers.)
+## 4. Einkaufsliste — konsolidiert (3 Gerichte, 2 Pers.)
 
-Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht. Mengen **anpassen**, wenn der User nur Teilerichte bestellt (Abschnitt 4.6).
+**Gerichte:** Mochis Blueberries · Creamy Miso Udon · Crispy Rice Salad with Peanut-Chili Dressing.
+
+Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht.
+
+### 4.0 Frische Lebensmittel (nur Kühl vs. Zimmertemperatur)
+
+| Kühl (Kühlschrank / Tiefkühl) | Trocken / Zimmertemperatur (frisch) |
+|-------------------------------|-------------------------------------|
+| Gurke(n), 2 Stück | Avocado, 1 Stück |
+| Frühlingszwiebeln, 1 Bund | Paprika rot, 1 Stück |
+| Koriander frisch, 1 Bund | Knoblauch, 1 Knolle |
+| Dill frisch, 1 Bund | Limette(n), 1–2 Stück (Salad, optional) |
+| Heidelbeeren, 250 g | |
+| Seidentofu, 200 g | |
+| Tofu fest, 200 g | |
+| Jasminreis **vorgekocht** ~300 g *oder* gekochter Tag-1-Reis | |
+| Edamame geschält, 150 g (TK) | |
+| Pflanzenmilch, ~100 ml (Packung Kühlregal) | |
+| Schlagsahne (fest), 150–200 ml | |
+| Butter (oder vegan), kleine Packung | |
+
+*Trockener Jasminreis, Nudeln, Gläser und Backzutaten siehe 4.3–4.4 — nicht „frisch“.*
 
 ### 4.1 Obst & Gemüse
 
@@ -69,7 +90,6 @@ Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht. Mengen **a
 | Dill frisch | 1 Bund | Salad |
 | Knoblauch | 1 Knolle | Salad, Udon |
 | Heidelbeeren | 250 g | Mochis |
-| Himbeeren TK | 150 g | Tiramisu (kleine Form) |
 | Limette(n) | 1–2 Stück | Salad (optional) |
 
 ### 4.2 Kühl / Tofu / Milchprodukte (vegan wo nötig)
@@ -77,14 +97,11 @@ Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht. Mengen **a
 | Produkt | Ca.-Menge | Für Gericht(e) |
 |---------|-----------|----------------|
 | Seidentofu | 200 g | Miso Udon |
-| Tofu fest | 200 g | Udon Topping |
+| Tofu fest | 200 g | Miso Udon Topping |
 | Jasminreis (trocken) oder gekochter Reis | 100 g trocken **oder** 300 g gekocht | Crispy Rice Salad |
 | Edamame geschält | 150 g (TK) | Salad |
 | Hafer-/Pflanzenmilch | 100 ml | Mochis |
-| Schlagfix o.ä. vegane Schlagsahne | 200 ml | Mochis + Tiramisu |
-| Vegane Mascarpone | 125 g | Tiramisu |
-| Veganer Frischkäse | 75 g | Tiramisu |
-| Alpro Skyr Vanille (o.Ä.) | 150 g | Tiramisu |
+| Schlagfix o.ä. vegane Schlagsahne | 150–200 ml | Mochis |
 | Butter (oder vegan) | 10 g + ggf. kleine Packung | Mochis |
 
 ### 4.3 Trocken, Nudeln, Backen
@@ -94,16 +111,17 @@ Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht. Mengen **a
 | Udon-Nudeln | 2 Portionen (~400 g vorgekocht) | Miso Udon |
 | Klebreismehl (glutinous rice flour) | 55 g — **Packung** kaufen | Mochis |
 | Speisestärke | 50 g Packung | Mochis |
-| Zucker | vorhanden oder 250 g Packung | Mochis, Tiramisu |
+| Zucker | vorhanden oder kleine Packung | Mochis |
 | Zimtstange(n) | 1 | Mochis |
-| Maisstärke / Speisestärke extra | für Mochi bestäuben | Mochis |
+| Maisstärke / Speisestärke extra | zum Bestäuben | Mochis |
 | Lebensmittelfarbe lila | optional klein | Mochis |
+| Gerösteter Sesam | kleine Packung | Miso Udon |
 
 ### 4.4 Saucen, Öle, Aufstriche
 
 | Produkt | Ca.-Menge | Für Gericht(e) |
 |---------|-----------|----------------|
-| Sojasauce | 1 Flasche (Rest für viele EL) | Salad, Udon, Dressing |
+| Sojasauce | 1 Flasche (Rest für viele EL) | Salad, Udon |
 | Chiliöl | 1 klein | Salad |
 | Erdnussmus cremig | 1 Glas (~200 g) | Salad |
 | Sriracha | optional | Salad |
@@ -115,26 +133,6 @@ Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht. Mengen **a
 | Ahornsirup | 1 klein | Udon |
 | Teriyaki-Sauce | 1 Flasche | Udon Topping |
 | Erdnüsse geröstet / gehackt | 40–100 g | Salad |
-
-### 4.5 Tiramisu & Snacks
-
-| Produkt | Ca.-Menge | Für Gericht(e) |
-|---------|-----------|----------------|
-| Spekulatius / Spekulatiusaufstrich | ~100 g Kekse + ~50 g Aufstrich | Tiramisu |
-| Cornflakes | 40–150 g | Tiramisu |
-| Vegane Schokolade | 50–100 g | Tiramisu |
-| Instant-/Filterkaffee oder fertiger Kaltkaffee | 25–100 ml Äquivalent | Tiramisu |
-
-### 4.6 Nur einzelne Gerichte — Streichliste
-
-Wenn der User **nicht alle** Gerichte kocht, nicht bestellen:
-
-| Gericht | Kurz-Keyword zum Streichen |
-|---------|---------------------------|
-| Crispy Rice Salad | Rezept: https://drveganblog.com/crispy-rice-salad-with-peanut-chili-dressing/ — Reis, Edamame, Avocado, Erdnussmus, Koriander, Dill |
-| Creamy Miso Udon | Seidentofu, Udon, Miso, Tahini, Chilicrisp, Teriyaki-Tofu |
-| Mochis Blueberries | Klebreismehl, Heidelbeeren, Sahne |
-| Spekulatius-Tiramisu | Spekulatius, Mascarpone vegan, Himbeeren TK, Cornflakes |
 
 ---
 
@@ -179,7 +177,6 @@ Für jede Zeile aus Abschnitt 4:
 | Crispy Rice Salad with Peanut-Chili Dressing | [drveganblog.com](https://drveganblog.com/crispy-rice-salad-with-peanut-chili-dressing/) | 2 (Originalrezept) |
 | Creamy Miso Udon | Instagram @momos.rezepte (Screenshots User) | 2 (halbiert von 4) |
 | Mochis Blueberries | Instagram (span. Rezept, Screenshots User) | ~6–8 Mochis / 2 Pers. |
-| Veganes Spekulatius-Crunch-Tiramisu | Instagram @okonomikitchen-Stil (Screenshots User) | 2–4 Stücke (kleine Form) |
 
 ---
 
@@ -205,8 +202,8 @@ Für jede Zeile aus Abschnitt 4:
 - **Cloudflare** auf lieferando.de — User einmal verifizieren lassen.
 - **Preise online > Markt** — normal bei REWE Express.
 - **Gutschein-MBW** kann **höher** sein als Shop-MBW (z. B. 25–30 €); Alkohol/Tabak oft ausgenommen.
-- **Tiramisu-Mengen** sind für große Form skaliert; kleine Mengen kaufen reicht für 2 Pers.
 - **Klebreismehl** heißt auf REWE ggf. „Mochiko“ / „Reismehl glutinous“ / Asia-Regal.
+- **Crispy Rice:** kalter, trockener Reis vom Vortag crimpt besser — ggf. Reis 1 Tag vorher kochen.
 
 ---
 
@@ -218,7 +215,7 @@ Lies die Datei docs/handover-lieferando-rewe-bestellung.md in diesem Repo vollst
 Setze LIEFERADRESSE und GERICHTE mit mir ab (Abschnitt 2), dann:
 
 1. Führe das Browser-Playbook (Abschnitt 5) aus.
-2. Bestelle nur Produkte aus Abschnitt 4 passend zu meinen gewählten Gerichten.
+2. Bestelle alle Produkte aus Abschnitt 4 (Mochis, Udon, Crispy Rice Salad).
 3. Halte MBW/Gratis-Lieferung laut UI ein (Abschnitt 3).
 4. Bezahle NICHT ohne mein explizites "Jetzt bestellen".
 5. Liefere das Abschluss-Protokoll (Abschnitt 7) mit Screenshots vom Warenkorb und der Kasse.

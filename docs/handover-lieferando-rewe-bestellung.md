@@ -30,6 +30,7 @@ LOGIN:             User ist in Lieferando eingeloggt (Session im Browser)
 ZAHLUNG:           User gibt Zahlungsmittel frei — Agent endet vor finaler Bestätigung, sofern nicht anders beauftragt
 GUTSCHEIN:         [optional Code] — Alkohol/Tabak zählen oft nicht zum Gutschein-MBW
 ALLERGENE/SKIP:    z. B. Erdnüsse, Sesam, Gluten
+ZUHAUSE (Stand):   Alles für Mochis + Udon + Crispy Rice Salad **vorhanden**, außer **Seidentofu** (siehe Abschnitt 4.5)
 ```
 
 ---
@@ -68,8 +69,8 @@ Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht.
 | Koriander frisch, 1 Bund | Knoblauch, 1 Knolle |
 | Dill frisch, 1 Bund | Limette(n), 1–2 Stück (Salad, optional) |
 | Heidelbeeren, 250 g | |
-| Seidentofu, 200 g | |
-| Tofu fest, 200 g | |
+| ~~Seidentofu, 200 g~~ → **fehlt** (Abschn. 4.5) | |
+| Tofu fest, 200 g | ✅ zu Hause |
 | Jasminreis **vorgekocht** ~300 g *oder* gekochter Tag-1-Reis | |
 | Edamame geschält, 150 g (TK) | |
 | Pflanzenmilch, ~100 ml (Packung Kühlregal) | |
@@ -96,8 +97,8 @@ Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht.
 
 | Produkt | Ca.-Menge | Für Gericht(e) |
 |---------|-----------|----------------|
-| Seidentofu | 200 g | Miso Udon |
-| Tofu fest | 200 g | Miso Udon Topping |
+| ~~Seidentofu~~ | 200 g | Miso Udon — **fehlt, bestellen** |
+| Tofu fest | 200 g | Miso Udon Topping — **zu Hause** |
 | Jasminreis (trocken) oder gekochter Reis | 100 g trocken **oder** 300 g gekocht | Crispy Rice Salad |
 | Edamame geschält | 150 g (TK) | Salad |
 | Hafer-/Pflanzenmilch | 100 ml | Mochis |
@@ -133,6 +134,18 @@ Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht.
 | Ahornsirup | 1 klein | Udon |
 | Teriyaki-Sauce | 1 Flasche | Udon Topping |
 | Erdnüsse geröstet / gehackt | 40–100 g | Salad |
+
+### 4.5 Noch zu kaufen (Restliste)
+
+User hat **alle** Zutaten aus 4.0–4.4 **bereits** — nur noch:
+
+| Produkt | Menge | Gericht | Lieferando-Suche |
+|---------|-------|---------|------------------|
+| **Seidentofu** (Seidentofu natur / silk tofu) | **200 g** (Packung oft 300–400 g) | **Miso Udon** (cremige Misosoße) | `Seidentofu`, `Silkentofu`, `Mori-Nu` |
+
+**Nicht erneut bestellen** (laut User vorrätig): gesamte Frische-Liste 4.0, fester Tofu, Udon, Mochi-Backzutaten, Saucen/Öle für alle drei Gerichte, Salad-Zutaten.
+
+*Hinweis MBW: Ein einzelner Seidentofu erfüllt den Mindestbestellwert oft **nicht** — nur Fehlendes bestellen oder `MBW_TOLERANZ` nutzen (Abschnitt 2).*
 
 ---
 
@@ -215,7 +228,7 @@ Lies die Datei docs/handover-lieferando-rewe-bestellung.md in diesem Repo vollst
 Setze LIEFERADRESSE und GERICHTE mit mir ab (Abschnitt 2), dann:
 
 1. Führe das Browser-Playbook (Abschnitt 5) aus.
-2. Bestelle alle Produkte aus Abschnitt 4 (Mochis, Udon, Crispy Rice Salad).
+2. Bestelle nur Abschnitt **4.5** (Restliste) — aktuell nur Seidentofu, sofern User nichts ergänzt.
 3. Halte MBW/Gratis-Lieferung laut UI ein (Abschnitt 3).
 4. Bezahle NICHT ohne mein explizites "Jetzt bestellen".
 5. Liefere das Abschluss-Protokoll (Abschnitt 7) mit Screenshots vom Warenkorb und der Kasse.

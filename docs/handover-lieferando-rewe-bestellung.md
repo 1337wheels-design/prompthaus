@@ -30,7 +30,7 @@ LOGIN:             User ist in Lieferando eingeloggt (Session im Browser)
 ZAHLUNG:           User gibt Zahlungsmittel frei — Agent endet vor finaler Bestätigung, sofern nicht anders beauftragt
 GUTSCHEIN:         [optional Code] — Alkohol/Tabak zählen oft nicht zum Gutschein-MBW
 ALLERGENE/SKIP:    z. B. Erdnüsse, Sesam, Gluten
-ZUHAUSE (Stand):   Alles für Mochis + Udon + Crispy Rice Salad **vorhanden**, außer **Seidentofu** (siehe Abschnitt 4.5)
+ZUHAUSE (Stand):   **Frische** aus 4.0/4.1 **komplett** (ohne Seidentofu); **Tofu fest** da. Trocken/Saucen 4.3–4.4 **nicht** pauschal bestätigt — siehe Abschnitt **4.6** + Restliste **4.5**
 ```
 
 ---
@@ -137,15 +137,83 @@ Suchbegriffe sind für die REWE-Express-Suche auf Lieferando gedacht.
 
 ### 4.5 Noch zu kaufen (Restliste)
 
-User hat **alle** Zutaten aus 4.0–4.4 **bereits** — nur noch:
+**Logik:** Frische (4.0/4.1) + fester Tofu = **zu Hause**. Alles in 4.3–4.4 gilt als **fehlend**, bis du es in 4.6 als ✅ markierst — **nicht** mit „normalem“ Reis/Jasminreis verwechseln.
+
+#### Bestätigt fehlend (User)
+
+| Produkt | Menge | Gericht | Lieferando-Suche | Hinweis |
+|---------|-------|---------|------------------|---------|
+| **Seidentofu** | 200 g (Pack. 300–400 g) | **Udon** (Soße) | `Seidentofu`, `Silkentofu` | — |
+| **Klebreismehl** | Packung (Bedarf **55 g**) | **Mochis** (Teig) | `Klebreismehl`, `Mochiko`, `glutinous rice flour` | **≠** Jasminreis / **≠** normales Reismehl |
+
+#### Fehlend, sofern nicht ohnehin im Vorrat (4.3 — Trocken & Nudeln)
 
 | Produkt | Menge | Gericht | Lieferando-Suche |
 |---------|-------|---------|------------------|
-| **Seidentofu** (Seidentofu natur / silk tofu) | **200 g** (Packung oft 300–400 g) | **Miso Udon** (cremige Misosoße) | `Seidentofu`, `Silkentofu`, `Mori-Nu` |
+| Udon-Nudeln | ~400 g vorgekocht / 2 Port. | **Udon** | `Udon` |
+| Speisestärke | Packung (~50 g) | **Mochis** | `Speisestärke` (Teig + Bestäuben) |
+| Zucker | kleine Packung, falls leer | **Mochis** | `Zucker` |
+| Zimtstange | 1 | **Mochis** (Kompott) | `Zimt Stangen` |
+| Gerösteter Sesam | kleine Packung | **Udon** | `Sesam geröstet` |
+| Lebensmittelfarbe lila | optional | Mochis | Asia / Backen |
 
-**Nicht erneut bestellen** (laut User vorrätig): gesamte Frische-Liste 4.0, fester Tofu, Udon, Mochi-Backzutaten, Saucen/Öle für alle drei Gerichte, Salad-Zutaten.
+*Tipp: Eine Speisestärke-Packung deckt Teig (15 g) und Bestäuben ab.*
 
-*Hinweis MBW: Ein einzelner Seidentofu erfüllt den Mindestbestellwert oft **nicht** — nur Fehlendes bestellen oder `MBW_TOLERANZ` nutzen (Abschnitt 2).*
+#### Fehlend, sofern nicht im Vorrat (4.4 — Saucen & Toppings)
+
+| Produkt | Menge | Gericht(e) |
+|---------|-------|------------|
+| Sojasauce | 1 Flasche | **Salad**, **Udon** |
+| Chiliöl | 1 klein | **Salad** |
+| Erdnussmus | ~200 g | **Salad** |
+| Reisessig | 1 Flasche | **Salad**, **Udon** |
+| Helle Misopaste | 1 Glas | **Udon** |
+| Tahini | 1 Glas | **Udon** |
+| Sesamöl | 1 klein | **Udon** |
+| Chilicrisp / Chili-Crunch | 1 Glas | **Udon** |
+| Ahornsirup | 1 klein | **Udon** |
+| Teriyaki-Sauce | 1 Flasche | **Udon** |
+| Erdnüsse geröstet/gehackt | 40–100 g | **Salad** |
+| Sriracha | optional | Salad |
+
+#### Bereits zu Hause (nicht bestellen)
+
+Obst/Gemüse/Kräuter (4.1), **Heidelbeeren**, **Edamame**, **Jasminreis gekocht** oder Vorrats-Reis, **Pflanzenmilch**, **Sahne**, **Butter**, **Avocado**, **Gurke**, **Paprika**, **Frühlingszwiebeln**, **Koriander**, **Dill**, **Knoblauch**, **Limette**, **Tofu fest** — laut User.
+
+*Hinweis MBW: Nur Seidentofu + Klebreismehl reichen für den Mindestbestellwert meist **nicht** (`MBW_TOLERANZ` oder Rest aus 4.5 mitbestellen).*
+
+### 4.6 Inventar-Matrix (vollständig aus Datei)
+
+Status: ✅ zu Hause · ❌ fehlt (bestätigt) · 🛒 fehlt (4.3/4.4, wenn nicht ✅ selbst gesetzt)
+
+| Nr | Produkt | Abschnitt | Gericht(e) | Status |
+|----|---------|-----------|------------|--------|
+| 1 | Avocado | 4.1 | Salad | ✅ |
+| 2 | Gurke | 4.1 | Salad, Udon | ✅ |
+| 3 | Paprika rot | 4.1 | Salad | ✅ |
+| 4 | Frühlingszwiebeln | 4.1 | Salad, Udon | ✅ |
+| 5 | Koriander | 4.1 | Salad | ✅ |
+| 6 | Dill | 4.1 | Salad | ✅ |
+| 7 | Knoblauch | 4.1 | Salad, Udon | ✅ |
+| 8 | Heidelbeeren | 4.1 | Mochis | ✅ |
+| 9 | Limette | 4.1 | Salad (opt.) | ✅ |
+| 10 | Seidentofu | 4.2 | Udon | ❌ |
+| 11 | Tofu fest | 4.2 | Udon | ✅ |
+| 12 | Jasminreis (gekocht/trocken) | 4.2 | Salad | ✅ |
+| 13 | Edamame | 4.2 | Salad | ✅ |
+| 14 | Pflanzenmilch | 4.2 | Mochis | ✅ |
+| 15 | Schlagsahne | 4.2 | Mochis | ✅ |
+| 16 | Butter | 4.2 | Mochis | ✅ |
+| 17 | Udon-Nudeln | 4.3 | Udon | 🛒 |
+| 18 | **Klebreismehl** | 4.3 | Mochis | ❌ |
+| 19 | Speisestärke | 4.3 | Mochis | 🛒 |
+| 20 | Zucker | 4.3 | Mochis | 🛒 (prüfen) |
+| 21 | Zimtstange | 4.3 | Mochis | 🛒 |
+| 22 | Gerösteter Sesam | 4.3 | Udon | 🛒 |
+| 23 | Farbe lila | 4.3 | Mochis | optional |
+| 24–34 | Sojasauce … Erdnüsse (4.4) | 4.4 | Salad/Udon | 🛒 |
+
+**Wichtig:** **Jasminreis** (Salad) und **Klebreismehl** (Mochis) sind **zwei verschiedene Produkte**.
 
 ---
 
@@ -228,7 +296,7 @@ Lies die Datei docs/handover-lieferando-rewe-bestellung.md in diesem Repo vollst
 Setze LIEFERADRESSE und GERICHTE mit mir ab (Abschnitt 2), dann:
 
 1. Führe das Browser-Playbook (Abschnitt 5) aus.
-2. Bestelle nur Abschnitt **4.5** (Restliste) — aktuell nur Seidentofu, sofern User nichts ergänzt.
+2. Bestelle Abschnitt **4.5** (alle ❌ und 🛒; User kann 4.6 vorher auf ✅ setzen).
 3. Halte MBW/Gratis-Lieferung laut UI ein (Abschnitt 3).
 4. Bezahle NICHT ohne mein explizites "Jetzt bestellen".
 5. Liefere das Abschluss-Protokoll (Abschnitt 7) mit Screenshots vom Warenkorb und der Kasse.
